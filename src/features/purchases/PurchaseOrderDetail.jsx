@@ -8,6 +8,7 @@ import { ConfirmDialog } from "../../shared/ui/ConfirmDialog.jsx";
 import { purchasesApi as defaultApi } from "./purchasesApi.js";
 import PurchaseOrderReceiptForm from "./PurchaseOrderReceiptForm.jsx";
 import { usePurchaseOrderDetail } from "./usePurchaseOrders.js";
+import { auditActorLabel, auditDateLabel, auditEventLabel } from "../../shared/auditPresentation.js";
 
 function dateTime(value) { return value ? new Date(value).toLocaleString("es-PE") : "—"; }
 function quantity(value) { return value === null || value === undefined ? "—" : String(value).replace(/\.0+$/, ""); }
@@ -154,7 +155,7 @@ export default function PurchaseOrderDetail({ api = defaultApi }) {
     </section>
 
     <section className="purchases-section"><h2 className="subtitle">Trazabilidad</h2>
-      {(order.audit_events ?? []).length ? <ol className="purchases-audit">{order.audit_events.map((event) => <li key={event.id}><strong>{event.event_type}</strong><span>{dateTime(event.created_at)} · responsable {event.actor_user_id}</span>{event.changed_fields && <small>{JSON.stringify(event.changed_fields)}</small>}</li>)}</ol> : <div className="jobtag empty">No hay eventos de auditoría disponibles.</div>}
+      {(order.audit_events ?? []).length ? <ol className="purchases-audit">{order.audit_events.map((event) => <li key={event.id}><strong>{auditEventLabel(event.event_type)}</strong><span>{auditActorLabel(event)} · {auditDateLabel(event.created_at)}</span></li>)}</ol> : <div className="jobtag empty">No hay eventos de auditoría disponibles.</div>}
     </section>
 
     <div className="btn-row"><Link className="btn" to="/taller/compras/ordenes">Volver a órdenes</Link><Link className="btn" to="/taller/compras">Comprobantes</Link></div>

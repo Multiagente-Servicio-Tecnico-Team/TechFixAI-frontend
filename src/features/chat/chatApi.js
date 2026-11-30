@@ -6,6 +6,7 @@
  * - Sin VITE_API_URL el asistente sigue en modo demostración.
  */
 import { resolveApiBaseUrl } from "../../shared/api/baseUrl.js";
+import { sessionAwareFetch } from "../../shared/api/sessionExpiry.js";
 import { audioFilename } from "./voiceAudio.js";
 
 export class ChatError extends Error {
@@ -68,7 +69,7 @@ function toChatError(status, data) {
 
 export function createChatApi({ baseUrl = "", fetchImpl } = {}) {
   const base = baseUrl.replace(/\/+$/, "");
-  const doFetch = fetchImpl ?? ((...args) => globalThis.fetch(...args));
+  const doFetch = sessionAwareFetch(fetchImpl);
 
   return {
     mode: base ? "api" : "mock",

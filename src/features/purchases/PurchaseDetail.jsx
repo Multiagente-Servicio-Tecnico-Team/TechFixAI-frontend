@@ -7,6 +7,7 @@ import { FormAlert } from "../../shared/ui/FormAlert.jsx";
 import { ConfirmDialog } from "../../shared/ui/ConfirmDialog.jsx";
 import { purchasesApi as defaultApi } from "./purchasesApi.js";
 import { usePurchaseDetail } from "./usePurchases.js";
+import { auditActorLabel, auditDateLabel, auditEventLabel } from "../../shared/auditPresentation.js";
 
 function Datum({ label, children }) { return <div className="datum"><span className="datum__label">{label}</span><span>{children ?? "—"}</span></div>; }
 function dateTime(value) { return value ? new Date(value).toLocaleString("es-PE") : "—"; }
@@ -139,7 +140,7 @@ export default function PurchaseDetail({ api = defaultApi }) {
     </section>
 
     <section className="purchases-section"><h2 className="subtitle">Trazabilidad</h2>
-      {purchase.audit_events?.length ? <ol className="purchases-audit">{purchase.audit_events.map((event, index) => <li key={`${event.event_type}-${event.created_at}-${index}`}><strong>{event.event_type}</strong><span>{dateTime(event.created_at)} · {event.actor_name || event.actor_user_id}</span><small>{event.changed_fields ? JSON.stringify(event.changed_fields) : ""}</small></li>)}</ol> : <div className="jobtag empty">No hay eventos de auditoría disponibles.</div>}
+      {purchase.audit_events?.length ? <ol className="purchases-audit">{purchase.audit_events.map((event, index) => <li key={`${event.event_type}-${event.created_at}-${index}`}><strong>{auditEventLabel(event.event_type)}</strong><span>{auditActorLabel(event)} · {auditDateLabel(event.created_at)}</span></li>)}</ol> : <div className="jobtag empty">No hay eventos de auditoría disponibles.</div>}
     </section>
     <div className="btn-row"><button className="btn" type="button" onClick={() => navigate("/taller/compras")}>Volver al listado</button><Link className="btn" to="/taller/compras/proveedores">Gestionar proveedores</Link></div>
     <ConfirmDialog open={cancelOpen} title="Cancelar compra" confirmLabel="Cancelar compra" busyLabel="Cancelando…" busy={busy} onConfirm={cancelPurchase} onCancel={() => setCancelOpen(false)}>La compra se conservará en el historial y no podrá recibir mercancía.</ConfirmDialog>

@@ -7,6 +7,7 @@ import { formatPEN, parseMoney } from "../../domain/money.js";
 import { REQUEST_TYPE_LABEL, STAFF_STATUSES, TICKET_STATUS_CODES, ADMIN_TICKET_STATUS_LABEL, TICKET_ORIGIN_LABEL } from "../../domain/tickets.js";
 import { normalizeTicketQuote, ticketsApi } from "./ticketsApi.js";
 import { inventoryApi } from "./inventoryApi.js";
+import { auditActorLabel, auditDateLabel, auditEventLabel } from "../../shared/auditPresentation.js";
 
 function Datum({ label, children }) {
   return <div className="datum"><p className="datum__label">{label}</p><div>{children}</div></div>;
@@ -18,7 +19,6 @@ function dateLabel(value) {
   return Number.isNaN(date.getTime()) ? "Fecha no disponible" : new Intl.DateTimeFormat("es-PE", { dateStyle: "medium", timeStyle: "short" }).format(date);
 }
 
-const auditLabel = { CREATED: "Ticket creado", UPDATED: "Ticket actualizado", STATUS_CHANGED: "Estado actualizado", CANCELLED: "Ticket cancelado", QUOTE_CREATED: "Cotización registrada" };
 const quoteTypeLabel = { REPAIR: "Reparación", DIRECT_SALE: "Venta directa", PC_BUILD: "Armado de PC" };
 const diagnosisTypeLabel = { NONE: "Sin diagnóstico", HARDWARE: "Hardware", SOFTWARE: "Software", HYBRID: "Hardware y software" };
 const SERVICE_REPAIR_TYPES = new Set(["REPAIR", "SUPPORT", "WARRANTY_CLAIM"]);
@@ -277,7 +277,7 @@ export default function TicketDetail() {
 
         {apiMode && <section className="datum ticket-detail__audit" aria-label="Trazabilidad del ticket">
           <h2 className="subtitle">Trazabilidad</h2>
-          {ticket.audit_events?.length ? <ol>{ticket.audit_events.map((event, index) => <li key={`${event.created_at}-${index}`}><strong>{auditLabel[event.event_type] || event.event_type}</strong> · Responsable #{event.actor_user_id} · {dateLabel(event.created_at)}{event.changed_fields && <pre>{JSON.stringify(event.changed_fields, null, 2)}</pre>}</li>)}</ol> : <p className="muted">Sin eventos de auditoría disponibles.</p>}
+          {ticket.audit_events?.length ? <ol>{ticket.audit_events.map((event, index) => <li key={`${event.created_at}-${index}`}><strong>{auditEventLabel(event.event_type)}</strong><span>{auditActorLabel(event)} · {auditDateLabel(event.created_at)}</span></li>)}</ol> : <p className="muted">Sin eventos de auditoría disponibles.</p>}
         </section>}
       </article>
       <Toast message={toast} onDone={() => setToast("")} />

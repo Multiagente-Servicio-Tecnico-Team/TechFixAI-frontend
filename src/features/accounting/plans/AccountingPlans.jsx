@@ -5,6 +5,7 @@ import { Field, Pagination } from "../../../shared/ui/ui.jsx";
 import { ConfirmDialog } from "../../../shared/ui/ConfirmDialog.jsx";
 import { FormAlert } from "../../../shared/ui/FormAlert.jsx";
 import { accountingApi } from "../accountingApi.js";
+import { auditActorLabel, auditDateLabel, auditEventLabel } from "../../../shared/auditPresentation.js";
 
 const emptyPlan = { code: "", name: "", jurisdiction: "PE", edition: "", source_name: "", source_url: "", effective_from: "", effective_to: "" };
 
@@ -103,7 +104,7 @@ export default function AccountingPlans() {
     <section className="accounting-section"><div className="accounting-card__top"><h2 className="subtitle">Auditoría de planes</h2><Field label="Tipo de cambio" htmlFor="plan-audit-type"><select id="plan-audit-type" className="input" value={auditType} onChange={(e) => { setAuditType(e.target.value); setAuditPage(1); }}><option value="PLAN">Planes</option><option value="DEFAULT_PLAN">Plan predeterminado</option></select></Field></div>
       {auditState === "loading" && <p className="empty" role="status">Cargando auditoría…</p>}
       {auditState === "error" && <div><FormAlert>{auditError}</FormAlert><button type="button" className="btn" onClick={() => loadAudit()}>Reintentar auditoría</button></div>}
-      {auditState === "ready" && (audit.items.length ? <><div className="accounting-audit-list">{audit.items.map((event) => <article className="jobtag accounting-audit-card" key={event.id}><strong>{event.action}</strong><span>Plan #{event.entity_id} · {new Date(event.occurred_at).toLocaleString("es-PE")} · Usuario #{event.actor_user_id}</span>{event.reason && <p>Motivo: {event.reason}</p>}<details><summary>Ver cambio registrado</summary><pre>{JSON.stringify({ anterior: event.prior_state, nuevo: event.new_state }, null, 2)}</pre></details></article>)}</div><Pagination page={auditPage} pages={Math.max(1, Math.ceil(audit.total / 50))} onChange={(next) => { setAuditPage(next); loadAudit(auditType, next); }} label={`Página ${auditPage} de ${Math.max(1, Math.ceil(audit.total / 50))}`} /></> : <p className="muted">No hay cambios auditados.</p>)}
+      {auditState === "ready" && (audit.items.length ? <><div className="accounting-audit-list">{audit.items.map((event) => <article className="jobtag accounting-audit-card" key={event.id}><strong>{auditEventLabel(event.action)}</strong><span>{auditType === "PLAN" ? "Plan contable" : "Plan predeterminado"} · {auditDateLabel(event.occurred_at)} · {auditActorLabel(event)}</span>{event.reason && <p>Motivo: {event.reason}</p>}<p>Se registró un cambio en la configuración contable.</p></article>)}</div><Pagination page={auditPage} pages={Math.max(1, Math.ceil(audit.total / 50))} onChange={(next) => { setAuditPage(next); loadAudit(auditType, next); }} label={`Página ${auditPage} de ${Math.max(1, Math.ceil(audit.total / 50))}`} /></> : <p className="muted">No hay cambios auditados.</p>)}
     </section>
     <ConfirmDialog open={Boolean(pendingDefault)} title="Cambiar plan predeterminado" confirmLabel="Confirmar cambio" busy={busy} error={null} onConfirm={setDefault} onCancel={() => setPendingDefault(null)}>
       <p>El plan <strong>{pendingDefault?.name}</strong> se usará como predeterminado para nuevos asientos. Los asientos anteriores conservarán el plan que ya tienen.</p>

@@ -1,4 +1,5 @@
 import { resolveApiBaseUrl } from "../../shared/api/baseUrl.js";
+import { sessionAwareFetch } from "../../shared/api/sessionExpiry.js";
 import { parseMoney } from "../../domain/money.js";
 import { REQUEST_TYPE_LABEL, ADMIN_TICKET_STATUS_LABEL, TICKET_ORIGIN_LABEL, ADVANCE_PAYMENT_METHOD_LABEL, QUOTE_STATUS_LABEL } from "../../domain/tickets.js";
 
@@ -110,7 +111,7 @@ export function normalizeAdminTicket(dto) {
 
 export function createTicketsApi({ baseUrl = "", fetchImpl } = {}) {
   const base = String(baseUrl).trim().replace(/\/+$/, "");
-  const doFetch = fetchImpl ?? ((...args) => globalThis.fetch(...args));
+  const doFetch = sessionAwareFetch(fetchImpl);
 
   async function request(path, { method = "GET", body } = {}) {
     if (!base) throw new TicketsApiError(TICKETS_MESSAGES.unconfigured, { code: "unconfigured" });

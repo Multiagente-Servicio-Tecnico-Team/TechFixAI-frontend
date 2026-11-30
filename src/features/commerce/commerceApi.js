@@ -1,4 +1,5 @@
 import { resolveApiBaseUrl } from "../../shared/api/baseUrl.js";
+import { sessionAwareFetch } from "../../shared/api/sessionExpiry.js";
 import { normalizeCommercialQuote, normalizeCommercialTicket, normalizePayment, normalizeSalesOrder } from "../../domain/customerCommerce.js";
 
 export class CommerceApiError extends Error {
@@ -29,7 +30,7 @@ const collection = (data, ...keys) => {
 
 export function createCommerceApi({ baseUrl = "", fetchImpl, createIdempotencyKey = key } = {}) {
   const base = String(baseUrl).trim().replace(/\/+$/, "");
-  const doFetch = fetchImpl ?? ((...args) => globalThis.fetch(...args));
+  const doFetch = sessionAwareFetch(fetchImpl);
 
   async function request(path, { method = "GET", body, idempotencyKey } = {}) {
     if (!base) throw new CommerceApiError("El servicio comercial no está configurado.", { code: "unconfigured" });

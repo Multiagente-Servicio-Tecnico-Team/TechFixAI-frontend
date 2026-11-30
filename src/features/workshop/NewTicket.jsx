@@ -37,12 +37,13 @@ export default function NewTicket() {
     if (submitting) return;
     const next = {};
     const digits = form.phone.replace(/\D/g, "");
-    const contactPhone = `+51${digits}`;
+    const contactPhone = selectedCustomer?.phone || `+51${digits}`;
     const email = form.email.trim();
-    if (form.client.trim().length < 3 || form.client.trim().length > 200) next.client = "Ingresa un nombre de 3 a 200 caracteres.";
+    const hasCustomerDetails = !apiMode || Boolean(selectedCustomer);
+    if (hasCustomerDetails && (form.client.trim().length < 3 || form.client.trim().length > 200)) next.client = "Ingresa un nombre de 3 a 200 caracteres.";
     if (apiMode && (!selectedCustomer?.id || !Number.isInteger(Number(selectedCustomer.id)) || Number(selectedCustomer.id) < 1)) next.customer = "Busca y selecciona un cliente comercial antes de crear el ticket.";
-    if (digits.length < 9 || contactPhone.length > 20) next.phone = "Ingresa un número local de 9 a 17 dígitos.";
-    if (email && (!EMAIL_RE.test(email) || email.length > 255)) next.email = "Correo no válido (máximo 255 caracteres).";
+    if (hasCustomerDetails && (digits.length < 9 || contactPhone.length > 20)) next.phone = "Ingresa un número local de 9 a 17 dígitos.";
+    if (hasCustomerDetails && email && (!EMAIL_RE.test(email) || email.length > 255)) next.email = "Correo no válido (máximo 255 caracteres).";
     if (form.device.trim().length < 2 || form.device.trim().length > 200) next.device = "Indica el equipo (2 a 200 caracteres).";
     if (form.issue.trim().length < 5 || form.issue.trim().length > 10000) next.issue = "Describe la falla o solicitud (5 a 10000 caracteres).";
     const advance = form.advance.trim() ? parseMoney(form.advance) : null;
@@ -50,7 +51,9 @@ export default function NewTicket() {
     setErrors(next);
     setServerError("");
     if (Object.keys(next).length) {
-      document.getElementById(`nt-${{ client: "client", phone: "phone", email: "email", device: "device", issue: "issue", advance: "adv" }[Object.keys(next)[0]]}`)?.focus();
+      const firstError = Object.keys(next)[0];
+      if (firstError === "customer") document.getElementById("customer-search")?.focus();
+      else document.getElementById(`nt-${{ client: "client", phone: "phone", email: "email", device: "device", issue: "issue", advance: "adv" }[firstError]}`)?.focus();
       return;
     }
 
@@ -105,22 +108,21 @@ export default function NewTicket() {
             <div className="intake__head"><h2 className="subtitle">1. Datos del Cliente</h2><p>Recepción rápida en mostrador</p></div>
             {apiMode && <><CustomerPicker value={selectedCustomer} onChange={(customer) => {
               setSelectedCustomer(customer);
-              if (!customer) return;
-              const digitsOnly = String(customer.phone || "").replace(/\D/g, "");
-              const localPhone = digitsOnly.startsWith("51") && digitsOnly.length > 9 ? digitsOnly.slice(2) : digitsOnly;
-              setForm((current) => ({ ...current, client: customer.name ?? customer.display_name ?? "", phone: localPhone, email: customer.email ?? "" }));
+              setForm((current) => customer ? ({ ...current, client: customer.name ?? customer.display_name ?? "", phone: customer.phone ?? "", email: customer.email ?? "" }) : ({ ...current, client: "", phone: "", email: "" }));
             }} />{errors.customer && <p className="field__error" role="alert">{errors.customer}</p>}</>}
-            <Field label="Nombre Completo / Razón Social" htmlFor="nt-client" required error={errors.client}>
-              <input id="nt-client" maxLength={200} className="input" placeholder="Valeria Marcela Gómez Rivas" value={form.client} onChange={set("client")} autoComplete="off" aria-invalid={!!errors.client || undefined} />
-            </Field>
-            <div className="grid-2">
-              <Field label="WhatsApp / Celular" htmlFor="nt-phone" required error={errors.phone}>
-                <div className="input-prefix"><span>+51</span><input id="nt-phone" type="tel" inputMode="tel" maxLength={20} className="input" placeholder="987 654 321" value={form.phone} onChange={set("phone")} autoComplete="off" aria-invalid={!!errors.phone || undefined} /></div>
+            {selectedCustomer ? <>
+              <Field label="Nombre Completo / Razón Social" htmlFor="nt-client" required error={errors.client}>
+                <input id="nt-client" maxLength={200} className="input" value={form.client} readOnly autoComplete="off" aria-invalid={!!errors.client || undefined} />
               </Field>
-              <Field label={<>Correo Electrónico <span className="muted">(Opcional)</span></>} htmlFor="nt-email" error={errors.email}>
-                <input id="nt-email" type="email" maxLength={255} className="input" placeholder="cliente@empresa.pe" value={form.email} onChange={set("email")} autoComplete="off" aria-invalid={!!errors.email || undefined} />
-              </Field>
-            </div>
+              <div className="grid-2">
+                <Field label="WhatsApp / Celular" htmlFor="nt-phone" required error={errors.phone}>
+                  <input id="nt-phone" type="tel" maxLength={30} className="input" value={form.phone} readOnly autoComplete="off" aria-invalid={!!errors.phone || undefined} />
+                </Field>
+                <Field label={<>Correo Electrónico <span className="muted">(Opcional)</span></>} htmlFor="nt-email" error={errors.email}>
+                  <input id="nt-email" type="email" maxLength={255} className="input" value={form.email} readOnly autoComplete="off" aria-invalid={!!errors.email || undefined} />
+                </Field>
+              </div>
+            </> : <p className="small muted">Busca un cliente comercial o regístralo para continuar. Sus datos aparecerán aquí al seleccionarlo.</p>}
           </section>
 
           <section className="intake__section">

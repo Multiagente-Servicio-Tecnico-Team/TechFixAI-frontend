@@ -2,8 +2,10 @@ import { useState } from "react";
 import { Search, UserRoundPlus } from "lucide-react";
 import { Field } from "../../shared/ui/ui.jsx";
 import { customersApi as defaultApi } from "./customersApi.js";
+import { EMAIL_RE, isMobilePhone } from "../../domain/validation.js";
+import { toE164 } from "../../domain/user.js";
 
-const emptyDraft = { display_name: "", phone: "", email: "" };
+const emptyDraft = { display_name: "", prefix: "+51", phone: "", email: "" };
 
 export default function CustomerPicker({ value, onChange, api = defaultApi, label = "Cliente comercial" }) {
   const [search, setSearch] = useState("");
@@ -14,6 +16,11 @@ export default function CustomerPicker({ value, onChange, api = defaultApi, labe
   const [error, setError] = useState("");
 
   const searchCustomers = async () => {
+    if (search.trim().length < 3) {
+      setResults([]);
+      setError("Escribe al menos 3 caracteres para buscar clientes.");
+      return;
+    }
     setLoading(true); setError("");
     try {
       const page = await api.list({ search: search.trim(), limit: 50, offset: 0 });
@@ -30,14 +37,23 @@ export default function CustomerPicker({ value, onChange, api = defaultApi, labe
 
   const create = async () => {
     const display_name = draft.display_name.trim();
-    const phone = draft.phone.trim();
-    if (display_name.length < 2 || display_name.length > 200 || phone.length < 7 || phone.length > 30) {
-      setError("Ingresa un nombre de 2 a 200 caracteres y un teléfono de 7 a 30 caracteres.");
+    const phone = toE164(draft.prefix, draft.phone);
+    const email = draft.email.trim();
+    if (display_name.length < 3 || display_name.length > 200) {
+      setError("Ingresa un nombre de 3 a 200 caracteres.");
+      return;
+    }
+    if (!isMobilePhone(draft.phone)) {
+      setError("Ingresa un número móvil de 9 dígitos.");
+      return;
+    }
+    if (email && (!EMAIL_RE.test(email) || email.length > 255)) {
+      setError("Ingresa un correo electrónico válido (máximo 255 caracteres).");
       return;
     }
     setLoading(true); setError("");
     try {
-      const customer = await api.create({ ...draft, display_name, phone });
+      const customer = await api.create({ display_name, phone, email: email || null });
       setDraft(emptyDraft);
       select(customer);
     } catch (e) { setError(e.message || "No se pudo registrar el cliente."); }
@@ -55,10 +71,10 @@ export default function CustomerPicker({ value, onChange, api = defaultApi, labe
       ) : (
         <>
           <div className="customer-picker__search">
-            <Field label="Buscar por nombre, correo o teléfono" htmlFor="customer-search">
-              <input id="customer-search" className="input" value={search} onChange={(event) => setSearch(event.target.value)} maxLength={200} />
+            <Field label="Buscar por nombre, correo o teléfono" htmlFor="customer-search" hint="Escribe al menos 3 caracteres.">
+              <input id="customer-search" className="input" value={search} onChange={(event) => { setSearch(event.target.value); setResults([]); setError(""); }} maxLength={200} />
             </Field>
-            <button type="button" className="btn" disabled={loading} onClick={searchCustomers}><Search size={16} aria-hidden="true" />{loading ? "Buscando…" : "Buscar"}</button>
+            <button type="button" className="btn" disabled={loading || search.trim().length < 3} onClick={searchCustomers}><Search size={16} aria-hidden="true" />{loading ? "Buscando…" : "Buscar"}</button>
           </div>
           {results.length > 0 && <ul className="customer-picker__results" aria-label="Resultados de clientes">{results.map((customer) => (
             <li key={customer.id}><button type="button" className="customer-picker__option" disabled={customer.active === false} onClick={() => select(customer)}>
@@ -66,13 +82,13 @@ export default function CustomerPicker({ value, onChange, api = defaultApi, labe
               {!customer.active && <small>Cliente inactivo</small>}
             </button></li>
           ))}</ul>}
-          {search && !loading && results.length === 0 && <p className="small muted">No se encontraron coincidencias. Confirma los datos antes de crear un cliente manual.</p>}
+          {search.trim().length >= 3 && !loading && results.length === 0 && !error && <p className="small muted">No se encontraron coincidencias. Confirma los datos antes de crear un cliente manual.</p>}
           <button type="button" className="btn btn--sm" onClick={() => { setCreating((current) => !current); setError(""); }}><UserRoundPlus size={15} aria-hidden="true" />{creating ? "Cancelar alta manual" : "Registrar cliente sin cuenta"}</button>
           {creating && <div className="customer-picker__create">
             <p className="small muted">Se crea un perfil comercial sin cuenta de acceso ni contraseña.</p>
-            <Field label="Nombre o razón social" htmlFor="customer-name" required><input id="customer-name" className="input" maxLength={200} required value={draft.display_name} onChange={(event) => setDraft({ ...draft, display_name: event.target.value })} /></Field>
-            <Field label="Teléfono" htmlFor="customer-phone" required><input id="customer-phone" className="input" maxLength={30} required value={draft.phone} onChange={(event) => setDraft({ ...draft, phone: event.target.value })} /></Field>
-            <Field label="Correo (opcional)" htmlFor="customer-email"><input id="customer-email" className="input" type="email" maxLength={255} value={draft.email} onChange={(event) => setDraft({ ...draft, email: event.target.value })} /></Field>
+            <Field label="Nombre o razón social" htmlFor="customer-name" required><input id="customer-name" className="input" maxLength={200} required value={draft.display_name} onChange={(event) => { setDraft({ ...draft, display_name: event.target.value }); setError(""); }} /></Field>
+            <Field label="Teléfono Móvil" htmlFor="customer-phone" required><div className="phone-row"><select className="input" value={draft.prefix} onChange={(event) => setDraft({ ...draft, prefix: event.target.value })} aria-label="Código de país"><option value="+51">PE +51</option><option value="+56">CL +56</option><option value="+57">CO +57</option><option value="+52">MX +52</option></select><input id="customer-phone" className="input" type="tel" inputMode="tel" placeholder="987 654 321" required value={draft.phone} onChange={(event) => { setDraft({ ...draft, phone: event.target.value }); setError(""); }} /></div></Field>
+            <Field label="Correo (opcional)" htmlFor="customer-email"><input id="customer-email" className="input" type="email" maxLength={255} value={draft.email} onChange={(event) => { setDraft({ ...draft, email: event.target.value }); setError(""); }} /></Field>
             <button type="button" className="btn btn--primary" disabled={loading} onClick={create}>{loading ? "Guardando…" : "Crear y seleccionar"}</button>
           </div>}
           {error && <p className="form-alert" role="alert">{error}</p>}

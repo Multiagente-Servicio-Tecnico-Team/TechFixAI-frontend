@@ -8,6 +8,7 @@
  * Los precios viajan como texto con dos decimales ("114.75") y en la pantalla se usan en céntimos.
  */
 import { resolveApiBaseUrl } from "../../shared/api/baseUrl.js";
+import { sessionAwareFetch } from "../../shared/api/sessionExpiry.js";
 import { centsToInput, parseMoney } from "../../domain/money.js";
 
 export class InventoryError extends Error {
@@ -164,7 +165,7 @@ function validateMovementPage(data) {
 
 export function createInventoryApi({ baseUrl = "", fetchImpl } = {}) {
   const base = baseUrl.replace(/\/+$/, "");
-  const doFetch = fetchImpl ?? ((...args) => globalThis.fetch(...args));
+  const doFetch = sessionAwareFetch(fetchImpl);
 
   async function request(path = "", { method = "GET", body, action, resource = "parts", headers = {} } = {}) {
     let res;

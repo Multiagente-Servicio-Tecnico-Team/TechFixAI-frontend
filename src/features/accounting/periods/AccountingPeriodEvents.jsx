@@ -4,9 +4,9 @@ import { ArrowLeft } from "lucide-react";
 import { Pagination } from "../../../shared/ui/ui.jsx";
 import { FormAlert } from "../../../shared/ui/FormAlert.jsx";
 import { accountingApi } from "../accountingApi.js";
+import { auditActorLabel, auditDateLabel, auditEventLabel } from "../../../shared/auditPresentation.js";
 
 const PAGE_SIZE = 50;
-const formatDate = (value) => value ? new Date(value).toLocaleString("es-PE") : "—";
 
 export default function AccountingPeriodEvents() {
   const { year, month } = useParams();
@@ -35,8 +35,7 @@ export default function AccountingPeriodEvents() {
     {state === "loading" && <p className="empty" role="status">Cargando historial…</p>}
     {state === "error" && <div><FormAlert>{error}</FormAlert><button type="button" className="btn" onClick={() => load()}>Reintentar</button></div>}
     {state === "ready" && (result.items.length ? <div className="accounting-list">{result.items.map((event) => <article className="jobtag accounting-audit-card" key={event.id}>
-      <div className="accounting-card__top"><strong>{event.action}</strong><span>{formatDate(event.occurred_at)}</span></div><p>Responsable: usuario #{event.actor_user_id}</p>{event.reason && <p>Motivo: {event.reason}</p>}
-      {(event.prior_state || event.new_state) && <details><summary>Ver estado anterior y nuevo</summary><pre>{JSON.stringify({ anterior: event.prior_state, nuevo: event.new_state }, null, 2)}</pre></details>}
+      <div className="accounting-card__top"><strong>{auditEventLabel(event.action)}</strong><span>{auditDateLabel(event.occurred_at)}</span></div><p>Responsable: {auditActorLabel(event)}</p>{event.reason && <p>Motivo: {event.reason}</p>}
     </article>)}</div> : <div className="jobtag empty">No hay eventos registrados para este periodo.</div>)}
     {state === "ready" && <Pagination page={page} pages={pages} onChange={(next) => { setPage(next); load(next); }} label={`Página ${page} de ${pages}`} />}
   </div>;

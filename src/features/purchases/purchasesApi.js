@@ -1,4 +1,5 @@
 import { resolveApiBaseUrl } from "../../shared/api/baseUrl.js";
+import { sessionAwareFetch } from "../../shared/api/sessionExpiry.js";
 
 export class PurchaseError extends Error {
   constructor(message, { status = 0, code = "error", field = null, replayed = false } = {}) {
@@ -34,7 +35,7 @@ function errorFor(status, data) {
 
 export function createPurchasesApi({ baseUrl = "", fetchImpl } = {}) {
   const base = String(baseUrl).replace(/\/+$/, "");
-  const doFetch = fetchImpl ?? ((...args) => globalThis.fetch(...args));
+  const doFetch = sessionAwareFetch(fetchImpl);
 
   async function request(path, { method = "GET", body, headers = {} } = {}) {
     if (!base) throw new PurchaseError(PURCHASE_MESSAGES.unconfigured, { code: "unconfigured" });

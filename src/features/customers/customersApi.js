@@ -1,4 +1,5 @@
 import { resolveApiBaseUrl } from "../../shared/api/baseUrl.js";
+import { sessionAwareFetch } from "../../shared/api/sessionExpiry.js";
 import { normalizeCustomer } from "../../domain/customerCommerce.js";
 
 export class CustomersApiError extends Error {
@@ -24,7 +25,7 @@ const validId = (value) => /^\d+$/.test(String(value)) && Number(value) > 0;
 
 export function createCustomersApi({ baseUrl = "", fetchImpl } = {}) {
   const base = String(baseUrl).trim().replace(/\/+$/, "");
-  const doFetch = fetchImpl ?? ((...args) => globalThis.fetch(...args));
+  const doFetch = sessionAwareFetch(fetchImpl);
 
   async function request(path, { method = "GET", body } = {}) {
     if (!base) throw new CustomersApiError("El servicio de clientes no está configurado.", { code: "unconfigured" });

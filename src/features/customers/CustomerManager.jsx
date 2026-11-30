@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { RotateCcw, Search, UserRoundPlus } from "lucide-react";
 import { Field, Pagination } from "../../shared/ui/ui.jsx";
 import { customersApi as defaultApi } from "./customersApi.js";
+import { EMAIL_RE, isMobilePhone } from "../../domain/validation.js";
+import { toE164 } from "../../domain/user.js";
 
 const PAGE_SIZE = 25;
 
@@ -17,7 +19,8 @@ export default function CustomerManager({ api = defaultApi }) {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [formOpen, setFormOpen] = useState(false);
-  const [draft, setDraft] = useState({ display_name: "", phone: "", email: "" });
+  const [draft, setDraft] = useState({ display_name: "", prefix: "+51", phone: "", email: "" });
+  const [formErrors, setFormErrors] = useState({});
   const [saving, setSaving] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [editDraft, setEditDraft] = useState({ display_name: "", phone: "", email: "" });
@@ -35,10 +38,17 @@ export default function CustomerManager({ api = defaultApi }) {
 
   const applySearch = (event) => { event.preventDefault(); setPage(1); setAppliedSearch(search.trim()); setAppliedOrigin(origin); };
   const create = async (event) => {
-    event.preventDefault(); setSaving(true); setError(""); setNotice("");
+    event.preventDefault(); setError(""); setNotice("");
+    const errors = {};
+    if (draft.display_name.trim().length < 3) errors.display_name = "Ingresa tu nombre y apellido.";
+    if (!isMobilePhone(draft.phone)) errors.phone = "Ingresa un número móvil de 9 dígitos.";
+    if (draft.email.trim() && !EMAIL_RE.test(draft.email.trim())) errors.email = "Ingresa un correo electrónico válido.";
+    setFormErrors(errors);
+    if (Object.keys(errors).length) return;
+    setSaving(true);
     try {
-      await api.create({ ...draft, display_name: draft.display_name.trim(), phone: draft.phone.trim(), email: draft.email.trim() || null });
-      setDraft({ display_name: "", phone: "", email: "" }); setFormOpen(false); setNotice("Cliente comercial registrado.");
+      await api.create({ display_name: draft.display_name.trim(), phone: toE164(draft.prefix, draft.phone), email: draft.email.trim() || null });
+      setDraft({ display_name: "", prefix: "+51", phone: "", email: "" }); setFormErrors({}); setFormOpen(false); setNotice("Cliente comercial registrado.");
       await load(appliedSearch, page, appliedOrigin);
     } catch (e) { setError(e.message || "No se pudo registrar el cliente."); }
     finally { setSaving(false); }
@@ -65,11 +75,11 @@ export default function CustomerManager({ api = defaultApi }) {
       <div className="page-head"><div><p className="kicker">Administración</p><h1 className="title">Clientes comerciales</h1></div><button className="btn btn--primary" type="button" onClick={() => setFormOpen((value) => !value)}><UserRoundPlus size={16} aria-hidden="true" />{formOpen ? "Cerrar formulario" : "Registrar cliente"}</button></div>
       <p className="muted">Los clientes presenciales pueden registrarse sin crear cuenta ni credenciales. Las coincidencias de contacto no se enlazan automáticamente.</p>
       {notice && <p className="form-alert" role="status">{notice}</p>}
-      {formOpen && <form className="jobtag commerce-card commerce-form" onSubmit={create}>
+      {formOpen && <form className="jobtag commerce-card commerce-form" onSubmit={create} noValidate>
         <h2 className="subtitle">Nuevo cliente comercial</h2>
-        <Field label="Nombre o razón social" htmlFor="customer-manager-name" required><input id="customer-manager-name" className="input" minLength={2} maxLength={200} required value={draft.display_name} onChange={(e) => setDraft({ ...draft, display_name: e.target.value })} /></Field>
-        <Field label="Teléfono" htmlFor="customer-manager-phone" required><input id="customer-manager-phone" className="input" minLength={7} maxLength={30} required value={draft.phone} onChange={(e) => setDraft({ ...draft, phone: e.target.value })} /></Field>
-        <Field label="Correo (opcional)" htmlFor="customer-manager-email"><input id="customer-manager-email" className="input" type="email" maxLength={255} value={draft.email} onChange={(e) => setDraft({ ...draft, email: e.target.value })} /></Field>
+        <Field label="Nombre o razón social" htmlFor="customer-manager-name" error={formErrors.display_name}><input id="customer-manager-name" className="input" maxLength={200} value={draft.display_name} aria-invalid={Boolean(formErrors.display_name)} onChange={(e) => { setDraft({ ...draft, display_name: e.target.value }); setFormErrors({ ...formErrors, display_name: "" }); }} /></Field>
+        <Field label="Teléfono Móvil" htmlFor="customer-manager-phone" error={formErrors.phone}><div className="phone-row"><select className="input" value={draft.prefix} onChange={(e) => setDraft({ ...draft, prefix: e.target.value })} aria-label="Código de país"><option value="+51">PE +51</option><option value="+56">CL +56</option><option value="+57">CO +57</option><option value="+52">MX +52</option></select><input id="customer-manager-phone" className="input" type="tel" inputMode="tel" autoComplete="tel-national" placeholder="987 654 321" value={draft.phone} aria-invalid={Boolean(formErrors.phone)} onChange={(e) => { setDraft({ ...draft, phone: e.target.value }); setFormErrors({ ...formErrors, phone: "" }); }} /></div></Field>
+        <Field label="Correo (opcional)" htmlFor="customer-manager-email" error={formErrors.email}><input id="customer-manager-email" className="input" type="email" maxLength={255} value={draft.email} aria-invalid={Boolean(formErrors.email)} onChange={(e) => { setDraft({ ...draft, email: e.target.value }); setFormErrors({ ...formErrors, email: "" }); }} /></Field>
         <button className="btn btn--primary" type="submit" disabled={saving}>{saving ? "Guardando…" : "Guardar cliente"}</button>
       </form>}
       <form className="customer-search" onSubmit={applySearch}><Field label="Buscar clientes" htmlFor="customer-manager-search"><input id="customer-manager-search" className="input" maxLength={200} placeholder="Nombre, correo o teléfono" value={search} onChange={(e) => setSearch(e.target.value)} /></Field><Field label="Origen" htmlFor="customer-manager-origin"><select id="customer-manager-origin" className="input" value={origin} onChange={(e) => setOrigin(e.target.value)}><option value="">Todos</option><option value="PORTAL">Portal</option><option value="MANUAL">Presencial</option></select></Field><button className="btn" type="submit"><Search size={16} aria-hidden="true" /> Buscar</button></form>

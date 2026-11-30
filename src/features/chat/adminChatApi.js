@@ -1,4 +1,5 @@
 import { resolveApiBaseUrl } from "../../shared/api/baseUrl.js";
+import { sessionAwareFetch } from "../../shared/api/sessionExpiry.js";
 import { ChatError } from "./chatApi.js";
 import { audioFilename } from "./voiceAudio.js";
 
@@ -36,7 +37,7 @@ function errorFor(status, data) {
 
 export function createAdminChatApi({ baseUrl = "", fetchImpl } = {}) {
   const base = String(baseUrl).trim().replace(/\/+$/, "");
-  const doFetch = fetchImpl ?? ((...args) => globalThis.fetch(...args));
+  const doFetch = sessionAwareFetch(fetchImpl);
 
   async function request(path, options = {}) {
     if (!base) throw new ChatError(MESSAGES.unconfigured, { code: "unconfigured" });

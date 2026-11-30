@@ -1,15 +1,97 @@
-import { useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { Barcode, Laptop, Lock, Save, Trash2, X } from "lucide-react";
+import { Barcode, ChevronDown, Laptop, Lock, Save, Trash2, X } from "lucide-react";
 import { BackLink, Field, InputIcon } from "../../shared/ui/ui.jsx";
 import { ConfirmDialog } from "../../shared/ui/ConfirmDialog.jsx";
 import { FormAlert } from "../../shared/ui/FormAlert.jsx";
 import { centsToInput } from "../../domain/money.js";
-import { validatePart } from "../../domain/inventory.js";
+import { PART_CATEGORIES, validatePart } from "../../domain/inventory.js";
 import { createIdempotencyKey } from "./inventoryApi.js";
 import { useInventory } from "./useInventory.js";
 
 const BACK = "/taller/inventario";
+
+function CategorySelect({ id, value, options, disabled, invalid, onChange }) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef(null);
+  const triggerRef = useRef(null);
+  const optionRefs = useRef([]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const closeOutside = (event) => {
+      if (!rootRef.current?.contains(event.target)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    optionRefs.current[Math.max(0, options.indexOf(value))]?.focus();
+    return () => document.removeEventListener("pointerdown", closeOutside);
+  }, [open, options, value]);
+
+  const choose = (category) => {
+    onChange(category);
+    setOpen(false);
+    triggerRef.current?.focus();
+  };
+
+  const moveFocus = (event, index) => {
+    let next = null;
+    if (event.key === "ArrowDown") next = (index + 1) % options.length;
+    if (event.key === "ArrowUp") next = (index - 1 + options.length) % options.length;
+    if (event.key === "Home") next = 0;
+    if (event.key === "End") next = options.length - 1;
+    if (next !== null) {
+      event.preventDefault();
+      optionRefs.current[next]?.focus();
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      setOpen(false);
+      triggerRef.current?.focus();
+    }
+  };
+
+  return (
+    <div className="category-select" ref={rootRef} onBlur={(event) => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+    }}>
+      <button
+        id={id}
+        ref={triggerRef}
+        type="button"
+        className="input category-select__trigger"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-invalid={invalid || undefined}
+        disabled={disabled || options.length === 0}
+        onClick={() => setOpen((current) => !current)}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            setOpen(true);
+          }
+        }}
+      >
+        <span>{value || "Selecciona una categoría"}</span><ChevronDown size={17} aria-hidden="true" />
+      </button>
+      {open && <div className="category-select__menu" role="listbox" aria-labelledby={id}>
+        {options.map((category, index) => <button
+          key={category}
+          ref={(element) => { optionRefs.current[index] = element; }}
+          type="button"
+          role="option"
+          aria-selected={value === category}
+          className={`category-select__option${value === category ? " is-selected" : ""}`}
+          onClick={() => choose(category)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              choose(category);
+            } else moveFocus(event, index);
+          }}
+        >{category}</button>)}
+      </div>}
+    </div>
+  );
+}
 
 /** Alta/edición de catálogo. Las existencias se crean o ajustan con operaciones separadas. */
 export default function PartForm({ api }) {
@@ -43,7 +125,7 @@ function PartEditor({ existing, inventory }) {
   const [form, setForm] = useState(() => ({
     sku: existing?.sku ?? "",
     name: existing?.name ?? "",
-    category: existing ? (existing.category ?? "") : (inventory.categories[0] ?? ""),
+    category: existing ? (existing.category ?? "") : (inventory.categories[0] ?? PART_CATEGORIES[0]),
     compat: existing?.compat ?? "",
     stock: existing ? String(existing.stock) : "",
     openingReason: "",
@@ -57,6 +139,10 @@ function PartEditor({ existing, inventory }) {
   const [confirming, setConfirming] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState("");
+  const categories = useMemo(() => [...new Set([
+    ...(inventory.categories.length ? inventory.categories : PART_CATEGORIES),
+    ...(form.category ? [form.category] : []),
+  ])], [inventory.categories, form.category]);
   const set = (key) => (e) => {
     setForm((f) => ({ ...f, [key]: key === "sku" ? e.target.value.toUpperCase() : e.target.value }));
     setErrors((current) => ({ ...current, [key]: undefined }));
@@ -139,15 +225,17 @@ function PartEditor({ existing, inventory }) {
             <div className="grid-2">
               <Field label="Código SKU" htmlFor="pf-sku" required={!editing} error={errors.sku} aside={editing && <span className="muted small">Identificador único</span>}>
                 <InputIcon icon={editing ? null : Barcode} suffix={editing ? <Lock size={16} aria-label="No editable" /> : null}>
-                  <input id="pf-sku" className={`input mono${editing ? " input--locked" : " input--icon"}`} placeholder="SSD-NVME-2TB-KC" value={form.sku} onChange={set("sku")} readOnly={editing} disabled={Boolean(pendingOpening)} />
+                  <input id="pf-sku" className={`input mono${editing ? " input--locked" : " input--icon"}`} placeholder="SSD-NVME-2TB-KC" maxLength={50} value={form.sku} onChange={set("sku")} readOnly={editing} disabled={Boolean(pendingOpening)} />
                 </InputIcon>
               </Field>
               <Field label="Categoría de Componente" htmlFor="pf-cat" required error={errors.category}>
-                <input id="pf-cat" className="input" list="pf-category-options" maxLength={50} value={form.category} onChange={set("category")} autoComplete="off" disabled={Boolean(pendingOpening)} />
-                <datalist id="pf-category-options">{inventory.categories.map((category) => <option key={category} value={category} />)}</datalist>
+                <CategorySelect id="pf-cat" value={form.category} options={categories} disabled={Boolean(pendingOpening)} invalid={Boolean(errors.category)} onChange={(category) => {
+                  setForm((current) => ({ ...current, category }));
+                  setErrors((current) => ({ ...current, category: undefined }));
+                }} />
               </Field>
             </div>
-            <Field label="Nombre y Descripción del Componente" htmlFor="pf-name" required error={errors.name}>
+            <Field label="Nombre del Componente" htmlFor="pf-name" required error={errors.name}>
               <input id="pf-name" className="input" placeholder="SSD NVMe M.2 2TB Kingston KC3000 PCIe 4.0" value={form.name} onChange={set("name")} disabled={Boolean(pendingOpening)} />
             </Field>
             <Field label="Equipos y Modelos Compatibles" htmlFor="pf-compat">

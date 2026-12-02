@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
-import { Bot, CalendarDays, CircleCheck, MessageSquareText, Save, UserRound } from "lucide-react";
+import { Bot, CalendarDays, CircleCheck, MessageSquareText, Plus, Save, Trash2, UserRound } from "lucide-react";
 import { BackLink, Field, Toast } from "../../shared/ui/ui.jsx";
 import { useStore } from "../../state/store.jsx";
 import { formatPEN, parseMoney } from "../../domain/money.js";
@@ -37,7 +37,7 @@ export default function TicketDetail() {
   const [loading, setLoading] = useState(apiMode);
   const [saving, setSaving] = useState(false);
   const [quoteFormOpen, setQuoteFormOpen] = useState(false);
-  const [quoteDraft, setQuoteDraft] = useState({ laborTaskType: "maintenance", parts: [], observations: "" });
+  const [quoteDraft, setQuoteDraft] = useState({ laborTaskType: "maintenance", laborCost: "", parts: [], observations: "" });
   const [parts, setParts] = useState([]);
   const [quoteError, setQuoteError] = useState("");
   const [inventoryError, setInventoryError] = useState("");
@@ -108,9 +108,7 @@ export default function TicketDetail() {
   const whatsappDigits = ticket.phone.replace(/\D/g, "");
   const quote = ticket.quote;
   const quoteHistory = Array.isArray(ticket.quotes) ? ticket.quotes : quote ? [quote] : [];
-  const serviceQuoteType = ticket.requestType === "PC_BUILD"
-    ? "PC_BUILD"
-    : SERVICE_REPAIR_TYPES.has(ticket.requestType) ? "REPAIR" : null;
+  const serviceQuoteType = SERVICE_REPAIR_TYPES.has(ticket.requestType) ? "REPAIR" : null;
   const laborTaskOptions = serviceQuoteType === "PC_BUILD"
     ? [{ value: "pc_build", label: "Armado de PC" }]
     : [{ value: "maintenance", label: "Mantenimiento / reparación" }, { value: "diagnosis", label: "Diagnóstico" }];
@@ -121,7 +119,7 @@ export default function TicketDetail() {
       setQuoteError("Este tipo de ticket no admite cotizaciones de servicio desde esta pantalla.");
       return;
     }
-    setQuoteDraft({ laborTaskType: serviceQuoteType === "PC_BUILD" ? "pc_build" : "maintenance", parts: [], observations: "" });
+    setQuoteDraft({ laborTaskType: serviceQuoteType === "PC_BUILD" ? "pc_build" : "maintenance", laborCost: "", parts: [], observations: "" });
     if (inventoryApi.mode !== "api") { setParts([]); setInventoryError("El inventario no está conectado; puedes continuar con una cotización solo de mano de obra."); return; }
     try { setParts(await inventoryApi.list()); }
     catch (e) { setParts([]); setInventoryError(`${e.message || "No se pudo cargar el inventario."} Puedes continuar con una cotización solo de mano de obra.`); }
@@ -134,6 +132,16 @@ export default function TicketDetail() {
     }
     const selectedParts = [];
     for (const line of quoteDraft.parts) {
+      if (line.kind === "custom") {
+        const description = line.description.trim();
+        const price = Number(line.unitPrice);
+        const quantity = Number(line.quantity);
+        if (!description || description.length > 150 || !Number.isFinite(price) || price < 0 || !Number.isInteger(quantity) || quantity < 1 || quantity > 1000) {
+          setQuoteError("Completa la descripción, precio y cantidad de cada concepto libre."); return;
+        }
+        selectedParts.push({ spare_part_id: null, description, unit_price: price.toFixed(2), quantity });
+        continue;
+      }
       const sparePartId = Number(line.sparePartId);
       const quantity = Number(line.quantity);
       const selectedPart = parts.find((part) => part.id === sparePartId);
@@ -148,11 +156,14 @@ export default function TicketDetail() {
       }
       selectedParts.push({ spare_part_id: sparePartId, quantity });
     }
+    const laborCost = Number(quoteDraft.laborCost);
+    if (!Number.isFinite(laborCost) || laborCost < 0 || !/^\d{1,8}(\.\d{1,2})?$/.test(quoteDraft.laborCost)) { setQuoteError("Ingresa un importe válido para la mano de obra."); return; }
     setQuoteSaving(true); setQuoteError("");
     try {
       const created = await ticketsApi.createServiceQuote(id, {
         quote_type: serviceQuoteType,
         labor_task_type: serviceQuoteType === "PC_BUILD" ? "pc_build" : quoteDraft.laborTaskType,
+        labor_cost: laborCost.toFixed(2),
         parts: selectedParts,
         observations: quoteDraft.observations.trim() || null,
       });
@@ -160,6 +171,7 @@ export default function TicketDetail() {
       const createdQuote = normalizeTicketQuote({
         ...created,
         lines: selectedParts.map((line) => {
+          if (!line.spare_part_id) return { spare_part_id: null, name_snapshot: line.description, quantity: line.quantity, unit_price: line.unit_price, subtotal: (Number(line.unit_price) * line.quantity).toFixed(2) };
           const part = parts.find((item) => item.id === line.spare_part_id);
           return {
             spare_part_id: part.id,
@@ -257,15 +269,25 @@ export default function TicketDetail() {
           {quoteFormOpen && <form className="commerce-form" onSubmit={createQuote}>
             <h3 className="subtitle">Nueva cotización</h3>
             <p className="small muted">Tipo de cotización: {quoteTypeLabel[serviceQuoteType]}. Se determina por el tipo de ticket.</p>
+            <Field label="Mano de obra (S/)" htmlFor="service-quote-labor-cost" required><input id="service-quote-labor-cost" className="input" type="number" min="0" max="99999999.99" step="0.01" inputMode="decimal" value={quoteDraft.laborCost} onChange={(e) => setQuoteDraft({ ...quoteDraft, laborCost: e.target.value })} /></Field>
             {serviceQuoteType === "PC_BUILD"
-              ? <p className="small muted">Mano de obra: armado de PC. El importe lo calcula el backend.</p>
+              ? <p className="small muted">Mano de obra: armado de PC.</p>
               : <Field label="Tipo de mano de obra" htmlFor="service-quote-labor-task" required><select id="service-quote-labor-task" className="input" value={quoteDraft.laborTaskType} onChange={(e) => setQuoteDraft({ ...quoteDraft, laborTaskType: e.target.value })}>{laborTaskOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></Field>}
             <section className="commerce-form__lines" aria-label="Repuestos de la cotización">
               <div className="commerce-card__head"><h4 className="subtitle">Repuestos (opcional)</h4><button type="button" className="btn btn--sm" disabled={!parts.length} onClick={() => setQuoteDraft((current) => ({ ...current, parts: [...current.parts, { sparePartId: "", quantity: "1" }] }))}>Añadir repuesto</button></div>
               {!quoteDraft.parts.length && <p className="small muted">Puedes crear una cotización solo de mano de obra.</p>}
-              {quoteDraft.parts.map((line, index) => <div className="grid-2 commerce-line-form" key={index}>
+              {quoteDraft.parts.map((line, index) => line.kind !== "custom" && <div className="grid-2 commerce-line-form" key={index}>
                 <Field label={`Repuesto ${index + 1}`} htmlFor={`service-quote-part-${index}`} required><select id={`service-quote-part-${index}`} className="input" value={line.sparePartId} onChange={(e) => setQuoteDraft((current) => ({ ...current, parts: current.parts.map((item, itemIndex) => itemIndex === index ? { ...item, sparePartId: e.target.value } : item) }))}><option value="">Selecciona un artículo</option>{parts.map((part) => <option key={part.id} value={part.id} disabled={part.stock < 1}>{part.name} · {part.stock} disponibles · {formatPEN(part.price)}</option>)}</select></Field>
                 <div className="commerce-line-form__quantity"><Field label="Cantidad" htmlFor={`service-quote-quantity-${index}`} required><input id={`service-quote-quantity-${index}`} className="input" type="number" min="1" max="1000" value={line.quantity} onChange={(e) => setQuoteDraft((current) => ({ ...current, parts: current.parts.map((item, itemIndex) => itemIndex === index ? { ...item, quantity: e.target.value } : item) }))} /></Field><button type="button" className="btn btn--sm" onClick={() => setQuoteDraft((current) => ({ ...current, parts: current.parts.filter((_, itemIndex) => itemIndex !== index) }))}>Quitar</button></div>
+              </div>)}
+            </section>
+            <section className="commerce-form__lines" aria-label="Conceptos libres">
+              <div className="commerce-card__head"><h4 className="subtitle">Conceptos libres (opcional)</h4><button type="button" className="btn btn--sm" onClick={() => setQuoteDraft((current) => ({ ...current, parts: [...current.parts, { kind: "custom", description: "", unitPrice: "", quantity: "1" }] }))}><Plus size={14} aria-hidden="true"/> Añadir concepto</button></div>
+              {quoteDraft.parts.map((line, index) => line.kind === "custom" && <div className="grid-2 commerce-line-form" key={`custom-${index}`}>
+                <Field label={`Concepto ${index + 1}`} htmlFor={`service-quote-custom-${index}`} required><input id={`service-quote-custom-${index}`} className="input" maxLength={150} value={line.description} onChange={(e) => setQuoteDraft((current) => ({ ...current, parts: current.parts.map((item, itemIndex) => itemIndex === index ? { ...item, description: e.target.value } : item) }))} /></Field>
+                <Field label="Precio unitario (S/)" htmlFor={`service-quote-price-${index}`} required><input id={`service-quote-price-${index}`} className="input" type="number" min="0" step="0.01" value={line.unitPrice} onChange={(e) => setQuoteDraft((current) => ({ ...current, parts: current.parts.map((item, itemIndex) => itemIndex === index ? { ...item, unitPrice: e.target.value } : item) }))} /></Field>
+                <Field label="Cantidad" htmlFor={`service-quote-custom-quantity-${index}`} required><input id={`service-quote-custom-quantity-${index}`} className="input" type="number" min="1" max="1000" value={line.quantity} onChange={(e) => setQuoteDraft((current) => ({ ...current, parts: current.parts.map((item, itemIndex) => itemIndex === index ? { ...item, quantity: e.target.value } : item) }))} /></Field>
+                <button type="button" className="btn btn--sm" onClick={() => setQuoteDraft((current) => ({ ...current, parts: current.parts.filter((_, itemIndex) => itemIndex !== index) }))}><Trash2 size={14} aria-hidden="true"/> Quitar concepto</button>
               </div>)}
             </section>
             {inventoryError && <p className="small muted" role="status">{inventoryError}</p>}

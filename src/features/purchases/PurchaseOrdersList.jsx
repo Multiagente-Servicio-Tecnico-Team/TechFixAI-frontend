@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Plus, Search } from "lucide-react";
+import { Building2, Plus, Search } from "lucide-react";
 import { formatPurchaseMoney, parsePurchaseMoney, PURCHASE_ORDER_STATUS_LABELS } from "../../domain/purchases.js";
 import { Field, Pagination } from "../../shared/ui/ui.jsx";
 import { FormAlert } from "../../shared/ui/FormAlert.jsx";
@@ -25,10 +25,10 @@ export default function PurchaseOrdersList() {
       <div>
         <p className="kicker">TALLER · ADMINISTRACIÓN</p>
         <h1 className="title">Órdenes de compra</h1>
-        <p className="muted">Solicitudes a proveedores, separadas de sus comprobantes.</p>
+        <p className="muted">Órdenes emitidas y recepciones de mercancía.</p>
       </div>
       <div className="btn-row">
-        <Link className="btn" to="/taller/compras">Comprobantes</Link>
+        <Link className="btn" to="/taller/compras/proveedores"><Building2 size={16} aria-hidden="true" /> Proveedores</Link>
         <Link className="btn btn--primary" to="/taller/compras/ordenes/nuevo"><Plus size={16} aria-hidden="true" /> Nueva orden</Link>
       </div>
     </div>

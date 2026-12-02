@@ -61,6 +61,13 @@ export function normalizeCommercialQuote(dto = {}) {
   const kind = dto.kind ?? dto.quote_type ?? "UNKNOWN";
   const status = dto.status ?? "UNKNOWN";
   const paymentStatus = dto.payment_status ?? null;
+  const reservationStatus = dto.inventory_reservation_status ?? null;
+  const reservationStatusLabel = reservationStatus === "NOT_REQUIRED"
+    ? "No aplica a conceptos libres"
+    : reservationStatus === "RESERVED" ? "Reservado"
+      : reservationStatus === "RELEASED" ? "Liberado"
+        : reservationStatus === "CONSUMED" ? "Consumido"
+          : reservationStatus === "NOT_RESERVED" ? "Sin reserva" : reservationStatus;
   return {
     ...dto,
     id: positiveId(dto.id),
@@ -73,7 +80,8 @@ export function normalizeCommercialQuote(dto = {}) {
     totalAmount: dto.total_amount ?? null,
     paymentStatus,
     paymentStatusLabel: paymentStatus ? (PAYMENT_STATUS_LABEL[paymentStatus] ?? "Estado no disponible") : null,
-    reservationStatus: dto.inventory_reservation_status ?? null,
+    reservationStatus,
+    reservationStatusLabel,
     lines: Array.isArray(dto.lines) ? dto.lines.map((line) => ({
       ...line,
       sparePartId: positiveId(line.spare_part_id),

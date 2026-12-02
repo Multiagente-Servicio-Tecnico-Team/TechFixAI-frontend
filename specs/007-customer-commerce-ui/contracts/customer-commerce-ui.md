@@ -56,3 +56,6 @@ El contrato HTTP canónico se mantiene en el backend: [customer-commerce.openapi
 3. La especificación permite cotizaciones de venta sin ticket y pagos separados; los formularios/pantallas anteriores orientados a tickets no deben forzar una relación a ticket ni marcar la cotización como pagada al aceptarla.
 4. Aunque el contrato define el perfil comercial ligado a sesión, el código backend actual no crea ese perfil al registrar ni lo carga en `SessionCustomer`. Este es un prerrequisito backend para las operaciones portal.
 5. El endpoint de enlace cuenta-cliente requiere un `user_id` conocido y confirmación de identidad, sin operación para descubrir candidatos. No se crea un enlace automático ni una pantalla que solicite IDs manuales.
+## Addendum 2026-11-30: cotización manual y conceptos libres
+
+Las cotizaciones de servicio de ADMIN envían labor_cost ingresado por persona. Las líneas aceptan spare_part_id para inventario o description + unit_price para un concepto libre, más quantity. El backend calcula los importes. En ventas, líneas libres no reservan stock y se trasladan al detalle de venta cuando se confirma el pago. Compras abre en órdenes; la carga PDF se mantiene pendiente.

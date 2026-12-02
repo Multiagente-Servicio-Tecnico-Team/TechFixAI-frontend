@@ -60,7 +60,7 @@ export default function CustomerQuotes({ api = defaultApi }) {
             </ul>
             <div className="commerce-card__total"><span>Total</span><strong>{amount(quote.totalAmount)}</strong></div>
             {quote.expires_at && <p className="small muted">Vence: {new Date(quote.expires_at).toLocaleString("es-PE", { dateStyle: "medium", timeStyle: "short" })}</p>}
-            <div className="commerce-statuses"><span>Oferta: {quote.statusLabel}</span>{quote.paymentStatusLabel && <span>Pago: {quote.paymentStatusLabel}</span>}{quote.reservationStatus && quote.kind === "DIRECT_SALE" && <span>Reserva: {quote.reservationStatus}</span>}</div>
+            <div className="commerce-statuses"><span>Oferta: {quote.statusLabel}</span>{quote.paymentStatusLabel && <span>Pago: {quote.paymentStatusLabel}</span>}{quote.reservationStatus && quote.kind === "DIRECT_SALE" && <span>Reserva: {quote.reservationStatusLabel}</span>}</div>
             {quote.status === "PENDING" && <button className="btn btn--primary" type="button" disabled={busyId !== null} onClick={() => accept(quote)}><CircleCheck size={16} aria-hidden="true" />{busyId === quote.id ? "Enviando…" : "Aceptar cotización"}</button>}
           </article>
         ))}

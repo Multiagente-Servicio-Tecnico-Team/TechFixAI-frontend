@@ -1,4 +1,4 @@
-import { Outlet, Route, Routes } from "react-router-dom";
+import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { RequireRole } from "../features/auth/RequireRole.jsx";
 import { ScrollManager } from "./ScrollManager.jsx";
 import AuthLayout from "./layouts/AuthLayout.jsx";
@@ -31,9 +31,6 @@ import AccountingJournal from "../features/accounting/reports/AccountingJournal.
 import AccountingLedger from "../features/accounting/reports/AccountingLedger.jsx";
 import AccountingTrialBalance from "../features/accounting/reports/AccountingTrialBalance.jsx";
 import TicketAdminRoute from "../features/workshop/TicketAdminRoute.jsx";
-import PurchasesList from "../features/purchases/PurchasesList.jsx";
-import PurchaseCreate from "../features/purchases/PurchaseCreate.jsx";
-import PurchaseDetail from "../features/purchases/PurchaseDetail.jsx";
 import PurchaseOrdersList from "../features/purchases/PurchaseOrdersList.jsx";
 import PurchaseOrderCreate from "../features/purchases/PurchaseOrderCreate.jsx";
 import PurchaseOrderDetail from "../features/purchases/PurchaseOrderDetail.jsx";
@@ -97,8 +94,8 @@ export default function App() {
             <Route path="/taller/contabilidad/informes/balance" element={<AccountingTrialBalance />} />
           </Route>
           <Route element={<RequireRole role="staff" accountRole="ADMIN" deniedStateKey="purchasesDenied" deniedTo="/taller/inventario"><Outlet /></RequireRole>}>
-            <Route path="/taller/compras" element={<PurchasesList />} />
-            <Route path="/taller/compras/nuevo" element={<PurchaseCreate />} />
+            <Route path="/taller/compras" element={<PurchaseOrdersList />} />
+            <Route path="/taller/compras/nuevo" element={<Navigate to="/taller/compras" replace />} />
             <Route path="/taller/compras/ordenes" element={<PurchaseOrdersList />} />
             <Route path="/taller/compras/ordenes/nuevo" element={<PurchaseOrderCreate />} />
             <Route path="/taller/compras/ordenes/:id/editar" element={<PurchaseOrderCreate />} />
@@ -106,7 +103,7 @@ export default function App() {
             <Route path="/taller/compras/proveedores" element={<SupplierList />} />
             <Route path="/taller/compras/proveedores/nuevo" element={<SupplierForm />} />
             <Route path="/taller/compras/proveedores/:id/editar" element={<SupplierForm />} />
-            <Route path="/taller/compras/:id" element={<PurchaseDetail />} />
+            <Route path="/taller/compras/:id" element={<Navigate to="/taller/compras" replace />} />
           </Route>
           <Route element={<RequireRole role="staff" accountRole="ADMIN" deniedStateKey="commerceDenied" deniedTo="/taller/inventario"><Outlet /></RequireRole>}>
             <Route path="/taller/clientes" element={<CustomerManager />} />

@@ -93,7 +93,7 @@ export default function AdminCommerce({ api = defaultApi }) {
           <div className="commerce-card__head"><div><p className="kicker">Oferta #{quote.id}</p><h3 className="subtitle">{quote.customer_name || quote.customer?.display_name || `Cliente #${quote.customerId}`}</h3></div><span className="stamp">{quote.statusLabel}</span></div>
           <ul className="commerce-lines">{quote.lines.map((line, index) => <li key={`${line.sparePartId}-${index}`}><span>{line.name} × {line.quantity}</span><span className="mono">{amount(line.subtotal)}</span></li>)}</ul>
           <div className="commerce-card__total"><span>Total</span><strong>{amount(quote.totalAmount)}</strong></div>
-          <div className="commerce-statuses"><span>Oferta: {quote.statusLabel}</span>{quote.paymentStatusLabel && <span>Pago: {quote.paymentStatusLabel}</span>}<span>Reserva: {quote.reservationStatus || "No informada"}</span></div>
+          <div className="commerce-statuses"><span>Oferta: {quote.statusLabel}</span>{quote.paymentStatusLabel && <span>Pago: {quote.paymentStatusLabel}</span>}<span>Reserva: {quote.reservationStatusLabel || "No informada"}</span></div>
           <div className="btn-row">
             {quote.status === "PENDING" && <button className="btn" type="button" disabled={working} onClick={() => setActiveAcceptance(quote)}>Registrar aceptación presencial</button>}
             {quote.status === "ACCEPTED" && quote.paymentStatus === "PENDING" && <button className="btn btn--primary" type="button" disabled={working} onClick={() => setActiveQuote(quote)}>Confirmar pago recibido</button>}

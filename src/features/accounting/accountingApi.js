@@ -106,6 +106,8 @@ export function createAccountingApi({ baseUrl = "", fetchImpl } = {}) {
     async listCategories() {
       return request("/categories");
     },
+    async getCompanyProfile() { return request("/company-profile"); },
+    async saveCompanyProfile(payload) { return request("/company-profile", { method: "PUT", body: payload }); },
     async listPlans() { return request("/plans"); },
     async createPlan(payload) { return request("/plans", { method: "POST", body: payload }); },
     async setDefaultPlan(planId) { return request(`/plans/${encodeURIComponent(planId)}/default`, { method: "PUT" }); },

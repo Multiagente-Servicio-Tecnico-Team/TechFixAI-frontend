@@ -74,11 +74,6 @@ export function createCustomersApi({ baseUrl = "", fetchImpl } = {}) {
     async create({ display_name, phone, email = null }) {
       return normalizeCustomer(await request("", { method: "POST", body: { display_name: display_name.trim(), phone: phone.trim(), email: email?.trim() || null } }));
     },
-    async update(id, patch) {
-      if (!validId(id)) throw new CustomersApiError(MESSAGES[404], { status: 404, code: "not_found" });
-      const body = Object.fromEntries(Object.entries(patch).map(([key, value]) => [key, key === "email" && !String(value ?? "").trim() ? null : typeof value === "string" ? value.trim() : value]));
-      return normalizeCustomer(await request(`/${encodeURIComponent(id)}`, { method: "PATCH", body }));
-    },
   };
 }
 

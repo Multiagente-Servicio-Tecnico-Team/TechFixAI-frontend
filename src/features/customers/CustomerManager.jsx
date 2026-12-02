@@ -22,8 +22,6 @@ export default function CustomerManager({ api = defaultApi }) {
   const [draft, setDraft] = useState({ display_name: "", prefix: "+51", phone: "", email: "" });
   const [formErrors, setFormErrors] = useState({});
   const [saving, setSaving] = useState(false);
-  const [editingId, setEditingId] = useState(null);
-  const [editDraft, setEditDraft] = useState({ display_name: "", phone: "", email: "" });
 
   const load = useCallback(async (term = appliedSearch, nextPage = page, nextOrigin = appliedOrigin) => {
     setLoading(true); setError("");
@@ -54,20 +52,6 @@ export default function CustomerManager({ api = defaultApi }) {
     finally { setSaving(false); }
   };
 
-  const beginEdit = (customer) => {
-    setEditingId(customer.id);
-    setEditDraft({ display_name: customer.name, phone: customer.phone, email: customer.email || "" });
-    setError(""); setNotice("");
-  };
-  const saveEdit = async (event) => {
-    event.preventDefault(); setSaving(true); setError(""); setNotice("");
-    try {
-      await api.update(editingId, { ...editDraft, email: editDraft.email.trim() || null });
-      setEditingId(null); setNotice("Datos comerciales actualizados."); await load(appliedSearch, page, appliedOrigin);
-    } catch (e) { setError(e.message || "No se pudieron actualizar los datos."); }
-    finally { setSaving(false); }
-  };
-
   const pages = Math.max(1, Math.ceil(result.total / PAGE_SIZE));
   return (
     <div className="page commerce-page">
@@ -90,12 +74,6 @@ export default function CustomerManager({ api = defaultApi }) {
           <p>{customer.phone}</p><p>{customer.email || "Sin correo"}</p>
           <p className="small muted">{customer.accountLinked ? "Cuenta del portal vinculada" : "Sin cuenta de acceso"}</p>
           {!customer.active && <span className="stamp stamp--warn">Inactivo</span>}
-          {editingId === customer.id ? <form className="commerce-form" onSubmit={saveEdit}>
-            <Field label="Nombre o razón social" htmlFor={`edit-customer-name-${customer.id}`} required><input id={`edit-customer-name-${customer.id}`} className="input" minLength={2} maxLength={200} required value={editDraft.display_name} onChange={(e) => setEditDraft({ ...editDraft, display_name: e.target.value })} /></Field>
-            <Field label="Teléfono" htmlFor={`edit-customer-phone-${customer.id}`} required><input id={`edit-customer-phone-${customer.id}`} className="input" minLength={7} maxLength={30} required value={editDraft.phone} onChange={(e) => setEditDraft({ ...editDraft, phone: e.target.value })} /></Field>
-            <Field label="Correo (opcional)" htmlFor={`edit-customer-email-${customer.id}`}><input id={`edit-customer-email-${customer.id}`} className="input" type="email" maxLength={255} value={editDraft.email} onChange={(e) => setEditDraft({ ...editDraft, email: e.target.value })} /></Field>
-            <div className="btn-row"><button className="btn btn--primary" type="submit" disabled={saving}>{saving ? "Guardando…" : "Guardar cambios"}</button><button className="btn" type="button" onClick={() => setEditingId(null)}>Cancelar</button></div>
-          </form> : <button className="btn btn--sm" type="button" onClick={() => beginEdit(customer)}>Editar datos comerciales</button>}
         </article>)}</div>
         <Pagination page={page} pages={pages} onChange={setPage} label={`${result.total} clientes`} />
       </>}

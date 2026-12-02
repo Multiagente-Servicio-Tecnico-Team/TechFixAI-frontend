@@ -106,9 +106,12 @@ export function createCommerceApi({ baseUrl = "", fetchImpl, createIdempotencyKe
     async getMySalesOrder(id) {
       return normalizeSalesOrder(await request(idPath(id, "/api/customer/sales-orders")));
     },
-    async listAdminSalesQuotes({ customerId, status, limit = 50, offset = 0 } = {}) {
+    async listAdminSalesQuotes({ customerId, search, fromDate, toDate, status, limit = 50, offset = 0 } = {}) {
       const query = new URLSearchParams({ limit: String(limit), offset: String(offset) });
       if (validId(customerId)) query.set("customer_id", String(customerId));
+      if (search?.trim()) query.set("search", search.trim());
+      if (fromDate) query.set("from_date", fromDate);
+      if (toDate) query.set("to_date", toDate);
       if (status) query.set("status", status);
       return list(`/api/admin/sales-quotes?${query}`, ["quotes", "items"], normalizeCommercialQuote);
     },

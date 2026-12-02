@@ -21,6 +21,7 @@ import Inventory from "../features/workshop/Inventory.jsx";
 import InventoryMovements from "../features/workshop/InventoryMovements.jsx";
 import PartForm from "../features/workshop/PartForm.jsx";
 import AccountingList from "../features/accounting/AccountingList.jsx";
+import CompanyProfile from "../features/accounting/CompanyProfile.jsx";
 import AccountingCreate from "../features/accounting/AccountingCreate.jsx";
 import AccountingDetail from "../features/accounting/AccountingDetail.jsx";
 import AccountingPlans from "../features/accounting/plans/AccountingPlans.jsx";
@@ -33,6 +34,7 @@ import AccountingTrialBalance from "../features/accounting/reports/AccountingTri
 import TicketAdminRoute from "../features/workshop/TicketAdminRoute.jsx";
 import PurchaseOrdersList from "../features/purchases/PurchaseOrdersList.jsx";
 import PurchaseOrderCreate from "../features/purchases/PurchaseOrderCreate.jsx";
+import SalesQuoteCreate from "../features/commerce/SalesQuoteCreate.jsx";
 import PurchaseOrderDetail from "../features/purchases/PurchaseOrderDetail.jsx";
 import SupplierList from "../features/purchases/SupplierList.jsx";
 import SupplierForm from "../features/purchases/SupplierForm.jsx";
@@ -82,6 +84,7 @@ export default function App() {
             <Route path="/taller/asistente" element={<AdminChat />} />
           </Route>
           <Route element={<RequireRole role="staff" accountRole="ADMIN" deniedTo="/taller/inventario"><Outlet /></RequireRole>}>
+            <Route path="/taller/empresa" element={<CompanyProfile />} />
             <Route path="/taller/contabilidad" element={<AccountingList />} />
             <Route path="/taller/contabilidad/nuevo" element={<AccountingCreate />} />
             <Route path="/taller/contabilidad/:id" element={<AccountingDetail />} />
@@ -107,6 +110,7 @@ export default function App() {
           </Route>
           <Route element={<RequireRole role="staff" accountRole="ADMIN" deniedStateKey="commerceDenied" deniedTo="/taller/inventario"><Outlet /></RequireRole>}>
             <Route path="/taller/clientes" element={<CustomerManager />} />
+            <Route path="/taller/ventas/nueva" element={<SalesQuoteCreate />} />
             <Route path="/taller/ventas" element={<AdminCommerce />} />
           </Route>
         </Route>

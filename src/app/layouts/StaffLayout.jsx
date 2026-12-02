@@ -1,5 +1,5 @@
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { Archive, BadgeDollarSign, BookOpen, ExternalLink, MessageSquareText, PlusCircle, ShoppingCart, Users, Wrench } from "lucide-react";
+import { Archive, BadgeDollarSign, BookOpen, Building2, ExternalLink, MessageSquareText, PlusCircle, ShoppingCart, Users, Wrench } from "lucide-react";
 import Logo from "../../shared/ui/Logo.jsx";
 import ThemeToggle from "../../shared/ui/ThemeToggle.jsx";
 import { useStore } from "../../state/store.jsx";
@@ -35,6 +35,7 @@ export default function StaffLayout() {
         <div className="strip__actions">
           <ThemeToggle />
           <UserMenu extra={<>
+            {isAdmin && <Link to="/taller/empresa" className="user-menu__item"><Building2 size={16} aria-hidden="true" /> Datos de empresa</Link>}
             {isAdmin && <Link to="/taller/contabilidad" className="user-menu__item accounting-menu-link"><BookOpen size={16} aria-hidden="true" /> Contabilidad</Link>}
             {isAdmin && <Link to="/taller/compras" className="user-menu__item purchases-menu-link"><ShoppingCart size={16} aria-hidden="true" /> Compras</Link>}
             {isAdmin && <Link to="/taller/clientes" className="user-menu__item"><Users size={16} aria-hidden="true" /> Clientes</Link>}

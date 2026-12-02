@@ -55,3 +55,6 @@ Dónde está explicado cada tema. Antes de documentar algo nuevo, revisa si ya e
 
 - Frontend: https://techfixai.vercel.app (Vercel). También existe la publicación anterior en Netlify.
 - API: Render; el frontend la llama por `/backend/*` en el mismo dominio para que la cookie de sesión funcione.
+| specs/012-cotizaciones-conceptos-libres-compras.md | Cotizaciones con mano de obra editable y conceptos libres; Compras centrada en órdenes, PDF pendiente |
+
+- Perfil de empresa para PLE: nueva ruta /taller/empresa y enlace desde menú de usuario ADMIN.

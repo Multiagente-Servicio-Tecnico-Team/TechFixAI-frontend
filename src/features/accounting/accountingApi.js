@@ -1,4 +1,5 @@
 import { resolveApiBaseUrl } from "../../shared/api/baseUrl.js";
+import { sessionAwareFetch } from "../../shared/api/sessionExpiry.js";
 
 export class AccountingError extends Error {
   constructor(message, { status = 0, code = "error" } = {}) {
@@ -32,7 +33,7 @@ function errorForStatus(status) {
 
 export function createAccountingApi({ baseUrl = "", fetchImpl } = {}) {
   const base = String(baseUrl).replace(/\/+$/, "");
-  const doFetch = fetchImpl ?? ((...args) => globalThis.fetch(...args));
+  const doFetch = sessionAwareFetch(fetchImpl);
   const root = "/api/admin/accounting";
 
   const queryString = (filters, names) => {
@@ -105,6 +106,8 @@ export function createAccountingApi({ baseUrl = "", fetchImpl } = {}) {
     async listCategories() {
       return request("/categories");
     },
+    async getCompanyProfile() { return request("/company-profile"); },
+    async saveCompanyProfile(payload) { return request("/company-profile", { method: "PUT", body: payload }); },
     async listPlans() { return request("/plans"); },
     async createPlan(payload) { return request("/plans", { method: "POST", body: payload }); },
     async setDefaultPlan(planId) { return request(`/plans/${encodeURIComponent(planId)}/default`, { method: "PUT" }); },

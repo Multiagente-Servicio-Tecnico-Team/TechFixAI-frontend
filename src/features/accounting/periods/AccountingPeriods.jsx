@@ -81,7 +81,7 @@ export default function AccountingPeriods() {
     {state === "ready" && <>
       {!result.items.length ? <div className="jobtag empty">No hay periodos en el rango seleccionado. Para cerrar un mes nuevo, selecciónalo en “Cerrar un mes”.</div> : <div className="accounting-list">{result.items.map((period) => <article className="jobtag accounting-card" key={periodName(period)}>
         <div className="accounting-card__top"><h2 className="subtitle">{periodName(period)}</h2><span className={`badge ${period.status === "CLOSED" ? "badge--warn" : "badge--ok"}`}>{period.status === "CLOSED" ? "Cerrado" : "Abierto"}</span></div>
-        <dl className="accounting-summary"><div><dt>Última transición</dt><dd>{dateTime(period.last_transition_at)}</dd></div><div><dt>Responsable (ID)</dt><dd>{period.last_transition_by ?? "—"}</dd></div><div><dt>Motivo</dt><dd>{period.last_reason || "—"}</dd></div></dl>
+        <dl className="accounting-summary"><div><dt>Última transición</dt><dd>{dateTime(period.last_transition_at)}</dd></div><div><dt>Responsable</dt><dd>{period.last_transition_name || "Personal del taller"}</dd></div><div><dt>Motivo</dt><dd>{period.last_reason || "—"}</dd></div></dl>
         <div className="btn-row"><Link className="btn" to={`/taller/contabilidad/periodos/${period.year}/${String(period.month).padStart(2, "0")}/eventos`}>Ver historial</Link>{period.status === "CLOSED" ? <button type="button" className="btn" onClick={() => beginReopen(period)}>Reabrir</button> : <button type="button" className="btn" onClick={() => beginClose(periodName(period))}>Cerrar</button>}</div>
       </article>)}</div>}
       <Pagination page={page} pages={pages} onChange={changePage} label={`Página ${page} de ${pages}`} />

@@ -133,3 +133,7 @@ cotización y los eventos de auditoría como solo lectura. El portal cliente con
 ## Respuestas estructuradas del chat ADMIN
 
 `/taller/asistente` presenta `reply` como texto conversacional y `presentation` como componente visual: tablas para consultas, campos etiquetados para detalles y propuestas, listas para colecciones, y enlaces para reportes. La confirmación/cancelación permanece en la tarjeta de propuesta. No se representa el JSON crudo de `result`. `adminChatApi.resourceUrl()` resuelve enlaces de descarga usando la misma base de API. El contrato canónico está en el backend, `specs/011-chat-multirole-patrones/contracts/admin-chat.openapi.yaml`.
+| TicketDetail.jsx y SalesQuoteForm.jsx | Cotizaciones con mano de obra editable y conceptos libres en tickets y ventas |
+| /taller/compras | Lista principal de órdenes; proveedores, recepción y espacio PDF vacío |
+
+- /taller/empresa: configuración ADMIN de razón social y RUC usado por el PLE; formulario en src/features/accounting/CompanyProfile.jsx.

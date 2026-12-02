@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, FilePlus2, Pencil, RefreshCw, Send, Ban, PackageCheck } from "lucide-react";
+import { ArrowLeft, Pencil, RefreshCw, Send, Ban, PackageCheck } from "lucide-react";
 import { canCancelPurchaseOrder, canEditPurchaseOrder, canIssuePurchaseOrder, canReceivePurchaseOrder, formatPurchaseMoney, parsePurchaseMoney, PURCHASE_ORDER_STATUS_LABELS } from "../../domain/purchases.js";
 import { BackLink, Field } from "../../shared/ui/ui.jsx";
 import { FormAlert } from "../../shared/ui/FormAlert.jsx";
@@ -8,6 +8,7 @@ import { ConfirmDialog } from "../../shared/ui/ConfirmDialog.jsx";
 import { purchasesApi as defaultApi } from "./purchasesApi.js";
 import PurchaseOrderReceiptForm from "./PurchaseOrderReceiptForm.jsx";
 import { usePurchaseOrderDetail } from "./usePurchaseOrders.js";
+import { auditActorLabel, auditDateLabel, auditEventLabel } from "../../shared/auditPresentation.js";
 
 function dateTime(value) { return value ? new Date(value).toLocaleString("es-PE") : "—"; }
 function quantity(value) { return value === null || value === undefined ? "—" : String(value).replace(/\.0+$/, ""); }
@@ -103,9 +104,9 @@ export default function PurchaseOrderDetail({ api = defaultApi }) {
         <div><dt>Proveedor</dt><dd>{order.supplier_name}</dd></div>
         <div><dt>Creada</dt><dd>{dateTime(order.created_at)}</dd></div>
         <div><dt>Entrega estimada</dt><dd>{order.estimated_arrival || "No indicada"}</dd></div>
-        <div><dt>Emitida</dt><dd>{dateTime(order.issued_at)}</dd></div>
-        <div><dt>Responsable de creación</dt><dd>{order.created_by ?? "—"}</dd></div>
-        {order.cancelled_at && <div><dt>Cancelada</dt><dd>{dateTime(order.cancelled_at)} · responsable {order.cancelled_by ?? "—"}</dd></div>}
+        <div><dt>Emitida</dt><dd>{order.issued_at ? `${dateTime(order.issued_at)}${order.issued_by_name ? ` · ${order.issued_by_name}` : ""}` : "—"}</dd></div>
+        <div><dt>Responsable de creación</dt><dd>{order.created_by_name || "Personal del taller"}</dd></div>
+        {order.cancelled_at && <div><dt>Cancelada</dt><dd>{dateTime(order.cancelled_at)} · responsable {order.cancelled_by_name || "Personal del taller"}</dd></div>}
         {order.cancellation_reason && <div><dt>Motivo de cancelación</dt><dd>{order.cancellation_reason}</dd></div>}
         {order.notes && <div><dt>Notas</dt><dd>{order.notes}</dd></div>}
       </dl>
@@ -132,17 +133,14 @@ export default function PurchaseOrderDetail({ api = defaultApi }) {
 
     {canReceivePurchaseOrder(order.status) && <section className="purchases-section"><div className="purchases-section__head"><div><h2 className="subtitle">Registrar recepción física</h2><p className="muted">Solo se recibirá lo que indique el comprobante de entrega.</p></div><PackageCheck size={20} aria-hidden="true" /></div><PurchaseOrderReceiptForm order={order} api={api} onReceived={reload} onConflict={reload} /></section>}
 
-    <section className="purchases-section">
-      <div className="purchases-section__head"><div><h2 className="subtitle">Comprobantes vinculados</h2><p className="muted">La factura, el pago y la recepción son registros separados.</p></div>{order.status !== "CANCELLED" && <Link className="btn" to={`/taller/compras/nuevo?purchase_order_id=${order.id}`}><FilePlus2 size={15} aria-hidden="true" /> Registrar comprobante</Link>}</div>
-      {(order.linked_purchases ?? []).length ? <div className="purchases-list">{order.linked_purchases.map((purchase) => <article className="jobtag purchases-card" key={purchase.id}>
-        <div className="purchases-card__top"><Link className="purchases-card__document" to={`/taller/compras/${purchase.id}`}>{purchase.document_type} {purchase.document_number}</Link><span className="badge">Pago: {purchase.payment_status === "PAID" ? "Pagado" : "Pendiente"}</span></div>
-        <dl className="purchases-summary"><div><dt>Fecha</dt><dd>{purchase.issue_date}</dd></div><div><dt>Estado del comprobante</dt><dd>{purchase.status}</dd></div><div><dt>Total</dt><dd>{formatPurchaseMoney(parsePurchaseMoney(purchase.total_amount))}</dd></div></dl>
-      </article>)}</div> : <div className="jobtag empty">Todavía no hay comprobantes vinculados.</div>}
+    <section className="purchases-section" aria-labelledby="order-document-heading">
+      <h2 className="subtitle" id="order-document-heading">Documento PDF de la orden emitida</h2>
+      <div className="jobtag empty" aria-live="polite"></div>
     </section>
 
     <section className="purchases-section"><h2 className="subtitle">Recepciones</h2>
       {(order.receipts ?? []).length ? order.receipts.map((receipt) => <article className="jobtag purchases-event" key={receipt.id}>
-        <h3>Recepción #{receipt.id} · {dateTime(receipt.received_at)}</h3><p>Responsable: {receipt.actor_name || receipt.received_by}</p>{receipt.notes && <p>{receipt.notes}</p>}
+        <h3>Recepción #{receipt.id} · {dateTime(receipt.received_at)}</h3><p>Responsable: {receipt.actor_name || "Personal del taller"}</p>{receipt.notes && <p>{receipt.notes}</p>}
         {(receipt.items ?? []).map((line) => {
           const orderLine = orderLines.find((item) => item.id === line.purchase_order_item_id);
           return <div className="purchases-movement" key={`${receipt.id}-${line.purchase_order_item_id}`}>
@@ -154,7 +152,7 @@ export default function PurchaseOrderDetail({ api = defaultApi }) {
     </section>
 
     <section className="purchases-section"><h2 className="subtitle">Trazabilidad</h2>
-      {(order.audit_events ?? []).length ? <ol className="purchases-audit">{order.audit_events.map((event) => <li key={event.id}><strong>{event.event_type}</strong><span>{dateTime(event.created_at)} · responsable {event.actor_user_id}</span>{event.changed_fields && <small>{JSON.stringify(event.changed_fields)}</small>}</li>)}</ol> : <div className="jobtag empty">No hay eventos de auditoría disponibles.</div>}
+      {(order.audit_events ?? []).length ? <ol className="purchases-audit">{order.audit_events.map((event) => <li key={event.id}><strong>{auditEventLabel(event.event_type)}</strong><span>{auditActorLabel(event)} · {auditDateLabel(event.created_at)}</span></li>)}</ol> : <div className="jobtag empty">No hay eventos de auditoría disponibles.</div>}
     </section>
 
     <div className="btn-row"><Link className="btn" to="/taller/compras/ordenes">Volver a órdenes</Link><Link className="btn" to="/taller/compras">Comprobantes</Link></div>

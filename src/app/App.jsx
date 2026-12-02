@@ -1,4 +1,4 @@
-import { Outlet, Route, Routes } from "react-router-dom";
+import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { RequireRole } from "../features/auth/RequireRole.jsx";
 import { ScrollManager } from "./ScrollManager.jsx";
 import AuthLayout from "./layouts/AuthLayout.jsx";
@@ -21,6 +21,7 @@ import Inventory from "../features/workshop/Inventory.jsx";
 import InventoryMovements from "../features/workshop/InventoryMovements.jsx";
 import PartForm from "../features/workshop/PartForm.jsx";
 import AccountingList from "../features/accounting/AccountingList.jsx";
+import CompanyProfile from "../features/accounting/CompanyProfile.jsx";
 import AccountingCreate from "../features/accounting/AccountingCreate.jsx";
 import AccountingDetail from "../features/accounting/AccountingDetail.jsx";
 import AccountingPlans from "../features/accounting/plans/AccountingPlans.jsx";
@@ -31,11 +32,9 @@ import AccountingJournal from "../features/accounting/reports/AccountingJournal.
 import AccountingLedger from "../features/accounting/reports/AccountingLedger.jsx";
 import AccountingTrialBalance from "../features/accounting/reports/AccountingTrialBalance.jsx";
 import TicketAdminRoute from "../features/workshop/TicketAdminRoute.jsx";
-import PurchasesList from "../features/purchases/PurchasesList.jsx";
-import PurchaseCreate from "../features/purchases/PurchaseCreate.jsx";
-import PurchaseDetail from "../features/purchases/PurchaseDetail.jsx";
 import PurchaseOrdersList from "../features/purchases/PurchaseOrdersList.jsx";
 import PurchaseOrderCreate from "../features/purchases/PurchaseOrderCreate.jsx";
+import SalesQuoteCreate from "../features/commerce/SalesQuoteCreate.jsx";
 import PurchaseOrderDetail from "../features/purchases/PurchaseOrderDetail.jsx";
 import SupplierList from "../features/purchases/SupplierList.jsx";
 import SupplierForm from "../features/purchases/SupplierForm.jsx";
@@ -80,10 +79,12 @@ export default function App() {
           <Route path="/taller/inventario/:partId/movimientos" element={<InventoryMovements />} />
           <Route path="/taller/inventario/nuevo" element={<PartForm />} />
           <Route path="/taller/inventario/:sku/editar" element={<PartForm />} />
-          <Route element={<RequireRole role="staff" accountRole="ADMIN" deniedStateKey="adminChatDenied"><Outlet /></RequireRole>}>
+          {/* El personal sin rol ADMIN vuelve a Repuestos: el Banco también es solo para ADMIN. */}
+          <Route element={<RequireRole role="staff" accountRole="ADMIN" deniedStateKey="adminChatDenied" deniedTo="/taller/inventario"><Outlet /></RequireRole>}>
             <Route path="/taller/asistente" element={<AdminChat />} />
           </Route>
-          <Route element={<RequireRole role="staff" accountRole="ADMIN"><Outlet /></RequireRole>}>
+          <Route element={<RequireRole role="staff" accountRole="ADMIN" deniedTo="/taller/inventario"><Outlet /></RequireRole>}>
+            <Route path="/taller/empresa" element={<CompanyProfile />} />
             <Route path="/taller/contabilidad" element={<AccountingList />} />
             <Route path="/taller/contabilidad/nuevo" element={<AccountingCreate />} />
             <Route path="/taller/contabilidad/:id" element={<AccountingDetail />} />
@@ -96,8 +97,8 @@ export default function App() {
             <Route path="/taller/contabilidad/informes/balance" element={<AccountingTrialBalance />} />
           </Route>
           <Route element={<RequireRole role="staff" accountRole="ADMIN" deniedStateKey="purchasesDenied" deniedTo="/taller/inventario"><Outlet /></RequireRole>}>
-            <Route path="/taller/compras" element={<PurchasesList />} />
-            <Route path="/taller/compras/nuevo" element={<PurchaseCreate />} />
+            <Route path="/taller/compras" element={<PurchaseOrdersList />} />
+            <Route path="/taller/compras/nuevo" element={<Navigate to="/taller/compras" replace />} />
             <Route path="/taller/compras/ordenes" element={<PurchaseOrdersList />} />
             <Route path="/taller/compras/ordenes/nuevo" element={<PurchaseOrderCreate />} />
             <Route path="/taller/compras/ordenes/:id/editar" element={<PurchaseOrderCreate />} />
@@ -105,10 +106,11 @@ export default function App() {
             <Route path="/taller/compras/proveedores" element={<SupplierList />} />
             <Route path="/taller/compras/proveedores/nuevo" element={<SupplierForm />} />
             <Route path="/taller/compras/proveedores/:id/editar" element={<SupplierForm />} />
-            <Route path="/taller/compras/:id" element={<PurchaseDetail />} />
+            <Route path="/taller/compras/:id" element={<Navigate to="/taller/compras" replace />} />
           </Route>
           <Route element={<RequireRole role="staff" accountRole="ADMIN" deniedStateKey="commerceDenied" deniedTo="/taller/inventario"><Outlet /></RequireRole>}>
             <Route path="/taller/clientes" element={<CustomerManager />} />
+            <Route path="/taller/ventas/nueva" element={<SalesQuoteCreate />} />
             <Route path="/taller/ventas" element={<AdminCommerce />} />
           </Route>
         </Route>

@@ -25,6 +25,7 @@ export default function AccountingList({ api = defaultApi }) {
   const [pleLoading, setPleLoading] = useState(false);
   const [pleResult, setPleResult] = useState(null);
   const [pleError, setPleError] = useState("");
+  const [companyProfile, setCompanyProfile] = useState(null);
 
   const exportPle = async (event) => {
     event.preventDefault(); setPleLoading(true); setPleError(""); setPleResult(null);
@@ -55,6 +56,10 @@ export default function AccountingList({ api = defaultApi }) {
     }
   };
   useEffect(() => { load(emptyFilters, 1); }, [api]);
+  useEffect(() => {
+    if (!api.getCompanyProfile) return;
+    api.getCompanyProfile().then(setCompanyProfile).catch(() => setCompanyProfile(null));
+  }, [api]);
 
   const apply = (event) => { event.preventDefault(); setApplied(filters); setPage(1); load(filters, 1); };
   const clear = () => { setFilters(emptyFilters); setApplied(emptyFilters); setPage(1); load(emptyFilters, 1); };
@@ -71,6 +76,7 @@ export default function AccountingList({ api = defaultApi }) {
     </nav>
     <form className="jobtag accounting-filters" onSubmit={exportPle} aria-label="Exportación PLE SUNAT">
       <h2 className="subtitle">Exportación PLE SUNAT (Libro Diario 5.1)</h2>
+      <p className="muted">RUC de la empresa: <strong>{companyProfile?.ruc || "Sin configurar"}</strong> · <Link to="/taller/empresa">Editar datos de empresa</Link></p>
       <div className="grid-2">
         <Field label="Año" htmlFor="ple-year"><select id="ple-year" className="input" value={pleYear} onChange={e => setPleYear(e.target.value)}>{Array.from({ length: 6 }, (_, i) => now.getFullYear() - i).map(year => <option key={year} value={year}>{year}</option>)}</select></Field>
         <Field label="Mes" htmlFor="ple-month"><select id="ple-month" className="input" value={pleMonth} onChange={e => setPleMonth(e.target.value)}>{Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, "0")).map(month => <option key={month} value={month}>{month}</option>)}</select></Field>

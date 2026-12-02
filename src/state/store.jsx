@@ -1,6 +1,7 @@
-import { createContext, useCallback, useContext, useMemo, useReducer } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useReducer } from "react";
 import { clientTickets, parts, staffTickets } from "./demoData.js";
 import { readSession, writeSession } from "./session.js";
+import { SESSION_EXPIRED_EVENT } from "../shared/api/sessionExpiry.js";
 
 function today() {
   const d = new Date();
@@ -74,6 +75,15 @@ const StoreContext = createContext(null);
 
 export function StoreProvider({ children }) {
   const [state, dispatch] = useReducer(reducer, null, () => ({ staffTickets, clientTickets, parts, session: readSession() }));
+
+  useEffect(() => {
+    const clearExpiredSession = () => {
+      writeSession(null);
+      dispatch({ type: "logout", voluntary: false });
+    };
+    window.addEventListener(SESSION_EXPIRED_EVENT, clearExpiredSession);
+    return () => window.removeEventListener(SESSION_EXPIRED_EVENT, clearExpiredSession);
+  }, []);
 
   const login = useCallback((session) => {
     writeSession(session);

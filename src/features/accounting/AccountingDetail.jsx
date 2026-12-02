@@ -6,10 +6,10 @@ import { FormAlert } from "../../shared/ui/FormAlert.jsx";
 import { ConfirmDialog } from "../../shared/ui/ConfirmDialog.jsx";
 import { formatAccountingAmount, parseAccountingAmount } from "../../domain/accounting.js";
 import { accountingApi as defaultApi } from "./accountingApi.js";
+import { auditActorLabel, auditDateLabel, auditEventLabel } from "../../shared/auditPresentation.js";
 
 const today = () => new Date().toISOString().slice(0, 10);
 const money = (value) => formatAccountingAmount(parseAccountingAmount(value ?? "0.00") ?? 0n);
-const eventNames = { ENTRY_CREATED: "Asiento registrado", ENTRY_REVERSED: "Asiento revertido", REVERSAL_CREATED: "Asiento compensatorio creado" };
 
 export default function AccountingDetail({ api = defaultApi }) {
   const { id } = useParams();
@@ -76,7 +76,7 @@ export default function AccountingDetail({ api = defaultApi }) {
     </dl></section>
     <section className="accounting-section"><h2 className="subtitle">Líneas contables</h2><div className="accounting-table-wrap"><table className="accounting-table"><thead><tr><th>Línea</th><th>Código</th><th>Cuenta</th><th>Descripción</th><th>Debe</th><th>Haber</th></tr></thead><tbody>{[...entry.lines].sort((a,b)=>a.line_number-b.line_number).map(line=><tr key={line.line_number}><td data-label="Línea">{line.line_number}</td><td data-label="Código">{line.account_code}</td><td data-label="Cuenta">{line.account_name}{(line.account_id == null || line.legacy_unlinked) && <span className="accounting-legacy-badge">Histórica · no vinculada</span>}</td><td data-label="Descripción">{line.description || "—"}</td><td data-label="Debe">{money(line.debit)}</td><td data-label="Haber">{money(line.credit)}</td></tr>)}</tbody></table></div></section>
     {(entry.reversal_of_entry_id || entry.reversal_entry_id) && <p className="jobtag">{entry.reversal_of_entry_id ? "Reversa de" : "Revertido por"}: <Link to={`/taller/contabilidad/${entry.reversal_of_entry_id ?? entry.reversal_entry_id}`}>ver asiento relacionado</Link></p>}
-    <section className="accounting-section"><h2 className="subtitle">Trazabilidad</h2>{entry.audit_events?.length ? <ol className="accounting-timeline">{[...entry.audit_events].sort((a,b)=>a.created_at.localeCompare(b.created_at)).map((event,index)=><li key={`${event.event_type}-${index}`}><strong>{eventNames[event.event_type] ?? event.event_type}</strong><p>{event.actor?.display_name ?? "Usuario"} · {event.created_at}</p>{event.reason && <p>Motivo: {event.reason}</p>}{event.related_entry_id && <Link to={`/taller/contabilidad/${event.related_entry_id}`}>Asiento relacionado</Link>}</li>)}</ol> : <p className="muted">No hay eventos de auditoría disponibles.</p>}</section>
+    <section className="accounting-section"><h2 className="subtitle">Trazabilidad</h2>{entry.audit_events?.length ? <ol className="accounting-timeline">{[...entry.audit_events].sort((a,b)=>a.created_at.localeCompare(b.created_at)).map((event,index)=><li key={`${event.event_type}-${index}`}><strong>{auditEventLabel(event.event_type)}</strong><p>{auditActorLabel(event)} · {auditDateLabel(event.created_at)}</p>{event.reason && <p>Motivo: {event.reason}</p>}{event.related_entry_id && <Link to={`/taller/contabilidad/${event.related_entry_id}`}>Asiento relacionado</Link>}</li>)}</ol> : <p className="muted">No hay eventos de auditoría disponibles.</p>}</section>
     {canReverse && <button className="btn btn--danger" type="button" onClick={()=>{setReverseError("");setReverseOpen(true);}}><RotateCcw size={16} aria-hidden="true"/> Revertir asiento</button>}
     <ConfirmDialog open={reverseOpen} title="Registrar reversión" confirmLabel="Confirmar reversión" busy={reversing} error={reverseError} onConfirm={submitReversal} onCancel={()=>setReverseOpen(false)}>
       <p>Se creará un nuevo asiento compensatorio con los importes invertidos y el original quedará revertido.</p>

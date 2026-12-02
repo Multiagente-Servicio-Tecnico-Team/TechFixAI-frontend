@@ -46,3 +46,4 @@ La lista de ordenes puede solicitar 20 resultados por pagina y no exceder el max
 | `503` o error de red | Mostrar mensaje generico, no simular exito ni limpiar cambios |
 
 Para un timeout durante una recepcion, conservar la misma clave idempotente al reintentar. Si se abandona la duda consultando el detalle/historial, no crear otra recepcion hasta que el resultado quede claro.
+Addendum 2026-11-30: el listado principal de Compras ahora es la lista de órdenes. La sección prevista para PDF de la orden emitida se dejó vacía; no hay carga de archivos ni cambio de BD.

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { RotateCcw, Search, UserRoundPlus } from "lucide-react";
 import { Field, Pagination } from "../../shared/ui/ui.jsx";
 import { customersApi as defaultApi } from "./customersApi.js";
-import { EMAIL_RE, isMobilePhone } from "../../domain/validation.js";
+import { digitsInput, EMAIL_RE, isMobilePhone, isNonsensicalText } from "../../domain/validation.js";
 import { toE164 } from "../../domain/user.js";
 
 const PAGE_SIZE = 25;
@@ -39,6 +39,7 @@ export default function CustomerManager({ api = defaultApi }) {
     event.preventDefault(); setError(""); setNotice("");
     const errors = {};
     if (draft.display_name.trim().length < 3) errors.display_name = "Ingresa tu nombre y apellido.";
+    else if (isNonsensicalText(draft.display_name)) errors.display_name = "Ingresa un nombre legible, sin repetir el mismo carácter.";
     if (!isMobilePhone(draft.phone)) errors.phone = "Ingresa un número móvil de 9 dígitos.";
     if (draft.email.trim() && !EMAIL_RE.test(draft.email.trim())) errors.email = "Ingresa un correo electrónico válido.";
     setFormErrors(errors);
@@ -62,7 +63,7 @@ export default function CustomerManager({ api = defaultApi }) {
       {formOpen && <form className="jobtag commerce-card commerce-form" onSubmit={create} noValidate>
         <h2 className="subtitle">Nuevo cliente comercial</h2>
         <Field label="Nombre o razón social" htmlFor="customer-manager-name" error={formErrors.display_name}><input id="customer-manager-name" className="input" maxLength={200} value={draft.display_name} aria-invalid={Boolean(formErrors.display_name)} onChange={(e) => { setDraft({ ...draft, display_name: e.target.value }); setFormErrors({ ...formErrors, display_name: "" }); }} /></Field>
-        <Field label="Teléfono Móvil" htmlFor="customer-manager-phone" error={formErrors.phone}><div className="phone-row"><select className="input" value={draft.prefix} onChange={(e) => setDraft({ ...draft, prefix: e.target.value })} aria-label="Código de país"><option value="+51">PE +51</option><option value="+56">CL +56</option><option value="+57">CO +57</option><option value="+52">MX +52</option></select><input id="customer-manager-phone" className="input" type="tel" inputMode="tel" autoComplete="tel-national" placeholder="987 654 321" value={draft.phone} aria-invalid={Boolean(formErrors.phone)} onChange={(e) => { setDraft({ ...draft, phone: e.target.value }); setFormErrors({ ...formErrors, phone: "" }); }} /></div></Field>
+        <Field label="Teléfono Móvil" htmlFor="customer-manager-phone" error={formErrors.phone}><div className="phone-row"><select className="input" value={draft.prefix} onChange={(e) => setDraft({ ...draft, prefix: e.target.value })} aria-label="Código de país"><option value="+51">PE +51</option><option value="+56">CL +56</option><option value="+57">CO +57</option><option value="+52">MX +52</option></select><input id="customer-manager-phone" className="input" type="tel" inputMode="numeric" maxLength={9} autoComplete="tel-national" placeholder="987654321" value={draft.phone} aria-invalid={Boolean(formErrors.phone)} onChange={(e) => { setDraft({ ...draft, phone: digitsInput(e.target.value, 9) }); setFormErrors({ ...formErrors, phone: "" }); }} /></div></Field>
         <Field label="Correo (opcional)" htmlFor="customer-manager-email" error={formErrors.email}><input id="customer-manager-email" className="input" type="email" maxLength={255} value={draft.email} aria-invalid={Boolean(formErrors.email)} onChange={(e) => { setDraft({ ...draft, email: e.target.value }); setFormErrors({ ...formErrors, email: "" }); }} /></Field>
         <button className="btn btn--primary" type="submit" disabled={saving}>{saving ? "Guardando…" : "Guardar cliente"}</button>
       </form>}

@@ -4,6 +4,7 @@ import { ArrowLeft, Pencil, RefreshCw, Send, Ban, PackageCheck } from "lucide-re
 import { canCancelPurchaseOrder, canEditPurchaseOrder, canIssuePurchaseOrder, canReceivePurchaseOrder, formatPurchaseMoney, parsePurchaseMoney, PURCHASE_ORDER_STATUS_LABELS } from "../../domain/purchases.js";
 import { BackLink, Field } from "../../shared/ui/ui.jsx";
 import { FormAlert } from "../../shared/ui/FormAlert.jsx";
+import { isNonsensicalText } from "../../domain/validation.js";
 import { ConfirmDialog } from "../../shared/ui/ConfirmDialog.jsx";
 import { purchasesApi as defaultApi } from "./purchasesApi.js";
 import PurchaseOrderReceiptForm from "./PurchaseOrderReceiptForm.jsx";
@@ -61,6 +62,7 @@ export default function PurchaseOrderDetail({ api = defaultApi }) {
       setActionError("El motivo debe contener entre 1 y 500 caracteres.");
       return;
     }
+    if (isNonsensicalText(reason)) { setActionError("Describe el motivo de cancelación con texto legible."); return; }
     const succeeded = await runAction(() => api.cancelPurchaseOrder(id, reason));
     if (succeeded) {
       setCancelOpen(false);

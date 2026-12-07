@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { Hash, Mail, Phone, Save, User, X } from "lucide-react";
 import { BackLink, Field, InputIcon } from "../../shared/ui/ui.jsx";
 import { FormAlert } from "../../shared/ui/FormAlert.jsx";
+import { digitsInput } from "../../domain/validation.js";
 import { emptySupplierDraft, leadTimeLabel, SUPPLIER_LIMITS, supplierToDraft, validateSupplier } from "../../domain/suppliers.js";
 import { purchasesApi as defaultApi } from "./purchasesApi.js";
 
@@ -66,7 +67,8 @@ function SupplierEditor({ api, supplier, title }) {
   const [saving, setSaving] = useState(false);
 
   const set = (key) => (event) => {
-    setDraft((current) => ({ ...current, [key]: event.target.value }));
+    const value = key === "delivery_lead_days" ? digitsInput(event.target.value, 3) : event.target.value;
+    setDraft((current) => ({ ...current, [key]: value }));
     setErrors((current) => (current[key] ? { ...current, [key]: undefined } : current));
   };
 

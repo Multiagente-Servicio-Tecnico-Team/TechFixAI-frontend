@@ -4,6 +4,7 @@ import { ArrowLeft, Plus, Trash2 } from "lucide-react";
 import { calculateLineGrossCents, formatPurchaseMoney, parsePurchaseMoney, PAYMENT_METHOD_LABELS, PAYMENT_STATUS_LABELS, validatePurchaseDraft } from "../../domain/purchases.js";
 import { BackLink, Field } from "../../shared/ui/ui.jsx";
 import { FormAlert } from "../../shared/ui/FormAlert.jsx";
+import { decimalInput, digitsInput } from "../../domain/validation.js";
 import { inventoryApi } from "../workshop/inventoryApi.js";
 import { PURCHASE_MESSAGES, purchasesApi as defaultApi } from "./purchasesApi.js";
 
@@ -80,8 +81,17 @@ export default function PurchaseCreate({ api = defaultApi, catalogApi = inventor
   }, [api, requestedOrderId, navigate, location]);
 
   const validation = useMemo(() => validatePurchaseDraft(draft), [draft]);
-  const updateDraft = (changes) => { setDraft((current) => ({ ...current, ...changes })); setErrors({}); setError(""); };
-  const updateLine = (index, changes) => updateDraft({ items: draft.items.map((line, lineIndex) => lineIndex === index ? { ...line, ...changes } : line) });
+  const updateDraft = (changes) => {
+    const normalized = { ...changes };
+    if (Object.hasOwn(normalized, "other_charges")) normalized.other_charges = decimalInput(normalized.other_charges, { maxFractionDigits: 2 });
+    setDraft((current) => ({ ...current, ...normalized })); setErrors({}); setError("");
+  };
+  const updateLine = (index, changes) => {
+    const normalized = { ...changes };
+    for (const key of ["unit_cost", "discount_amount", "tax_amount"]) if (Object.hasOwn(normalized, key)) normalized[key] = decimalInput(normalized[key], { maxFractionDigits: 2 });
+    if (Object.hasOwn(normalized, "quantity")) normalized.quantity = decimalInput(normalized.quantity, { maxWholeDigits: 9, maxFractionDigits: 3 });
+    updateDraft({ items: draft.items.map((line, lineIndex) => lineIndex === index ? { ...line, ...normalized } : line) });
+  };
   const chooseCatalogItem = (index, rawId) => {
     const part = catalog.find((item) => String(item.id) === rawId);
     updateLine(index, part ? { type: "catalog", spare_part_id: part.id, code_snapshot: part.sku, description: part.name } : { type: "free", spare_part_id: null, code_snapshot: null, description: "" });

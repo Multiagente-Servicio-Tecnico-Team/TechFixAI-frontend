@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, Battery, Check, ChevronLeft, ChevronRight, CircleCheck, Cpu, Eye, EyeOff, Laptop, MemoryStick, Monitor } from "lucide-react";
 
 export function Field({ label, htmlFor, required, hint, error, aside, children, className = "" }) {
+  const errorId = htmlFor ? `${htmlFor}-error` : undefined;
   return (
     <div className={`field ${className}`}>
       {(label || aside) && (
@@ -18,7 +19,7 @@ export function Field({ label, htmlFor, required, hint, error, aside, children, 
       )}
       {children}
       {error ? (
-        <p className="field__error" role="alert">{error}</p>
+        <p className="field__error" id={errorId} role="alert">{error}</p>
       ) : (
         hint && <p className="field__hint">{hint}</p>
       )}

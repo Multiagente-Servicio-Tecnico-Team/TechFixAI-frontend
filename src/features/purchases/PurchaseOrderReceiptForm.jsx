@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Field } from "../../shared/ui/ui.jsx";
 import { FormAlert } from "../../shared/ui/FormAlert.jsx";
+import { digitsInput } from "../../domain/validation.js";
 import { purchasesApi as defaultApi } from "./purchasesApi.js";
 
 function newIdempotencyKey() {
@@ -33,7 +34,7 @@ export default function PurchaseOrderReceiptForm({ order, api = defaultApi, onRe
 
   const updateAmount = (lineId, value) => {
     if (pendingAttempt) return;
-    setAmounts((current) => ({ ...current, [lineId]: value }));
+    setAmounts((current) => ({ ...current, [lineId]: digitsInput(value, 9) }));
     setError("");
     setMessage("");
   };

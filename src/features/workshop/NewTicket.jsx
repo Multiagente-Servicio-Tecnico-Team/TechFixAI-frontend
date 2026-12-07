@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { CircleCheck } from "lucide-react";
 import { BackLink, Field } from "../../shared/ui/ui.jsx";
 import { useStore } from "../../state/store.jsx";
-import { EMAIL_RE } from "../../domain/validation.js";
+import { decimalInput, digitsInput, EMAIL_RE, isNonsensicalText } from "../../domain/validation.js";
 import { centsToInput, formatPEN, parseMoney } from "../../domain/money.js";
 import { REQUEST_TYPE_CODES, REQUEST_TYPE_LABEL, TICKET_CATEGORIES } from "../../domain/tickets.js";
 import { ticketsApi } from "./ticketsApi.js";
@@ -26,7 +26,12 @@ export default function NewTicket() {
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
+  const set = (key) => (e) => {
+    const raw = e.target.value;
+    const value = key === "advance" ? decimalInput(raw, { maxWholeDigits: 8, maxFractionDigits: 2 })
+      : key === "phone" ? digitsInput(raw, 9) : raw;
+    setForm((f) => ({ ...f, [key]: value }));
+  };
   const nextId = apiMode ? "Asignado al guardar" : `TCK-${Math.max(...staffTickets.map((t) => Number(t.id.split("-")[1]))) + 1}`;
   const categories = apiMode ? REQUEST_TYPE_CODES : TICKET_CATEGORIES;
   const categoryLabel = (value) => apiMode ? REQUEST_TYPE_LABEL[value] : value;
@@ -41,11 +46,14 @@ export default function NewTicket() {
     const email = form.email.trim();
     const hasCustomerDetails = !apiMode || Boolean(selectedCustomer);
     if (hasCustomerDetails && (form.client.trim().length < 3 || form.client.trim().length > 200)) next.client = "Ingresa un nombre de 3 a 200 caracteres.";
+    else if (hasCustomerDetails && isNonsensicalText(form.client)) next.client = "Ingresa un nombre legible, no una repetición de caracteres.";
     if (apiMode && (!selectedCustomer?.id || !Number.isInteger(Number(selectedCustomer.id)) || Number(selectedCustomer.id) < 1)) next.customer = "Busca y selecciona un cliente comercial antes de crear el ticket.";
     if (hasCustomerDetails && (digits.length < 9 || contactPhone.length > 20)) next.phone = "Ingresa un número local de 9 a 17 dígitos.";
     if (hasCustomerDetails && email && (!EMAIL_RE.test(email) || email.length > 255)) next.email = "Correo no válido (máximo 255 caracteres).";
     if (form.device.trim().length < 2 || form.device.trim().length > 200) next.device = "Indica el equipo (2 a 200 caracteres).";
+    else if (isNonsensicalText(form.device)) next.device = "Describe el equipo con un nombre o modelo legible.";
     if (form.issue.trim().length < 5 || form.issue.trim().length > 10000) next.issue = "Describe la falla o solicitud (5 a 10000 caracteres).";
+    else if (isNonsensicalText(form.issue)) next.issue = "Describe el problema con palabras; evita caracteres o secuencias repetidas.";
     const advance = form.advance.trim() ? parseMoney(form.advance) : null;
     if (form.advance.trim() && (advance === null || advance <= 0)) next.advance = "Usa un importe positivo, por ejemplo 30 o 30.00.";
     setErrors(next);

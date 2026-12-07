@@ -5,6 +5,7 @@ import { Field, Pagination } from "../../../shared/ui/ui.jsx";
 import { ConfirmDialog } from "../../../shared/ui/ConfirmDialog.jsx";
 import { FormAlert } from "../../../shared/ui/FormAlert.jsx";
 import { accountingApi } from "../accountingApi.js";
+import { isNonsensicalText } from "../../../domain/validation.js";
 
 const PAGE_SIZE = 50;
 const currentPeriod = () => new Date().toISOString().slice(0, 7);
@@ -50,6 +51,7 @@ export default function AccountingPeriods() {
   const confirmAction = async () => {
     if (!action || busy) return;
     if (action.type === "reopen" && !reason.trim()) { setActionError("Indica el motivo de reapertura."); return; }
+    if (action.type === "reopen" && isNonsensicalText(reason)) { setActionError("Describe un motivo legible para la reapertura."); return; }
     setBusy(true); setActionError("");
     try {
       if (action.type === "close") await accountingApi.closePeriod(action.year, action.month);

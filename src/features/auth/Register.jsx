@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate } from "react-router-dom";
 import { ArrowRight, BellRing, CircleCheck, Contact, LoaderCircle, Mail, Smartphone } from "lucide-react";
 import { Field, InputIcon } from "../../shared/ui/ui.jsx";
 import PasswordFields from "./PasswordFields.jsx";
-import { EMAIL_RE, isMobilePhone, isStrongPassword } from "../../domain/validation.js";
+import { digitsInput, EMAIL_RE, isMobilePhone, isNonsensicalText, isStrongPassword } from "../../domain/validation.js";
 import { fullName, splitFullName, toE164 } from "../../domain/user.js";
 import { useStore } from "../../state/store.jsx";
 import { FormAlert } from "../../shared/ui/FormAlert.jsx";
@@ -16,6 +16,7 @@ const API_FIELDS = { nombre: "name", email: "email", telefono: "phone", password
 export function validateRegister(form) {
   const errors = {};
   if (form.name.trim().length < 3) errors.name = "Ingresa tu nombre y apellido.";
+  else if (isNonsensicalText(form.name)) errors.name = "Ingresa un nombre legible, no una repetición de caracteres.";
   if (!EMAIL_RE.test(form.email.trim())) errors.email = "Ingresa un correo electrónico válido.";
   if (!isMobilePhone(form.phone)) errors.phone = "Ingresa un número móvil de 9 dígitos.";
   if (!isStrongPassword(form.password)) errors.password = "La contraseña no cumple todos los requisitos.";
@@ -32,7 +33,7 @@ export default function Register({ api = defaultApi }) {
   const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.type === "checkbox" ? e.target.checked : e.target.value }));
+  const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.type === "checkbox" ? e.target.checked : key === "phone" ? digitsInput(e.target.value, 9) : e.target.value }));
   const emailOk = EMAIL_RE.test(form.email.trim());
 
   // Un cliente con sesión abierta no necesita registrarse de nuevo.
@@ -109,7 +110,7 @@ export default function Register({ api = defaultApi }) {
                 <option value="+52">MX +52</option>
               </select>
               <InputIcon icon={Smartphone}>
-                <input id="phone" type="tel" inputMode="tel" className="input input--icon" placeholder="987 654 321" autoComplete="tel-national" value={form.phone} onChange={set("phone")} aria-invalid={!!errors.phone || undefined} />
+                <input id="phone" type="tel" inputMode="numeric" maxLength={9} className="input input--icon" placeholder="987654321" autoComplete="tel-national" value={form.phone} onChange={set("phone")} aria-invalid={!!errors.phone || undefined} />
               </InputIcon>
             </div>
           </Field>

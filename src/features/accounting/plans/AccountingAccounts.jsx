@@ -6,6 +6,7 @@ import { ConfirmDialog } from "../../../shared/ui/ConfirmDialog.jsx";
 import { FormAlert } from "../../../shared/ui/FormAlert.jsx";
 import { accountingApi } from "../accountingApi.js";
 import { auditActorLabel, auditDateLabel, auditEventLabel } from "../../../shared/auditPresentation.js";
+import { digitsInput } from "../../../domain/validation.js";
 
 const PAGE_SIZE = 50;
 const blankAccount = { code: "", name: "", parent_account_id: "", account_group: "", normal_balance: "DEBIT", is_postable: true, status: "ACTIVE", effective_from: "", effective_to: "" };
@@ -136,7 +137,7 @@ export default function AccountingAccounts() {
     <form className="jobtag accounting-filters" onSubmit={applyFilters}>
       <div className="grid-2">
         <Field label="Buscar por código o nombre" htmlFor="account-query"><input id="account-query" className="input" maxLength={120} value={query} onChange={(e) => setQuery(e.target.value)} /></Field>
-        <Field label="Cuenta padre (ID)" htmlFor="account-parent"><input id="account-parent" className="input" type="number" min="1" value={parentId} onChange={(e) => setParentId(e.target.value)} /></Field>
+        <Field label="Cuenta padre (ID)" htmlFor="account-parent"><input id="account-parent" className="input" type="number" min="1" value={parentId} onChange={(e) => setParentId(digitsInput(e.target.value, 12))} /></Field>
         <Field label="Estado" htmlFor="account-status"><select id="account-status" className="input" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">Todos</option><option value="ACTIVE">Activa</option><option value="INACTIVE">Inactiva</option></select></Field>
         <Field label="Imputabilidad" htmlFor="account-postable"><select id="account-postable" className="input" value={postable} onChange={(e) => setPostable(e.target.value)}><option value="">Todas</option><option value="true">Imputable</option><option value="false">No imputable</option></select></Field>
       </div>
@@ -147,7 +148,7 @@ export default function AccountingAccounts() {
       <div className="grid-2">
         <Field label="Código" htmlFor="account-code" required><input className="input" id="account-code" maxLength={40} value={draft.code} disabled={Boolean(editing)} onChange={(e) => setDraft({ ...draft, code: e.target.value })} required /></Field>
         <Field label="Denominación" htmlFor="account-name" required><input className="input" id="account-name" maxLength={200} value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} required /></Field>
-        {!editing && <Field label="ID de cuenta padre (opcional)" htmlFor="account-parent-id"><input className="input" id="account-parent-id" type="number" min="1" value={draft.parent_account_id} onChange={(e) => setDraft({ ...draft, parent_account_id: e.target.value })} /></Field>}
+        {!editing && <Field label="ID de cuenta padre (opcional)" htmlFor="account-parent-id"><input className="input" id="account-parent-id" type="number" min="1" value={draft.parent_account_id} onChange={(e) => setDraft({ ...draft, parent_account_id: digitsInput(e.target.value, 12) })} /></Field>}
         <Field label="Grupo" htmlFor="account-group"><input className="input" id="account-group" maxLength={40} value={draft.account_group} onChange={(e) => setDraft({ ...draft, account_group: e.target.value })} /></Field>
         <Field label="Naturaleza" htmlFor="account-balance" required><select className="input" id="account-balance" value={draft.normal_balance} onChange={(e) => setDraft({ ...draft, normal_balance: e.target.value })}><option value="DEBIT">Deudora</option><option value="CREDIT">Acreedora</option></select></Field>
         <Field label="Imputabilidad" htmlFor="account-postable-form" required><select className="input" id="account-postable-form" value={String(draft.is_postable)} onChange={(e) => setDraft({ ...draft, is_postable: e.target.value === "true" })}><option value="true">Imputable</option><option value="false">No imputable</option></select></Field>

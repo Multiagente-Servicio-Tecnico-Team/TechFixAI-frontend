@@ -1,4 +1,5 @@
 // Reglas de proveedores que comparten el formulario y las pruebas. Los límites son los del backend (SupplierWrite).
+import { isNonsensicalText } from "./validation.js";
 export const SUPPLIER_LIMITS = Object.freeze({ name: 200, tax_id: 20, contact_name: 200, contact_email: 255, phone: 30, address: 500 });
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -42,13 +43,16 @@ export function validateSupplier(draft) {
 
   if (!name) errors.name = "Ingresa la razón social del proveedor.";
   else if (name.length > SUPPLIER_LIMITS.name) errors.name = `La razón social admite hasta ${SUPPLIER_LIMITS.name} caracteres.`;
+  else if (isNonsensicalText(name)) errors.name = "Ingresa una razón social legible.";
   if (taxId && (taxId.length > SUPPLIER_LIMITS.tax_id || !TAX_ID_RE.test(taxId))) {
     errors.tax_id = `Usa solo letras, números o guiones (máximo ${SUPPLIER_LIMITS.tax_id}).`;
   }
   if (contactName.length > SUPPLIER_LIMITS.contact_name) errors.contact_name = `El contacto admite hasta ${SUPPLIER_LIMITS.contact_name} caracteres.`;
+  else if (contactName && isNonsensicalText(contactName)) errors.contact_name = "Ingresa un nombre de contacto legible.";
   if (email && (email.length > SUPPLIER_LIMITS.contact_email || !EMAIL_RE.test(email))) errors.contact_email = "Ingresa un correo válido, por ejemplo ventas@proveedor.pe.";
   if (phone && (phone.length > SUPPLIER_LIMITS.phone || !PHONE_RE.test(phone))) errors.phone = "Ingresa un teléfono válido, por ejemplo +51 987 654 321.";
   if (address.length > SUPPLIER_LIMITS.address) errors.address = `La dirección admite hasta ${SUPPLIER_LIMITS.address} caracteres.`;
+  else if (address && isNonsensicalText(address)) errors.address = "Ingresa una dirección legible.";
   if (days && !/^\d{1,3}$/.test(days)) errors.delivery_lead_days = "Indica los días como un número entero entre 0 y 999.";
 
   if (Object.keys(errors).length) return { errors, payload: null };

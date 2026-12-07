@@ -5,6 +5,7 @@ import { BackLink, Field, InputIcon } from "../../shared/ui/ui.jsx";
 import { ConfirmDialog } from "../../shared/ui/ConfirmDialog.jsx";
 import { FormAlert } from "../../shared/ui/FormAlert.jsx";
 import { centsToInput } from "../../domain/money.js";
+import { decimalInput, digitsInput, isNonsensicalText } from "../../domain/validation.js";
 import { PART_CATEGORIES, validatePart } from "../../domain/inventory.js";
 import { createIdempotencyKey } from "./inventoryApi.js";
 import { useInventory } from "./useInventory.js";
@@ -144,7 +145,11 @@ function PartEditor({ existing, inventory }) {
     ...(form.category ? [form.category] : []),
   ])], [inventory.categories, form.category]);
   const set = (key) => (e) => {
-    setForm((f) => ({ ...f, [key]: key === "sku" ? e.target.value.toUpperCase() : e.target.value }));
+    const raw = e.target.value;
+    const value = key === "sku" ? raw.toUpperCase()
+      : ["stock", "min"].includes(key) ? digitsInput(raw, 6)
+        : key === "price" ? decimalInput(raw, { maxWholeDigits: 8, maxFractionDigits: 2 }) : raw;
+    setForm((f) => ({ ...f, [key]: value }));
     setErrors((current) => ({ ...current, [key]: undefined }));
   };
 
@@ -171,6 +176,7 @@ function PartEditor({ existing, inventory }) {
     const openingReason = form.openingReason.trim();
     if (!editing && Number(part?.stock) > 0 && !openingReason) next.openingReason = "Indica el motivo del saldo inicial.";
     if (!editing && openingReason.length > 500) next.openingReason = "El motivo debe tener como máximo 500 caracteres.";
+    if (!editing && openingReason && !next.openingReason && isNonsensicalText(openingReason)) next.openingReason = "Describe un motivo legible para el saldo inicial.";
     setErrors(next);
     if (!part || Object.values(next).some(Boolean)) return;
 
@@ -238,7 +244,7 @@ function PartEditor({ existing, inventory }) {
             <Field label="Nombre del Componente" htmlFor="pf-name" required error={errors.name}>
               <input id="pf-name" className="input" placeholder="SSD NVMe M.2 2TB Kingston KC3000 PCIe 4.0" value={form.name} onChange={set("name")} disabled={Boolean(pendingOpening)} />
             </Field>
-            <Field label="Equipos y Modelos Compatibles" htmlFor="pf-compat">
+              <Field label="Equipos y Modelos Compatibles" htmlFor="pf-compat" error={errors.compat}>
               <InputIcon icon={Laptop}><input id="pf-compat" className="input input--icon" placeholder="Dell XPS 13/15, ThinkPad X1 Carbon, Universales NVMe M.2 2280" value={form.compat} onChange={set("compat")} disabled={Boolean(pendingOpening)} /></InputIcon>
             </Field>
           </section>

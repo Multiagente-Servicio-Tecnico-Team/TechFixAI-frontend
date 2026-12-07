@@ -4,6 +4,7 @@ import { ArrowLeft, RefreshCw } from "lucide-react";
 import { formatPurchaseMoney, parsePurchaseMoney, quantityToMilli, milliToQuantity, PURCHASE_STATUS_LABELS, PAYMENT_STATUS_LABELS, PAYMENT_METHOD_LABELS, DOCUMENT_TYPE_LABELS } from "../../domain/purchases.js";
 import { BackLink, Field } from "../../shared/ui/ui.jsx";
 import { FormAlert } from "../../shared/ui/FormAlert.jsx";
+import { decimalInput, digitsInput } from "../../domain/validation.js";
 import { ConfirmDialog } from "../../shared/ui/ConfirmDialog.jsx";
 import { purchasesApi as defaultApi } from "./purchasesApi.js";
 import { usePurchaseDetail } from "./usePurchases.js";
@@ -44,7 +45,9 @@ export default function PurchaseDetail({ api = defaultApi }) {
   const canCancel = purchase?.status === "REGISTERED" && !(purchase?.receipts?.length);
 
   const changeReceiptAmount = (lineId, value) => {
-    setReceiptAmounts((current) => ({ ...current, [lineId]: value }));
+    const line = receivableLines.find((item) => item.id === lineId);
+    const filtered = line?.spare_part_id ? digitsInput(value, 9) : decimalInput(value, { maxWholeDigits: 9, maxFractionDigits: 3 });
+    setReceiptAmounts((current) => ({ ...current, [lineId]: filtered }));
     setPendingReceipt(null); setReviewingReceipt(false); setReceiptError(""); setReceiptMessage("");
   };
 

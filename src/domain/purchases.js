@@ -1,4 +1,5 @@
 import { formatPEN } from "./money.js";
+import { isNonsensicalText } from "./validation.js";
 
 export const PURCHASE_STATUS_LABELS = Object.freeze({
   REGISTERED: "Registrada",
@@ -40,9 +41,12 @@ export function validatePurchaseOrderDraft(draft) {
     errors.items = "Agrega al menos una línea.";
   }
   if (draft.notes?.length > 2000) errors.notes = "Las notas no pueden superar 2000 caracteres.";
+  else if (draft.notes?.trim() && isNonsensicalText(draft.notes)) errors.notes = "Ingresa notas legibles, no repeticiones de caracteres.";
   (draft.items ?? []).forEach((line, index) => {
     if (!line.description?.trim() || line.description.trim().length > 300) {
       errors[`items.${index}.description`] = "La descripción es obligatoria (máximo 300 caracteres).";
+    } else if (isNonsensicalText(line.description)) {
+      errors[`items.${index}.description`] = "Ingresa una descripción legible para esta línea.";
     }
     if (line.spare_part_id !== null && line.spare_part_id !== undefined && (!Number.isInteger(Number(line.spare_part_id)) || Number(line.spare_part_id) < 1)) {
       errors[`items.${index}.spare_part_id`] = "Selecciona un repuesto válido del inventario.";
@@ -131,9 +135,12 @@ export function validatePurchaseDraft(draft) {
   if (!PAYMENT_METHOD_LABELS[draft.payment_method]) errors.payment_method = "Selecciona un método de pago.";
   if (!PAYMENT_STATUS_LABELS[draft.payment_status]) errors.payment_status = "Selecciona un estado de pago.";
   if (parsePurchaseMoney(draft.other_charges || "0.00") === null) errors.other_charges = "Usa un importe con dos decimales.";
+  if (draft.notes?.length > 4000) errors.notes = "Las notas no pueden superar 4000 caracteres.";
+  else if (draft.notes?.trim() && isNonsensicalText(draft.notes)) errors.notes = "Ingresa notas legibles, no repeticiones de caracteres.";
   if (!Array.isArray(draft.items) || draft.items.length < 1) errors.items = "Agrega al menos una línea.";
   (draft.items ?? []).forEach((line, index) => {
     if (!line.description?.trim() || line.description.trim().length > 300) errors[`items.${index}.description`] = "La descripción es obligatoria (máximo 300 caracteres).";
+    else if (isNonsensicalText(line.description)) errors[`items.${index}.description`] = "Ingresa una descripción legible para esta línea.";
     if (line.type === "catalog" && (!Number.isInteger(line.spare_part_id) || line.spare_part_id < 1)) errors[`items.${index}.spare_part_id`] = "Selecciona un repuesto del inventario.";
     const quantity = quantityToMilli(line.quantity);
     if (quantity === null || quantity <= 0n) errors[`items.${index}.quantity`] = "Ingresa una cantidad mayor que cero, con hasta tres decimales.";

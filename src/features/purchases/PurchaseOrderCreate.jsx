@@ -4,6 +4,7 @@ import { ArrowLeft, Plus, Trash2 } from "lucide-react";
 import { calculateLineGrossCents, formatPurchaseMoney, parsePurchaseMoney, validatePurchaseOrderDraft, canEditPurchaseOrder } from "../../domain/purchases.js";
 import { BackLink, Field } from "../../shared/ui/ui.jsx";
 import { FormAlert } from "../../shared/ui/FormAlert.jsx";
+import { decimalInput, digitsInput } from "../../domain/validation.js";
 import { inventoryApi } from "../workshop/inventoryApi.js";
 import { PURCHASE_MESSAGES, purchasesApi as defaultApi } from "./purchasesApi.js";
 import { usePurchaseOrderDetail, usePurchaseOrders } from "./usePurchaseOrders.js";
@@ -84,7 +85,12 @@ export default function PurchaseOrderCreate({ api = defaultApi, catalogApi = inv
     setErrors({});
     setError("");
   };
-  const updateLine = (index, changes) => updateDraft({ items: draft.items.map((line, lineIndex) => lineIndex === index ? { ...line, ...changes } : line) });
+  const updateLine = (index, changes) => {
+    const normalized = { ...changes };
+    if (Object.hasOwn(normalized, "unit_cost")) normalized.unit_cost = decimalInput(normalized.unit_cost, { maxFractionDigits: 2 });
+    if (Object.hasOwn(normalized, "quantity")) normalized.quantity = digitsInput(normalized.quantity, 9);
+    updateDraft({ items: draft.items.map((line, lineIndex) => lineIndex === index ? { ...line, ...normalized } : line) });
+  };
   const chooseCatalogItem = (index, rawId) => {
     const part = catalog.find((item) => String(item.id) === rawId);
     updateLine(index, part

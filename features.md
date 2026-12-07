@@ -137,3 +137,7 @@ cotización y los eventos de auditoría como solo lectura. El portal cliente con
 | /taller/compras | Lista principal de órdenes; proveedores, recepción y espacio PDF vacío |
 
 - /taller/empresa: configuración ADMIN de razón social y RUC usado por el PLE; formulario en src/features/accounting/CompanyProfile.jsx.
+
+## Validación de formularios
+
+Las reglas compartidas de texto, importe decimal, cantidad entera, RUC y limpieza de patrones de prueba están en `src/domain/validation.js`. Los campos de teléfono, stock, cantidades, importes y recepciones filtran caracteres ajenos a su formato mientras se escribe. Los validadores de proveedores, compras, inventario y asientos permanecen en sus dominios.

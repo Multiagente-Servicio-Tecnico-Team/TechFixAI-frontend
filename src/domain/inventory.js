@@ -1,5 +1,6 @@
 // Reglas del inventario de repuestos. Sin React ni navegador.
 import { parseMoney } from "./money.js";
+import { isNonsensicalText } from "./validation.js";
 
 export const PART_CATEGORIES = [
   "Memorias RAM",
@@ -33,8 +34,12 @@ export function validatePart(form, { editing = false, existingSkus = [] } = {}) 
   }
   const name = String(form.name ?? "").trim();
   if (name.length < 3 || name.length > 150) errors.name = "Ingresa el nombre del componente (3 a 150 caracteres).";
+  else if (isNonsensicalText(name)) errors.name = "Ingresa un nombre legible, no una repetición o secuencia de caracteres.";
   const category = String(form.category ?? "");
   if (!category.trim() || category.length > 50) errors.category = "Ingresa una categoría de hasta 50 caracteres.";
+  else if (isNonsensicalText(category)) errors.category = "Ingresa una categoría legible.";
+  const compat = String(form.compat ?? "").trim();
+  if (compat && isNonsensicalText(compat)) errors.compat = "Ingresa modelos compatibles legibles.";
   const stockText = String(form.stock ?? "").trim();
   const minText = String(form.min ?? "").trim();
   if (!WHOLE.test(stockText)) errors.stock = "Cantidad entera mayor o igual a 0.";
@@ -49,7 +54,7 @@ export function validatePart(form, { editing = false, existingSkus = [] } = {}) 
       sku,
       name,
       category,
-      compat: String(form.compat ?? "").trim(),
+      compat,
       stock: Number(stockText),
       min: Number(minText),
       price,

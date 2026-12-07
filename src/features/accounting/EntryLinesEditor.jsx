@@ -3,6 +3,7 @@ import { Plus, Trash2 } from "lucide-react";
 import { Field } from "../../shared/ui/ui.jsx";
 import { FormAlert } from "../../shared/ui/FormAlert.jsx";
 import { formatAccountingAmount, isAccountingAccountValidForDate, parseAccountingAmount } from "../../domain/accounting.js";
+import { decimalInput } from "../../domain/validation.js";
 import { accountingApi } from "./accountingApi.js";
 
 function blankLine() {
@@ -56,6 +57,7 @@ function AccountPicker({ line, lineNumber, planId, operationDate, disabled, erro
 
 export default function EntryLinesEditor({ lines, onChange, disabled = false, errors = [], totals, planId, operationDate, onSessionExpired }) {
   const update = (index, field, value) => {
+    if (field === "debit" || field === "credit") value = decimalInput(value, { maxWholeDigits: 12, maxFractionDigits: 2 });
     onChange(lines.map((line, i) => {
       if (i !== index) return line;
       const next = { ...line, [field]: value };

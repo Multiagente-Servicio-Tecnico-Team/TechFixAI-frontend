@@ -1,3 +1,5 @@
+import { isNonsensicalText } from "./validation.js";
+
 const MAX_WHOLE_DIGITS = 12;
 const MAX_CENTS = 99999999999999n;
 const AMOUNT_RE = new RegExp(`^(0|[1-9]\\d{0,${MAX_WHOLE_DIGITS - 1}})(?:\\.(\\d{0,2}))?$`);
@@ -72,7 +74,9 @@ export function validateEntryDraft(draft) {
   const errors = {};
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(draft.operation_date ?? ""))) errors.operation_date = "Ingresa una fecha válida.";
   if (!String(draft.concept ?? "").trim() || String(draft.concept).length > 200) errors.concept = "El concepto es obligatorio y admite hasta 200 caracteres.";
+  else if (isNonsensicalText(draft.concept)) errors.concept = "Ingresa un concepto legible, no una repetición de caracteres.";
   if (!String(draft.detail ?? "").trim() || String(draft.detail).length > 4000) errors.detail = "El detalle es obligatorio y admite hasta 4000 caracteres.";
+  else if (isNonsensicalText(draft.detail)) errors.detail = "Ingresa un detalle legible, no una repetición de caracteres.";
   if (!Number.isInteger(Number(draft.category_id)) || Number(draft.category_id) < 1) errors.category_id = "Selecciona una categoría.";
   if (!Number.isInteger(Number(draft.plan_id)) || Number(draft.plan_id) < 1) errors.plan_id = "Selecciona un plan contable.";
   if (!Array.isArray(draft.lines) || draft.lines.length < 2 || draft.lines.length > 100) {
@@ -84,6 +88,7 @@ export function validateEntryDraft(draft) {
       if (accountIssue) issues.account_id = accountIssue;
       else if (Number(line.account_id) !== Number(line.account.id)) issues.account_id = "La cuenta seleccionada cambió. Vuelve a elegirla.";
       if (String(line.description ?? "").length > 1000) issues.description = "La descripción admite hasta 1000 caracteres.";
+      else if (line.description && isNonsensicalText(line.description)) issues.description = "Ingresa una descripción legible.";
       return issues;
     });
     if (lineErrors.some((entry) => Object.keys(entry).length)) errors.line_fields = lineErrors;

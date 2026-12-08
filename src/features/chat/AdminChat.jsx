@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CircleCheck, CircleX, Info, Mic, MicOff, RotateCcw, SendHorizontal, TriangleAlert } from "lucide-react";
+import { CircleCheck, CircleX, Info, Mic, MicOff, Paperclip, RotateCcw, SendHorizontal, TriangleAlert } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { authApi } from "../auth/authApi.js";
 import { useStore } from "../../state/store.jsx";
@@ -138,6 +138,7 @@ export default function AdminChat({ api = defaultApi }) {
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [attachedDocument, setAttachedDocument] = useState(null);
   const [patternWarning, setPatternWarning] = useState("");
   const endRef = useRef(null);
   const audioRequestRef = useRef(null);
@@ -263,6 +264,31 @@ export default function AdminChat({ api = defaultApi }) {
     } catch { /* El aviso de error ya aparece debajo del compositor. */ }
   };
 
+  const attachDocument = async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    if (!file.name.toLowerCase().endsWith(".pdf") || file.size > 10 * 1024 * 1024) {
+      setError("Adjunta un PDF de hasta 10 MB.");
+      return;
+    }
+    setBusy(true);
+    setError("");
+    try {
+      const result = await api.uploadDocument({ file, pattern, conversationId });
+      setConversationId(result.conversation_id);
+      setAttachedDocument({ filename: result.filename, pages: result.pages });
+      setMessages((current) => [...current, {
+        id: Date.now(), from: "bot", time: chatTime(),
+        text: `Leí ${result.filename} (${result.pages} páginas). Ya puedes preguntarme sobre su contenido. Los PDF escaneados requieren OCR y no se procesaron.`,
+      }]);
+    } catch (cause) {
+      setError(cause?.message || "No se pudo procesar el PDF.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const actOnProposal = async (action, proposal) => {
     setMessages((current) => [...current, {
       id: Date.now(),
@@ -284,6 +310,7 @@ export default function AdminChat({ api = defaultApi }) {
   const startNewConversation = () => {
     if (busy || pendingProposal) return;
     setConversationId(null);
+    setAttachedDocument(null);
     setMessages([{ id: Date.now(), from: "bot", time: chatTime(), text: welcomeMessage(firstName) }]);
     setError("");
     audioRequestRef.current = null;
@@ -346,6 +373,11 @@ export default function AdminChat({ api = defaultApi }) {
           {voice.status === "requesting" && <p className="composer__voice-status" role="status">Solicitando permiso del micrófono…</p>}
           {voice.status === "submitting" && <p className="composer__voice-status" role="status">Transcribiendo y enviando tu mensaje…</p>}
           <form className="composer" onSubmit={send}>
+            <label className="btn btn--lg" title="Adjuntar PDF">
+              <Paperclip size={18} aria-hidden="true" />
+              <input type="file" accept="application/pdf,.pdf" onChange={attachDocument} disabled={!canUseApi || busy || voiceActive} hidden />
+              <span className="sr-only">Adjuntar PDF</span>
+            </label>
             <textarea
               rows={1}
               className="composer__input"
@@ -372,6 +404,7 @@ export default function AdminChat({ api = defaultApi }) {
               Enviar <SendHorizontal size={16} aria-hidden="true" />
             </button>
           </form>
+          {attachedDocument && <p className="small muted">PDF en contexto: {attachedDocument.filename}. Se conserva temporalmente en esta conversación.</p>}
           <p className="composer__hint"><Info size={12} aria-hidden="true" /> Mantén pulsada la barra espaciadora fuera del campo de texto para hablar; suéltala para enviar. En el campo de texto, espacio escribe normalmente. Las escrituras se ejecutan solo después de revisar y confirmar la propuesta.</p>
         </footer>
       </section>

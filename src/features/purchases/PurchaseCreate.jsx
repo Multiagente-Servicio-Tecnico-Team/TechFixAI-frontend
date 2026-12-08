@@ -4,6 +4,7 @@ import { ArrowLeft, Plus, Trash2 } from "lucide-react";
 import { calculateLineGrossCents, formatPurchaseMoney, parsePurchaseMoney, PAYMENT_METHOD_LABELS, PAYMENT_STATUS_LABELS, validatePurchaseDraft } from "../../domain/purchases.js";
 import { BackLink, Field } from "../../shared/ui/ui.jsx";
 import { FormAlert } from "../../shared/ui/FormAlert.jsx";
+import { decimalInput, digitsInput } from "../../domain/validation.js";
 import { inventoryApi } from "../workshop/inventoryApi.js";
 import { PURCHASE_MESSAGES, purchasesApi as defaultApi } from "./purchasesApi.js";
 
@@ -80,8 +81,17 @@ export default function PurchaseCreate({ api = defaultApi, catalogApi = inventor
   }, [api, requestedOrderId, navigate, location]);
 
   const validation = useMemo(() => validatePurchaseDraft(draft), [draft]);
-  const updateDraft = (changes) => { setDraft((current) => ({ ...current, ...changes })); setErrors({}); setError(""); };
-  const updateLine = (index, changes) => updateDraft({ items: draft.items.map((line, lineIndex) => lineIndex === index ? { ...line, ...changes } : line) });
+  const updateDraft = (changes) => {
+    const normalized = { ...changes };
+    if (Object.hasOwn(normalized, "other_charges")) normalized.other_charges = decimalInput(normalized.other_charges, { maxFractionDigits: 2 });
+    setDraft((current) => ({ ...current, ...normalized })); setErrors({}); setError("");
+  };
+  const updateLine = (index, changes) => {
+    const normalized = { ...changes };
+    for (const key of ["unit_cost", "discount_amount", "tax_amount"]) if (Object.hasOwn(normalized, key)) normalized[key] = decimalInput(normalized[key], { maxFractionDigits: 2 });
+    if (Object.hasOwn(normalized, "quantity")) normalized.quantity = decimalInput(normalized.quantity, { maxWholeDigits: 9, maxFractionDigits: 3 });
+    updateDraft({ items: draft.items.map((line, lineIndex) => lineIndex === index ? { ...line, ...normalized } : line) });
+  };
   const chooseCatalogItem = (index, rawId) => {
     const part = catalog.find((item) => String(item.id) === rawId);
     updateLine(index, part ? { type: "catalog", spare_part_id: part.id, code_snapshot: part.sku, description: part.name } : { type: "free", spare_part_id: null, code_snapshot: null, description: "" });
@@ -185,7 +195,7 @@ export default function PurchaseCreate({ api = defaultApi, catalogApi = inventor
       <section className="jobtag purchases-form__section"><h2 className="subtitle">Pago y cargos</h2><div className="grid-2">
         <Field label="Método de pago" htmlFor="purchase-payment-method" required error={errors.payment_method}><select className="input" id="purchase-payment-method" value={draft.payment_method} onChange={(event) => updateDraft({ payment_method: event.target.value })}>{Object.entries(PAYMENT_METHOD_LABELS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></Field>
         <Field label="Estado de pago" htmlFor="purchase-payment-status" required error={errors.payment_status}><select className="input" id="purchase-payment-status" value={draft.payment_status} onChange={(event) => updateDraft({ payment_status: event.target.value })}>{Object.entries(PAYMENT_STATUS_LABELS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></Field>
-        <Field label="Otros cargos (S/)" htmlFor="purchase-other-charges" error={errors.other_charges}><input className="input" id="purchase-other-charges" inputMode="decimal" placeholder="0.00" value={draft.other_charges} onChange={(event) => updateDraft({ other_charges: event.target.value })} /></Field>
+        <Field label="Otros cargos (S/)" htmlFor="purchase-other-charges" error={errors.other_charges}><input className="input" id="purchase-other-charges" inputMode="decimal" min="0" max="9999.99" step="0.01" placeholder="0.00" value={draft.other_charges} onChange={(event) => updateDraft({ other_charges: event.target.value })} /></Field>
         <Field label="Notas" htmlFor="purchase-notes"><textarea className="input" id="purchase-notes" rows="3" maxLength={4000} value={draft.notes} onChange={(event) => updateDraft({ notes: event.target.value })} /></Field>
       </div></section>
 
@@ -199,10 +209,10 @@ export default function PurchaseCreate({ api = defaultApi, catalogApi = inventor
             {line.type === "catalog" && <Field label="Repuesto" htmlFor={`purchase-part-${index}`} required error={errors[`items.${index}.spare_part_id`]}><select className="input" id={`purchase-part-${index}`} value={line.spare_part_id ?? ""} onChange={(event) => chooseCatalogItem(index, event.target.value)}><option value="">Selecciona repuesto</option>{catalog.map((part) => <option key={part.id} value={part.id}>{part.name} · {part.sku} · stock {part.stock}</option>)}</select></Field>}
             <Field label="Descripción" htmlFor={`purchase-description-${index}`} required error={errors[`items.${index}.description`]}><input className="input" id={`purchase-description-${index}`} maxLength={300} value={line.description} onChange={(event) => updateLine(index, { description: event.target.value })} /></Field>
             {selectedOrder && <Field label="Línea de orden (opcional)" htmlFor={`purchase-order-line-${index}`}><select className="input" id={`purchase-order-line-${index}`} value={line.purchase_order_item_id ?? ""} onChange={(event) => updateLine(index, { purchase_order_item_id: event.target.value ? Number(event.target.value) : null })}><option value="">Sin conciliar</option>{(selectedOrder.items ?? []).map((orderLine) => <option key={orderLine.id} value={orderLine.id}>#{orderLine.id} · {orderLine.description_snapshot ?? orderLine.code_snapshot ?? "Línea"} · pendiente {orderLine.quantity_pending}</option>)}</select></Field>}
-            <Field label="Cantidad" htmlFor={`purchase-quantity-${index}`} required error={errors[`items.${index}.quantity`]}><input className="input" id={`purchase-quantity-${index}`} inputMode="decimal" value={line.quantity} onChange={(event) => updateLine(index, { quantity: event.target.value })} /></Field>
-            <Field label="Costo unitario (S/)" htmlFor={`purchase-cost-${index}`} required error={errors[`items.${index}.unit_cost`]}><input className="input" id={`purchase-cost-${index}`} inputMode="decimal" placeholder="0.00" value={line.unit_cost} onChange={(event) => updateLine(index, { unit_cost: event.target.value })} /></Field>
-            <Field label="Descuento (S/)" htmlFor={`purchase-discount-${index}`} error={errors[`items.${index}.discount_amount`]}><input className="input" id={`purchase-discount-${index}`} inputMode="decimal" value={line.discount_amount} onChange={(event) => updateLine(index, { discount_amount: event.target.value })} /></Field>
-            <Field label="Impuesto (S/)" htmlFor={`purchase-tax-${index}`} error={errors[`items.${index}.tax_amount`]}><input className="input" id={`purchase-tax-${index}`} inputMode="decimal" value={line.tax_amount} onChange={(event) => updateLine(index, { tax_amount: event.target.value })} /></Field>
+            <Field label="Cantidad" htmlFor={`purchase-quantity-${index}`} required error={errors[`items.${index}.quantity`]}><input className="input" id={`purchase-quantity-${index}`} inputMode="decimal" min="0.001" max="999999999.999" step="0.001" value={line.quantity} onChange={(event) => updateLine(index, { quantity: event.target.value })} /></Field>
+            <Field label="Costo unitario (S/)" htmlFor={`purchase-cost-${index}`} required error={errors[`items.${index}.unit_cost`]}><input className="input" id={`purchase-cost-${index}`} inputMode="decimal" min="0" max="9999.99" step="0.01" placeholder="0.00" value={line.unit_cost} onChange={(event) => updateLine(index, { unit_cost: event.target.value })} /></Field>
+            <Field label="Descuento (S/)" htmlFor={`purchase-discount-${index}`} error={errors[`items.${index}.discount_amount`]}><input className="input" id={`purchase-discount-${index}`} inputMode="decimal" min="0" max="9999.99" step="0.01" value={line.discount_amount} onChange={(event) => updateLine(index, { discount_amount: event.target.value })} /></Field>
+            <Field label="Impuesto (S/)" htmlFor={`purchase-tax-${index}`} error={errors[`items.${index}.tax_amount`]}><input className="input" id={`purchase-tax-${index}`} inputMode="decimal" min="0" max="9999.99" step="0.01" value={line.tax_amount} onChange={(event) => updateLine(index, { tax_amount: event.target.value })} /></Field>
           </div>
           <div className="purchases-line-form__foot"><span>Total línea estimado: {formatPurchaseMoney((() => { const gross = calculateLineGrossCents(line.quantity, line.unit_cost); const discount = parsePurchaseMoney(line.discount_amount || "0.00"); const tax = parsePurchaseMoney(line.tax_amount || "0.00"); return gross !== null && discount !== null && tax !== null ? gross - discount + tax : null; })())}</span>{draft.items.length > 1 && <button className="btn btn--danger" type="button" onClick={() => updateDraft({ items: draft.items.filter((_, lineIndex) => lineIndex !== index) })}><Trash2 size={15} aria-hidden="true" /> Quitar línea</button>}</div>
         </fieldset>)}

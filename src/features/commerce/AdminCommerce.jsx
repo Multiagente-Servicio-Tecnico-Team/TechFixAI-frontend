@@ -5,6 +5,7 @@ import { Field } from "../../shared/ui/ui.jsx";
 import { formatPEN, parseMoney } from "../../domain/money.js";
 import { commerceApi as defaultApi } from "./commerceApi.js";
 import SalesPaymentDialog from "./SalesPaymentDialog.jsx";
+import { localDateInputValue, MAX_FILTER_DATE } from "../../domain/validation.js";
 
 const amount = (value) => value == null ? "Importe no disponible" : formatPEN(parseMoney(value));
 
@@ -19,6 +20,7 @@ export default function AdminCommerce({ api = defaultApi }) {
   const [confirmation, setConfirmation] = useState({ method: "CASH", transaction_reference: "", notes: "" });
   const [filterDraft, setFilterDraft] = useState({ search: "", status: "", fromDate: "", toDate: "" });
   const [filters, setFilters] = useState({ search: "", status: "", fromDate: "", toDate: "" });
+  const [filterError, setFilterError] = useState("");
   const [working, setWorking] = useState(false);
   const paymentKeys = useRef(new Map());
 
@@ -72,12 +74,13 @@ export default function AdminCommerce({ api = defaultApi }) {
     {error && <div className="retry"><p role="alert">{error}</p><button className="btn btn--sm" type="button" onClick={load}><RotateCcw size={14} aria-hidden="true" /> Actualizar</button></div>}
     {loading ? <p className="empty" role="status">Cargando operaciones comerciales…</p> : <>
       <section className="commerce-section" aria-labelledby="admin-quotes-heading"><h2 id="admin-quotes-heading" className="subtitle">Cotizaciones de venta</h2>
-        <form className="commerce-form grid-2" onSubmit={(event) => { event.preventDefault(); setFilters(filterDraft); }}>
+        <form className="commerce-form grid-2" onSubmit={(event) => { event.preventDefault(); if (filterDraft.fromDate && filterDraft.toDate && filterDraft.fromDate > filterDraft.toDate) { setFilterError("La fecha inicial no puede ser posterior a la fecha final."); return; } setFilterError(""); setFilters(filterDraft); }}>
           <Field label="Buscar cliente o número de oferta" htmlFor="sales-filter-search"><input id="sales-filter-search" className="input" maxLength={200} value={filterDraft.search} onChange={(event) => setFilterDraft({ ...filterDraft, search: event.target.value })} placeholder="Nombre del cliente o número" /></Field>
           <Field label="Estado" htmlFor="sales-filter-status"><select id="sales-filter-status" className="input" value={filterDraft.status} onChange={(event) => setFilterDraft({ ...filterDraft, status: event.target.value })}><option value="">Todos</option><option value="PENDING">Pendiente</option><option value="ACCEPTED">Aceptada</option><option value="EXPIRED">Vencida</option><option value="CANCELLED">Cancelada</option><option value="REJECTED">Rechazada</option></select></Field>
-          <Field label="Desde" htmlFor="sales-filter-from"><input id="sales-filter-from" className="input" type="date" value={filterDraft.fromDate} onChange={(event) => setFilterDraft({ ...filterDraft, fromDate: event.target.value })} /></Field>
-          <Field label="Hasta" htmlFor="sales-filter-to"><input id="sales-filter-to" className="input" type="date" value={filterDraft.toDate} onChange={(event) => setFilterDraft({ ...filterDraft, toDate: event.target.value })} /></Field>
-          <div className="btn-row"><button className="btn btn--primary" type="submit"><Search size={15} aria-hidden="true" /> Buscar</button><button className="btn" type="button" onClick={() => { const empty = { search: "", status: "", fromDate: "", toDate: "" }; setFilterDraft(empty); setFilters(empty); }}>Limpiar</button></div>
+          <Field label="Desde" htmlFor="sales-filter-from"><input id="sales-filter-from" className="input" type="date" min={MAX_FILTER_DATE} max={filterDraft.toDate || localDateInputValue()} value={filterDraft.fromDate} onChange={(event) => setFilterDraft({ ...filterDraft, fromDate: event.target.value })} /></Field>
+          <Field label="Hasta" htmlFor="sales-filter-to"><input id="sales-filter-to" className="input" type="date" min={filterDraft.fromDate || MAX_FILTER_DATE} max={localDateInputValue()} value={filterDraft.toDate} onChange={(event) => setFilterDraft({ ...filterDraft, toDate: event.target.value })} /></Field>
+          {filterError && <p className="field__error" role="alert">{filterError}</p>}
+          <div className="btn-row"><button className="btn btn--primary" type="submit"><Search size={15} aria-hidden="true" /> Buscar</button><button className="btn" type="button" onClick={() => { const empty = { search: "", status: "", fromDate: "", toDate: "" }; setFilterDraft(empty); setFilters(empty); setFilterError(""); }}>Limpiar</button></div>
         </form>
         <div className="commerce-statuses" aria-label="Resumen de cotizaciones"><span>Resultados listados: {quoteCounts.total}</span><span>Pendientes de pago: {quoteCounts.pending + quoteCounts.payment}</span><span>Pagadas: {quoteCounts.paid}</span></div>
         {quotes.length ? <div className="commerce-grid">{quotes.map((quote) => <article className="jobtag commerce-card" key={quote.id}>

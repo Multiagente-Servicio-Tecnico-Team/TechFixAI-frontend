@@ -1,13 +1,30 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
-import { Hash, Mail, Phone, Save, User, X } from "lucide-react";
+import { Mail, Phone, Save, User, X } from "lucide-react";
 import { BackLink, Field, InputIcon } from "../../shared/ui/ui.jsx";
 import { FormAlert } from "../../shared/ui/FormAlert.jsx";
+import { digitsInput, phoneDigitsLimit } from "../../domain/validation.js";
 import { emptySupplierDraft, leadTimeLabel, SUPPLIER_LIMITS, supplierToDraft, validateSupplier } from "../../domain/suppliers.js";
 import { purchasesApi as defaultApi } from "./purchasesApi.js";
+import IdentityLookupFields from "../../shared/ui/IdentityLookupFields.jsx";
 
 const BACK = "/taller/compras/proveedores";
 const LOGIN = "/taller/acceso";
+const PHONE_PREFIXES = ["+51", "+56", "+57", "+52"];
+
+function supplierPhoneParts(phone = "") {
+  const normalized = String(phone);
+  const digits = normalized.replace(/\D/g, "");
+  const explicitPrefix = PHONE_PREFIXES.find((item) => normalized.startsWith(item));
+  const storedPrefix = explicitPrefix || PHONE_PREFIXES.find((item) => {
+    const code = item.slice(1);
+    const expectedLength = phoneDigitsLimit(item);
+    return digits.startsWith(code) && digits.length === code.length + expectedLength;
+  });
+  const prefix = storedPrefix || "+51";
+  const national = explicitPrefix ? normalized.slice(prefix.length) : storedPrefix ? digits.slice(prefix.length - 1) : normalized;
+  return { prefix, national: digitsInput(national, phoneDigitsLimit(prefix)) };
+}
 
 /** Alta (sin parámetro) o edición (con :id) de un proveedor. */
 export default function SupplierForm({ api = defaultApi }) {
@@ -60,19 +77,26 @@ function SupplierEditor({ api, supplier, title }) {
   const navigate = useNavigate();
   const location = useLocation();
   const editing = Boolean(supplier);
-  const [draft, setDraft] = useState(() => (supplier ? supplierToDraft(supplier) : emptySupplierDraft()));
+  const [phonePrefix, setPhonePrefix] = useState(() => supplierPhoneParts(supplier?.phone).prefix);
+  const [draft, setDraft] = useState(() => {
+    const initial = supplier ? supplierToDraft(supplier) : emptySupplierDraft();
+    return { ...initial, phone: supplierPhoneParts(initial.phone).national };
+  });
+  const [identityLocked, setIdentityLocked] = useState(false);
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
   const [saving, setSaving] = useState(false);
 
   const set = (key) => (event) => {
-    setDraft((current) => ({ ...current, [key]: event.target.value }));
+    const value = key === "delivery_lead_days" ? digitsInput(event.target.value, 10)
+      : key === "phone" ? digitsInput(event.target.value, phoneDigitsLimit(phonePrefix)) : event.target.value;
+    setDraft((current) => ({ ...current, [key]: value }));
     setErrors((current) => (current[key] ? { ...current, [key]: undefined } : current));
   };
 
   const submit = async (event) => {
     event.preventDefault();
-    const { errors: next, payload } = validateSupplier(draft);
+    const { errors: next, payload } = validateSupplier({ ...draft, phone: draft.phone.trim() ? `${phonePrefix} ${draft.phone}` : "" });
     setErrors(next);
     setServerError("");
     if (!payload) {
@@ -122,13 +146,14 @@ function SupplierEditor({ api, supplier, title }) {
               <h2 className="subtitle">1. Datos legales</h2>
               <p>Así aparecerá el proveedor en los comprobantes de compra</p>
             </div>
+            <IdentityLookupFields documentType="RUC" documentNumber={draft.tax_id} fixedType label="RUC"
+              onDocumentTypeChange={() => {}} onDocumentNumberChange={(tax_id) => { setIdentityLocked(false); setDraft((current) => ({ ...current, tax_id, name: "", address: "" })); setErrors((current) => ({ ...current, tax_id: undefined, name: undefined })); }}
+              onResult={(result) => { setIdentityLocked(true); setDraft((current) => ({ ...current, name: result.display_name, address: result.address || current.address })); setErrors((current) => ({ ...current, name: undefined })); }}
+              idPrefix="sf-tax_id" validationError={errors.tax_id} />
+            <p className="small muted">Opcional. No puede repetirse entre proveedores.</p>
             <Field label="Razón social" htmlFor="sf-name" required error={errors.name}>
-              {input("name", { attrs: { placeholder: "Distribuidora Tech Lima S.A.C.", autoComplete: "organization" } })}
-            </Field>
-            <Field label="RUC o identificación tributaria" htmlFor="sf-tax_id" error={errors.tax_id} hint="Opcional. No puede repetirse entre proveedores.">
-              <InputIcon icon={Hash}>
-                {input("tax_id", { attrs: { placeholder: "20601234567", className: "input input--icon mono" } })}
-              </InputIcon>
+              {input("name", { attrs: { placeholder: "Distribuidora Tech Lima S.A.C.", autoComplete: "organization", readOnly: identityLocked } })}
+              {identityLocked && <p className="field__hint">Razón social y dirección fiscal completadas por la consulta.</p>}
             </Field>
           </section>
 
@@ -145,11 +170,16 @@ function SupplierEditor({ api, supplier, title }) {
                 <InputIcon icon={Mail}>{input("contact_email", { icon: true, attrs: { type: "email", placeholder: "ventas@proveedor.pe", autoComplete: "email" } })}</InputIcon>
               </Field>
               <Field label="Teléfono" htmlFor="sf-phone" error={errors.phone}>
-                <InputIcon icon={Phone}>{input("phone", { icon: true, attrs: { type: "tel", placeholder: "+51 987 654 321", autoComplete: "tel" } })}</InputIcon>
+                <div className="phone-row">
+                  <select className="input" value={phonePrefix} aria-label="Prefijo telefónico" onChange={(event) => { setPhonePrefix(event.target.value); setDraft((current) => ({ ...current, phone: digitsInput(current.phone, phoneDigitsLimit(event.target.value)) })); setErrors((current) => ({ ...current, phone: undefined })); }}>
+                    <option value="+51">PE +51</option><option value="+56">CL +56</option><option value="+57">CO +57</option><option value="+52">MX +52</option>
+                  </select>
+                  <InputIcon icon={Phone}>{input("phone", { icon: true, attrs: { type: "tel", inputMode: "numeric", maxLength: phoneDigitsLimit(phonePrefix), placeholder: phonePrefix === "+57" || phonePrefix === "+52" ? "3001234567" : "987654321", autoComplete: "tel-national" } })}</InputIcon>
+                </div>
               </Field>
             </div>
             <Field label="Dirección" htmlFor="sf-address" error={errors.address}>
-              <textarea id="sf-address" className="input" rows={2} maxLength={SUPPLIER_LIMITS.address} value={draft.address} onChange={set("address")} aria-invalid={Boolean(errors.address)} placeholder="Av. Ejemplo 123, Lima" />
+              <textarea id="sf-address" className="input" rows={2} maxLength={SUPPLIER_LIMITS.address} value={draft.address} readOnly={identityLocked && Boolean(draft.address)} onChange={set("address")} aria-invalid={Boolean(errors.address)} placeholder="Av. Ejemplo 123, Lima" />
             </Field>
           </section>
 
@@ -158,9 +188,9 @@ function SupplierEditor({ api, supplier, title }) {
               <h2 className="subtitle">3. Entrega</h2>
               <p>Tiempo habitual desde el pedido hasta que llega al taller</p>
             </div>
-            <Field label="Plazo estimado de entrega (días)" htmlFor="sf-delivery_lead_days" error={errors.delivery_lead_days}>
+            <Field label="Plazo estimado de entrega (días)" htmlFor="sf-delivery_lead_days" required error={errors.delivery_lead_days}>
               <InputIcon suffix="días">
-                {input("delivery_lead_days", { attrs: { inputMode: "numeric", placeholder: "3", maxLength: 3 } })}
+                {input("delivery_lead_days", { attrs: { type: "number", inputMode: "numeric", min: 1, max: 999, step: 1, placeholder: "1", maxLength: 3 } })}
               </InputIcon>
             </Field>
           </section>

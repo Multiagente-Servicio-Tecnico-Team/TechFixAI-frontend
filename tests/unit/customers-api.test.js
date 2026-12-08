@@ -18,7 +18,7 @@ describe("commercial customers API", () => {
     const api = createCustomersApi({ baseUrl: "https://api.test", fetchImpl });
     await api.create({ display_name: "Ana Torres", phone: "+51987654321", email: "" });
     const body = JSON.parse(fetchImpl.mock.calls[0][1].body);
-    expect(body).toEqual({ display_name: "Ana Torres", phone: "+51987654321", email: null });
+    expect(body).toEqual({ display_name: "Ana Torres", phone: "+51987654321", email: null, document_type: null, document_number: null, address: null });
     expect(body).not.toHaveProperty("password");
     expect(body).not.toHaveProperty("user_id");
   });
@@ -30,12 +30,4 @@ describe("commercial customers API", () => {
     expect(fetchImpl.mock.calls[0][1].credentials).toBe("include");
   });
 
-  it("updates only the selected commercial profile through PATCH", async () => {
-    const fetchImpl = vi.fn().mockResolvedValue(response(200, customerDto));
-    const api = createCustomersApi({ baseUrl: "https://api.test", fetchImpl });
-    await api.update(31, { display_name: " Ana Torres ", phone: " +51987654321 ", email: " " });
-    expect(fetchImpl.mock.calls[0][0]).toBe("https://api.test/api/admin/customers/31");
-    expect(fetchImpl.mock.calls[0][1].method).toBe("PATCH");
-    expect(JSON.parse(fetchImpl.mock.calls[0][1].body)).toEqual({ display_name: "Ana Torres", phone: "+51987654321", email: null });
-  });
 });

@@ -4,6 +4,7 @@ import { ArrowLeft, Plus, Trash2 } from "lucide-react";
 import { calculateLineGrossCents, formatPurchaseMoney, parsePurchaseMoney, validatePurchaseOrderDraft, canEditPurchaseOrder } from "../../domain/purchases.js";
 import { BackLink, Field } from "../../shared/ui/ui.jsx";
 import { FormAlert } from "../../shared/ui/FormAlert.jsx";
+import { decimalInput, digitsInput } from "../../domain/validation.js";
 import { inventoryApi } from "../workshop/inventoryApi.js";
 import { PURCHASE_MESSAGES, purchasesApi as defaultApi } from "./purchasesApi.js";
 import { usePurchaseOrderDetail, usePurchaseOrders } from "./usePurchaseOrders.js";
@@ -84,7 +85,12 @@ export default function PurchaseOrderCreate({ api = defaultApi, catalogApi = inv
     setErrors({});
     setError("");
   };
-  const updateLine = (index, changes) => updateDraft({ items: draft.items.map((line, lineIndex) => lineIndex === index ? { ...line, ...changes } : line) });
+  const updateLine = (index, changes) => {
+    const normalized = { ...changes };
+    if (Object.hasOwn(normalized, "unit_cost")) normalized.unit_cost = decimalInput(normalized.unit_cost, { maxFractionDigits: 2 });
+    if (Object.hasOwn(normalized, "quantity")) normalized.quantity = digitsInput(normalized.quantity, 9);
+    updateDraft({ items: draft.items.map((line, lineIndex) => lineIndex === index ? { ...line, ...normalized } : line) });
+  };
   const chooseCatalogItem = (index, rawId) => {
     const part = catalog.find((item) => String(item.id) === rawId);
     updateLine(index, part
@@ -184,7 +190,7 @@ export default function PurchaseOrderCreate({ api = defaultApi, catalogApi = inv
               <input className="input" id={`order-quantity-${index}`} type="number" inputMode="numeric" min="1" step="1" value={line.quantity} onChange={(event) => updateLine(index, { quantity: event.target.value })} />
             </Field>
             <Field label="Costo unitario (S/)" htmlFor={`order-cost-${index}`} required error={errors[`items.${index}.unit_cost`]}>
-              <input className="input" id={`order-cost-${index}`} inputMode="decimal" placeholder="0.00" value={line.unit_cost} onChange={(event) => updateLine(index, { unit_cost: event.target.value })} />
+              <input className="input" id={`order-cost-${index}`} inputMode="decimal" min="0" max="9999.99" step="0.01" placeholder="0.00" value={line.unit_cost} onChange={(event) => updateLine(index, { unit_cost: event.target.value })} />
             </Field>
           </div>
           <div className="purchases-line-form__foot"><span>Subtotal estimado: {formatPurchaseMoney(calculateLineGrossCents(line.quantity, line.unit_cost))}</span>{draft.items.length > 1 && <button className="btn btn--danger" type="button" onClick={() => updateDraft({ items: draft.items.filter((_, lineIndex) => lineIndex !== index) })}><Trash2 size={15} aria-hidden="true" /> Quitar línea</button>}</div>

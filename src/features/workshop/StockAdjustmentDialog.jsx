@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Field } from "../../shared/ui/ui.jsx";
 import { FormAlert } from "../../shared/ui/FormAlert.jsx";
 import { createIdempotencyKey } from "./inventoryApi.js";
+import { digitsInput, isNonsensicalText } from "../../domain/validation.js";
 
 const COUNT = /^\d{1,6}$/;
 
@@ -57,6 +58,7 @@ export default function StockAdjustmentDialog({ part, onClose, onSubmit, busy = 
     if (!COUNT.test(count) || Number(count) > 999999) nextErrors.count = "Ingresa un conteo entero entre 0 y 999999.";
     if (!trimmedReason) nextErrors.reason = "Indica el motivo del ajuste.";
     else if (trimmedReason.length > 500) nextErrors.reason = "El motivo debe tener como máximo 500 caracteres.";
+    if (trimmedReason && !nextErrors.reason && isNonsensicalText(trimmedReason)) nextErrors.reason = "Describe el motivo con texto legible.";
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) return;
 
@@ -74,7 +76,7 @@ export default function StockAdjustmentDialog({ part, onClose, onSubmit, busy = 
         <p>Registra el conteo físico de <strong>{part.name}</strong>. El saldo actual confirmado es {part.stock} unidades.</p>
         <form onSubmit={submit} noValidate>
           <Field label="Conteo físico" htmlFor="stock-adjustment-count" required error={errors.count}>
-            <input ref={countRef} id="stock-adjustment-count" className="input" inputMode="numeric" type="text" pattern="[0-9]*" value={count} onChange={(event) => { setCount(event.target.value); setErrors((prev) => ({ ...prev, count: undefined })); }} aria-invalid={Boolean(errors.count)} disabled={busy} />
+            <input ref={countRef} id="stock-adjustment-count" className="input" inputMode="numeric" type="text" pattern="[0-9]*" value={count} onChange={(event) => { setCount(digitsInput(event.target.value, 6)); setErrors((prev) => ({ ...prev, count: undefined })); }} aria-invalid={Boolean(errors.count)} disabled={busy} />
           </Field>
           <Field label="Motivo del ajuste" htmlFor="stock-adjustment-reason" required error={errors.reason}>
             <textarea id="stock-adjustment-reason" className="input" rows={3} maxLength={500} value={reason} onChange={(event) => { setReason(event.target.value); setErrors((prev) => ({ ...prev, reason: undefined })); }} aria-invalid={Boolean(errors.reason)} disabled={busy} />

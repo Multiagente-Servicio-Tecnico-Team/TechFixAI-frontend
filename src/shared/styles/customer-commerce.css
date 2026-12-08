@@ -30,6 +30,17 @@
 .customer-picker__selected { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px; background: var(--surface-2); }
 .customer-picker__selected > div { display: grid; gap: 3px; }
 .customer-picker__create { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--line); }
+.identity-lookup { display: grid; justify-items: stretch; gap: 8px; min-width: 0; width: 100%; }
+.identity-lookup__types { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.identity-lookup__types legend { width: 100%; margin-bottom: 2px; font-size: var(--size-sm); font-weight: 700; }
+.identity-lookup__types label { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 6px 13px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); cursor: pointer; font-weight: 700; }
+.identity-lookup__types label.is-selected { border-color: var(--mark); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--mark); }
+.identity-lookup__types input { width: 16px; height: 16px; margin: 0; accent-color: var(--mark); }
+.identity-lookup__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px; width: 100%; }
+.identity-lookup__row .field { min-width: 0; }
+.identity-lookup__row .btn { min-height: var(--control); white-space: nowrap; }
+.identity-lookup > .field__hint { margin: -4px 0 0; }
+.identity-lookup .small { margin: 0; }
 .commerce-confirm { display: flex; align-items: flex-start; gap: 8px; font-size: var(--size-sm); }
 .commerce-confirm input { margin-top: 3px; accent-color: var(--mark); }
 .quote-history { display: grid; gap: 12px; min-width: 0; padding: 12px; border: 1px solid var(--line); }
@@ -45,5 +56,7 @@
   .commerce-card__head { flex-direction: column; }
   .customer-search, .customer-picker__search { align-items: stretch; flex-direction: column; }
   .customer-search .btn, .customer-picker__search .btn { width: 100%; }
+  .identity-lookup__row { grid-template-columns: minmax(0, 1fr); }
+  .identity-lookup__row .btn { width: 100%; }
   .commerce-statuses { display: grid; }
 }

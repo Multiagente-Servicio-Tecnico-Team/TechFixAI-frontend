@@ -3,6 +3,7 @@ import { Plus, Trash2 } from "lucide-react";
 import { Field } from "../../shared/ui/ui.jsx";
 import { FormAlert } from "../../shared/ui/FormAlert.jsx";
 import { formatAccountingAmount, isAccountingAccountValidForDate, parseAccountingAmount } from "../../domain/accounting.js";
+import { decimalInput } from "../../domain/validation.js";
 import { accountingApi } from "./accountingApi.js";
 
 function blankLine() {
@@ -56,6 +57,7 @@ function AccountPicker({ line, lineNumber, planId, operationDate, disabled, erro
 
 export default function EntryLinesEditor({ lines, onChange, disabled = false, errors = [], totals, planId, operationDate, onSessionExpired }) {
   const update = (index, field, value) => {
+    if (field === "debit" || field === "credit") value = decimalInput(value, { maxWholeDigits: 12, maxFractionDigits: 2 });
     onChange(lines.map((line, i) => {
       if (i !== index) return line;
       const next = { ...line, [field]: value };
@@ -90,8 +92,8 @@ export default function EntryLinesEditor({ lines, onChange, disabled = false, er
           <div className="accounting-account-picker"><AccountPicker line={line} lineNumber={number} planId={planId} operationDate={operationDate} disabled={disabled} error={lineError.account_id} onSelect={(account) => selectAccount(index, account)} onSessionExpired={onSessionExpired} /></div>
           <Field label={`Descripción, línea ${number}`} htmlFor={`line-description-${number}`} error={lineError.description}><input id={`line-description-${number}`} className="input" value={line.description} maxLength={1000} onChange={(event) => update(index, "description", event.target.value)} /></Field>
           <div className="accounting-line__amounts">
-            <Field label={`Debe, línea ${number}`} htmlFor={`line-debit-${number}`}><input id={`line-debit-${number}`} className="input mono" inputMode="decimal" placeholder="0.00" value={line.debit} aria-invalid={Boolean(line.debit && line.credit) || undefined} onChange={(event) => update(index, "debit", event.target.value)} /></Field>
-            <Field label={`Haber, línea ${number}`} htmlFor={`line-credit-${number}`}><input id={`line-credit-${number}`} className="input mono" inputMode="decimal" placeholder="0.00" value={line.credit} aria-invalid={Boolean(line.debit && line.credit) || undefined} onChange={(event) => update(index, "credit", event.target.value)} /></Field>
+            <Field label={`Debe, línea ${number}`} htmlFor={`line-debit-${number}`} error={lineError.debit}><input id={`line-debit-${number}`} className="input mono" inputMode="decimal" min="0" max="99999.99" step="0.01" placeholder="0.00" value={line.debit} aria-invalid={Boolean(line.debit && line.credit) || undefined} onChange={(event) => update(index, "debit", event.target.value)} /></Field>
+            <Field label={`Haber, línea ${number}`} htmlFor={`line-credit-${number}`} error={lineError.credit}><input id={`line-credit-${number}`} className="input mono" inputMode="decimal" min="0" max="99999.99" step="0.01" placeholder="0.00" value={line.credit} aria-invalid={Boolean(line.debit && line.credit) || undefined} onChange={(event) => update(index, "credit", event.target.value)} /></Field>
           </div>
         </div>
       </fieldset>;

@@ -8,6 +8,7 @@ import { REQUEST_TYPE_LABEL, STAFF_STATUSES, TICKET_STATUS_CODES, ADMIN_TICKET_S
 import { normalizeTicketQuote, ticketsApi } from "./ticketsApi.js";
 import { inventoryApi } from "./inventoryApi.js";
 import { auditActorLabel, auditDateLabel, auditEventLabel } from "../../shared/auditPresentation.js";
+import { decimalFieldError, decimalInput, digitsInput, integerFieldError, textFieldError } from "../../domain/validation.js";
 
 function Datum({ label, children }) {
   return <div className="datum"><p className="datum__label">{label}</p><div>{children}</div></div>;
@@ -40,6 +41,7 @@ export default function TicketDetail() {
   const [quoteDraft, setQuoteDraft] = useState({ laborTaskType: "maintenance", laborCost: "", parts: [], observations: "" });
   const [parts, setParts] = useState([]);
   const [quoteError, setQuoteError] = useState("");
+  const [quoteFieldErrors, setQuoteFieldErrors] = useState({});
   const [inventoryError, setInventoryError] = useState("");
   const [quoteSaving, setQuoteSaving] = useState(false);
 
@@ -127,9 +129,29 @@ export default function TicketDetail() {
 
   const createQuote = async (event) => {
     event.preventDefault();
+    const fieldErrors = {};
+    const laborError = decimalFieldError(quoteDraft.laborCost, { label: "La mano de obra", min: 0, max: 9999.99 });
+    if (laborError) fieldErrors.laborCost = laborError;
+    const observationsError = textFieldError(quoteDraft.observations, { label: "Las observaciones", max: 2000 });
+    if (observationsError) fieldErrors.observations = observationsError;
     if (!serviceQuoteType) {
       setQuoteError("Este tipo de ticket no admite cotizaciones de servicio desde esta pantalla."); return;
     }
+    quoteDraft.parts.forEach((line, index) => {
+      const quantityError = integerFieldError(line.quantity, { label: "La cantidad", min: 1, max: 1000 });
+      if (quantityError) fieldErrors[`parts.${index}.quantity`] = quantityError;
+      if (line.kind === "custom") {
+        const descriptionError = textFieldError(line.description, { label: "El concepto", min: 1, max: 150, required: true });
+        const priceError = decimalFieldError(line.unitPrice, { label: "El precio unitario", min: 0, max: 9999.99 });
+        if (descriptionError) fieldErrors[`parts.${index}.description`] = descriptionError;
+        if (priceError) fieldErrors[`parts.${index}.unitPrice`] = priceError;
+      } else {
+        const sparePartId = Number(line.sparePartId);
+        if (!Number.isInteger(sparePartId) || sparePartId < 1 || !parts.some((part) => part.id === sparePartId)) fieldErrors[`parts.${index}.sparePartId`] = "Selecciona un repuesto del inventario.";
+      }
+    });
+    setQuoteFieldErrors(fieldErrors);
+    if (Object.keys(fieldErrors).length) { setQuoteError(""); return; }
     const selectedParts = [];
     for (const line of quoteDraft.parts) {
       if (line.kind === "custom") {
@@ -269,7 +291,7 @@ export default function TicketDetail() {
           {quoteFormOpen && <form className="commerce-form" onSubmit={createQuote}>
             <h3 className="subtitle">Nueva cotización</h3>
             <p className="small muted">Tipo de cotización: {quoteTypeLabel[serviceQuoteType]}. Se determina por el tipo de ticket.</p>
-            <Field label="Mano de obra (S/)" htmlFor="service-quote-labor-cost" required><input id="service-quote-labor-cost" className="input" type="number" min="0" max="99999999.99" step="0.01" inputMode="decimal" value={quoteDraft.laborCost} onChange={(e) => setQuoteDraft({ ...quoteDraft, laborCost: e.target.value })} /></Field>
+            <Field label="Mano de obra (S/)" htmlFor="service-quote-labor-cost" required error={quoteFieldErrors.laborCost}><input id="service-quote-labor-cost" className="input" type="number" min="0" max="9999.99" step="0.01" inputMode="decimal" value={quoteDraft.laborCost} onChange={(e) => setQuoteDraft({ ...quoteDraft, laborCost: decimalInput(e.target.value, { maxWholeDigits: 4, maxFractionDigits: 2 }) })} /></Field>
             {serviceQuoteType === "PC_BUILD"
               ? <p className="small muted">Mano de obra: armado de PC.</p>
               : <Field label="Tipo de mano de obra" htmlFor="service-quote-labor-task" required><select id="service-quote-labor-task" className="input" value={quoteDraft.laborTaskType} onChange={(e) => setQuoteDraft({ ...quoteDraft, laborTaskType: e.target.value })}>{laborTaskOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></Field>}
@@ -277,21 +299,21 @@ export default function TicketDetail() {
               <div className="commerce-card__head"><h4 className="subtitle">Repuestos (opcional)</h4><button type="button" className="btn btn--sm" disabled={!parts.length} onClick={() => setQuoteDraft((current) => ({ ...current, parts: [...current.parts, { sparePartId: "", quantity: "1" }] }))}>Añadir repuesto</button></div>
               {!quoteDraft.parts.length && <p className="small muted">Puedes crear una cotización solo de mano de obra.</p>}
               {quoteDraft.parts.map((line, index) => line.kind !== "custom" && <div className="grid-2 commerce-line-form" key={index}>
-                <Field label={`Repuesto ${index + 1}`} htmlFor={`service-quote-part-${index}`} required><select id={`service-quote-part-${index}`} className="input" value={line.sparePartId} onChange={(e) => setQuoteDraft((current) => ({ ...current, parts: current.parts.map((item, itemIndex) => itemIndex === index ? { ...item, sparePartId: e.target.value } : item) }))}><option value="">Selecciona un artículo</option>{parts.map((part) => <option key={part.id} value={part.id} disabled={part.stock < 1}>{part.name} · {part.stock} disponibles · {formatPEN(part.price)}</option>)}</select></Field>
-                <div className="commerce-line-form__quantity"><Field label="Cantidad" htmlFor={`service-quote-quantity-${index}`} required><input id={`service-quote-quantity-${index}`} className="input" type="number" min="1" max="1000" value={line.quantity} onChange={(e) => setQuoteDraft((current) => ({ ...current, parts: current.parts.map((item, itemIndex) => itemIndex === index ? { ...item, quantity: e.target.value } : item) }))} /></Field><button type="button" className="btn btn--sm" onClick={() => setQuoteDraft((current) => ({ ...current, parts: current.parts.filter((_, itemIndex) => itemIndex !== index) }))}>Quitar</button></div>
+                <Field label={`Repuesto ${index + 1}`} htmlFor={`service-quote-part-${index}`} required error={quoteFieldErrors[`parts.${index}.sparePartId`]}><select id={`service-quote-part-${index}`} className="input" value={line.sparePartId} onChange={(e) => setQuoteDraft((current) => ({ ...current, parts: current.parts.map((item, itemIndex) => itemIndex === index ? { ...item, sparePartId: e.target.value } : item) }))}><option value="">Selecciona un artículo</option>{parts.map((part) => <option key={part.id} value={part.id} disabled={part.stock < 1}>{part.name} · {part.stock} disponibles · {formatPEN(part.price)}</option>)}</select></Field>
+                <div className="commerce-line-form__quantity"><Field label="Cantidad" htmlFor={`service-quote-quantity-${index}`} required error={quoteFieldErrors[`parts.${index}.quantity`]}><input id={`service-quote-quantity-${index}`} className="input" type="number" min="1" max="1000" value={line.quantity} onChange={(e) => setQuoteDraft((current) => ({ ...current, parts: current.parts.map((item, itemIndex) => itemIndex === index ? { ...item, quantity: digitsInput(e.target.value, 4) } : item) }))} /></Field><button type="button" className="btn btn--sm" onClick={() => setQuoteDraft((current) => ({ ...current, parts: current.parts.filter((_, itemIndex) => itemIndex !== index) }))}>Quitar</button></div>
               </div>)}
             </section>
             <section className="commerce-form__lines" aria-label="Conceptos libres">
               <div className="commerce-card__head"><h4 className="subtitle">Conceptos libres (opcional)</h4><button type="button" className="btn btn--sm" onClick={() => setQuoteDraft((current) => ({ ...current, parts: [...current.parts, { kind: "custom", description: "", unitPrice: "", quantity: "1" }] }))}><Plus size={14} aria-hidden="true"/> Añadir concepto</button></div>
               {quoteDraft.parts.map((line, index) => line.kind === "custom" && <div className="grid-2 commerce-line-form" key={`custom-${index}`}>
-                <Field label={`Concepto ${index + 1}`} htmlFor={`service-quote-custom-${index}`} required><input id={`service-quote-custom-${index}`} className="input" maxLength={150} value={line.description} onChange={(e) => setQuoteDraft((current) => ({ ...current, parts: current.parts.map((item, itemIndex) => itemIndex === index ? { ...item, description: e.target.value } : item) }))} /></Field>
-                <Field label="Precio unitario (S/)" htmlFor={`service-quote-price-${index}`} required><input id={`service-quote-price-${index}`} className="input" type="number" min="0" step="0.01" value={line.unitPrice} onChange={(e) => setQuoteDraft((current) => ({ ...current, parts: current.parts.map((item, itemIndex) => itemIndex === index ? { ...item, unitPrice: e.target.value } : item) }))} /></Field>
-                <Field label="Cantidad" htmlFor={`service-quote-custom-quantity-${index}`} required><input id={`service-quote-custom-quantity-${index}`} className="input" type="number" min="1" max="1000" value={line.quantity} onChange={(e) => setQuoteDraft((current) => ({ ...current, parts: current.parts.map((item, itemIndex) => itemIndex === index ? { ...item, quantity: e.target.value } : item) }))} /></Field>
+                <Field label={`Concepto ${index + 1}`} htmlFor={`service-quote-custom-${index}`} required error={quoteFieldErrors[`parts.${index}.description`]}><input id={`service-quote-custom-${index}`} className="input" maxLength={150} value={line.description} onChange={(e) => setQuoteDraft((current) => ({ ...current, parts: current.parts.map((item, itemIndex) => itemIndex === index ? { ...item, description: e.target.value } : item) }))} /></Field>
+                <Field label="Precio unitario (S/)" htmlFor={`service-quote-price-${index}`} required error={quoteFieldErrors[`parts.${index}.unitPrice`]}><input id={`service-quote-price-${index}`} className="input" type="number" min="0" max="9999.99" step="0.01" value={line.unitPrice} onChange={(e) => setQuoteDraft((current) => ({ ...current, parts: current.parts.map((item, itemIndex) => itemIndex === index ? { ...item, unitPrice: decimalInput(e.target.value, { maxWholeDigits: 4, maxFractionDigits: 2 }) } : item) }))} /></Field>
+                <Field label="Cantidad" htmlFor={`service-quote-custom-quantity-${index}`} required error={quoteFieldErrors[`parts.${index}.quantity`]}><input id={`service-quote-custom-quantity-${index}`} className="input" type="number" min="1" max="1000" value={line.quantity} onChange={(e) => setQuoteDraft((current) => ({ ...current, parts: current.parts.map((item, itemIndex) => itemIndex === index ? { ...item, quantity: digitsInput(e.target.value, 4) } : item) }))} /></Field>
                 <button type="button" className="btn btn--sm" onClick={() => setQuoteDraft((current) => ({ ...current, parts: current.parts.filter((_, itemIndex) => itemIndex !== index) }))}><Trash2 size={14} aria-hidden="true"/> Quitar concepto</button>
               </div>)}
             </section>
             {inventoryError && <p className="small muted" role="status">{inventoryError}</p>}
-            <Field label="Observaciones" htmlFor="service-quote-observations"><textarea id="service-quote-observations" className="input textarea" maxLength={2000} value={quoteDraft.observations} onChange={(e) => setQuoteDraft({ ...quoteDraft, observations: e.target.value })} /></Field>
+            <Field label="Observaciones" htmlFor="service-quote-observations" error={quoteFieldErrors.observations}><textarea id="service-quote-observations" className="input textarea" maxLength={2000} value={quoteDraft.observations} onChange={(e) => setQuoteDraft({ ...quoteDraft, observations: e.target.value })} /></Field>
             {quoteError && <p className="form-alert" role="alert">{quoteError}</p>}
             <div className="btn-row"><button type="submit" className="btn btn--primary" disabled={quoteSaving || !serviceQuoteType}>{quoteSaving ? "Guardando…" : "Crear cotización"}</button><button type="button" className="btn" onClick={() => setQuoteFormOpen(false)}>Cancelar</button></div>
           </form>}

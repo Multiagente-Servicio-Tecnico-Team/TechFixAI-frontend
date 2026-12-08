@@ -69,6 +69,7 @@ export default function Recover({ api = defaultApi }) {
                 <Field
                   label="Correo Electrónico Registrado"
                   htmlFor="recover-email"
+                  required
                   error={error}
                   hint={<><Info size={13} aria-hidden="true" /> Enviaremos una llave criptográfica temporal a esta dirección.</>}
                 >
@@ -76,6 +77,7 @@ export default function Recover({ api = defaultApi }) {
                     <input
                       id="recover-email"
                       type="email"
+                      maxLength={50}
                       className="input input--icon"
                       placeholder="ejemplo@tudominio.com"
                       autoComplete="email"

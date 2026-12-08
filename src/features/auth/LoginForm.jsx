@@ -76,11 +76,12 @@ export function LoginForm({ role, badge, title, subtitle, defaultTo, footer, api
       <div className="jobtag jobtag--lg">
         <form className="form" onSubmit={submit} noValidate aria-busy={loading}>
           <FormAlert>{formError}</FormAlert>
-          <Field label="Correo electrónico" htmlFor="email" error={errors.email}>
+          <Field label="Correo electrónico" htmlFor="email" required error={errors.email}>
             <InputIcon icon={AtSign}>
               <input
                 id="email"
                 type="email"
+                maxLength={50}
                 className="input input--icon"
                 placeholder="tu.correo@ejemplo.com"
                 autoComplete="email"
@@ -90,7 +91,7 @@ export function LoginForm({ role, badge, title, subtitle, defaultTo, footer, api
               />
             </InputIcon>
           </Field>
-          <Field label="Contraseña" htmlFor="password" error={errors.password}>
+          <Field label="Contraseña" htmlFor="password" required error={errors.password}>
             <PasswordInput
               id="password"
               icon={Lock}

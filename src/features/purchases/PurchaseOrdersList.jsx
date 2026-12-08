@@ -5,15 +5,21 @@ import { formatPurchaseMoney, parsePurchaseMoney, PURCHASE_ORDER_STATUS_LABELS }
 import { Field, Pagination } from "../../shared/ui/ui.jsx";
 import { FormAlert } from "../../shared/ui/FormAlert.jsx";
 import { usePurchaseOrders } from "./usePurchaseOrders.js";
+import { localDateInputValue, MAX_FILTER_DATE } from "../../domain/validation.js";
 
 const PAGE_SIZE = 20;
 
 export default function PurchaseOrdersList() {
   const orders = usePurchaseOrders();
   const [searching, setSearching] = useState(false);
+  const [filterError, setFilterError] = useState("");
   const set = (key, value) => orders.setFilters((current) => ({ ...current, [key]: value }));
 
   const submit = async (event) => {
+    if (orders.filters.date_from && orders.filters.date_to && orders.filters.date_from > orders.filters.date_to) {
+      event.preventDefault(); setFilterError("La fecha inicial no puede ser posterior a la fecha final."); return;
+    }
+    setFilterError("");
     setSearching(true);
     await orders.applyFilters(event);
     setSearching(false);
@@ -48,12 +54,13 @@ export default function PurchaseOrdersList() {
           </select>
         </Field>
         <Field label="Desde" htmlFor="order-filter-from">
-          <input className="input" id="order-filter-from" type="date" value={orders.filters.date_from} max={orders.filters.date_to || undefined} onChange={(event) => set("date_from", event.target.value)} />
+          <input className="input" id="order-filter-from" type="date" min={MAX_FILTER_DATE} max={orders.filters.date_to || localDateInputValue()} value={orders.filters.date_from} onChange={(event) => set("date_from", event.target.value)} />
         </Field>
         <Field label="Hasta" htmlFor="order-filter-to">
-          <input className="input" id="order-filter-to" type="date" value={orders.filters.date_to} min={orders.filters.date_from || undefined} onChange={(event) => set("date_to", event.target.value)} />
+          <input className="input" id="order-filter-to" type="date" min={orders.filters.date_from || MAX_FILTER_DATE} max={localDateInputValue()} value={orders.filters.date_to} onChange={(event) => set("date_to", event.target.value)} />
         </Field>
       </div>
+      {filterError && <p className="field__error" role="alert">{filterError}</p>}
       <div className="btn-row">
         <button className="btn btn--primary" type="submit" disabled={searching}><Search size={15} aria-hidden="true" /> Filtrar</button>
         <button className="btn" type="button" onClick={orders.clearFilters}>Limpiar filtros</button>

@@ -32,6 +32,10 @@ describe("validaciones", () => {
     expect(EMAIL_RE.test("ana.torres@demo.pe")).toBe(true);
     expect(EMAIL_RE.test("ana@demo")).toBe(false);
     expect(isMobilePhone("987 654 321")).toBe(true);
+    expect(isMobilePhone("987-654-321")).toBe(true);
+    expect(isMobilePhone("abc987654321")).toBe(false);
+    expect(isMobilePhone("+51987654321")).toBe(false);
+    expect(isMobilePhone("111111111")).toBe(false);
     expect(isMobilePhone("98765432")).toBe(false);
     expect(isMobilePhone("9876543210")).toBe(false);
   });

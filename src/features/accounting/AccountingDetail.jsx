@@ -7,6 +7,7 @@ import { ConfirmDialog } from "../../shared/ui/ConfirmDialog.jsx";
 import { formatAccountingAmount, parseAccountingAmount } from "../../domain/accounting.js";
 import { accountingApi as defaultApi } from "./accountingApi.js";
 import { auditActorLabel, auditDateLabel, auditEventLabel } from "../../shared/auditPresentation.js";
+import { isNonsensicalText } from "../../domain/validation.js";
 
 const today = () => new Date().toISOString().slice(0, 10);
 const money = (value) => formatAccountingAmount(parseAccountingAmount(value ?? "0.00") ?? 0n);
@@ -41,6 +42,7 @@ export default function AccountingDetail({ api = defaultApi }) {
       setReverseError(!operationDate ? "Ingresa la fecha de operación." : "La razón es obligatoria y admite hasta 2000 caracteres.");
       return;
     }
+    if (isNonsensicalText(reason)) { setReverseError("Describe un motivo legible para la reversión."); return; }
     if (reversing) return;
     setReversing(true); setReverseError("");
     try {

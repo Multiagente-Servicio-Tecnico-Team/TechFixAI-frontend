@@ -71,8 +71,11 @@ export function createCustomersApi({ baseUrl = "", fetchImpl } = {}) {
       if (!validId(id)) throw new CustomersApiError(MESSAGES[404], { status: 404, code: "not_found" });
       return normalizeCustomer(await request(`/${encodeURIComponent(id)}`));
     },
-    async create({ display_name, phone, email = null }) {
-      return normalizeCustomer(await request("", { method: "POST", body: { display_name: display_name.trim(), phone: phone.trim(), email: email?.trim() || null } }));
+    async create({ display_name, phone, email = null, document_type = null, document_number = null, address = null }) {
+      return normalizeCustomer(await request("", { method: "POST", body: {
+        display_name: display_name.trim(), phone: phone.trim(), email: email?.trim() || null,
+        document_type, document_number: document_number?.trim() || null, address: address?.trim() || null,
+      } }));
     },
   };
 }

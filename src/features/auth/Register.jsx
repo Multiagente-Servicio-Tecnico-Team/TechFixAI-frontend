@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate } from "react-router-dom";
 import { ArrowRight, BellRing, CircleCheck, Contact, LoaderCircle, Mail, Smartphone } from "lucide-react";
 import { Field, InputIcon } from "../../shared/ui/ui.jsx";
 import PasswordFields from "./PasswordFields.jsx";
-import { digitsInput, EMAIL_RE, isMobilePhone, isNonsensicalText, isStrongPassword } from "../../domain/validation.js";
+import { digitsInput, EMAIL_RE, isMobilePhone, isNonsensicalText, isStrongPassword, phoneDigitsLimit } from "../../domain/validation.js";
 import { fullName, splitFullName, toE164 } from "../../domain/user.js";
 import { useStore } from "../../state/store.jsx";
 import { FormAlert } from "../../shared/ui/FormAlert.jsx";
@@ -15,10 +15,10 @@ const API_FIELDS = { nombre: "name", email: "email", telefono: "phone", password
 /** Valida el formulario de registro; devuelve un objeto { campo: mensaje }. */
 export function validateRegister(form) {
   const errors = {};
-  if (form.name.trim().length < 3) errors.name = "Ingresa tu nombre y apellido.";
+  if (form.name.trim().length < 3 || form.name.trim().length > 100) errors.name = "Ingresa tu nombre y apellido (máximo 100 caracteres).";
   else if (isNonsensicalText(form.name)) errors.name = "Ingresa un nombre legible, no una repetición de caracteres.";
-  if (!EMAIL_RE.test(form.email.trim())) errors.email = "Ingresa un correo electrónico válido.";
-  if (!isMobilePhone(form.phone)) errors.phone = "Ingresa un número móvil de 9 dígitos.";
+  if (!EMAIL_RE.test(form.email.trim()) || form.email.trim().length > 50) errors.email = "Ingresa un correo electrónico válido de hasta 50 caracteres.";
+  if (!isMobilePhone(form.phone, form.prefix)) errors.phone = "Ingresa un número de teléfono válido para el prefijo seleccionado.";
   if (!isStrongPassword(form.password)) errors.password = "La contraseña no cumple todos los requisitos.";
   if (!form.confirm || form.confirm !== form.password) errors.confirm = "Las contraseñas no coinciden.";
   if (!form.terms) errors.terms = "Debes aceptar los términos para continuar.";
@@ -33,7 +33,7 @@ export default function Register({ api = defaultApi }) {
   const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.type === "checkbox" ? e.target.checked : key === "phone" ? digitsInput(e.target.value, 9) : e.target.value }));
+  const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.type === "checkbox" ? e.target.checked : key === "phone" ? digitsInput(e.target.value, phoneDigitsLimit(f.prefix)) : e.target.value }));
   const emailOk = EMAIL_RE.test(form.email.trim());
 
   // Un cliente con sesión abierta no necesita registrarse de nuevo.
@@ -84,33 +84,34 @@ export default function Register({ api = defaultApi }) {
           <FormAlert>{formError}</FormAlert>
           <div className="reg-grid">
           <div className="reg-grid__col">
-          <Field label="Nombre y Apellido" htmlFor="name" error={errors.name}>
+          <Field label="Nombre y Apellido" htmlFor="name" required error={errors.name}>
             <InputIcon icon={Contact}>
-              <input id="name" className="input input--icon" placeholder="Martín Gómez" autoComplete="name" value={form.name} onChange={set("name")} aria-invalid={!!errors.name || undefined} />
+              <input id="name" className="input input--icon" maxLength={100} placeholder="Martín Gómez" autoComplete="name" value={form.name} onChange={set("name")} aria-invalid={!!errors.name || undefined} />
             </InputIcon>
           </Field>
 
-          <Field label="Correo Electrónico" htmlFor="reg-email" error={errors.email}>
+          <Field label="Correo Electrónico" htmlFor="reg-email" required error={errors.email}>
             <InputIcon icon={Mail} suffix={emailOk && !errors.email ? <CircleCheck size={18} className="ok" aria-label="Correo válido" /> : null}>
-              <input id="reg-email" type="email" className="input input--icon" placeholder="tu.correo@ejemplo.com" autoComplete="email" value={form.email} onChange={set("email")} aria-invalid={!!errors.email || undefined} />
+              <input id="reg-email" type="email" maxLength={50} className="input input--icon" placeholder="tu.correo@ejemplo.com" autoComplete="email" value={form.email} onChange={set("email")} aria-invalid={!!errors.email || undefined} />
             </InputIcon>
           </Field>
 
           <Field
             label="Teléfono Móvil"
             htmlFor="phone"
+            required
             error={errors.phone}
             hint={<span className="hint-ok"><BellRing size={13} aria-hidden="true" /> Utilizado exclusivamente para avisos de retiro y actualizaciones de triage.</span>}
           >
             <div className="phone-row">
-              <select className="input" value={form.prefix} onChange={set("prefix")} aria-label="Código de país">
+              <select className="input" value={form.prefix} onChange={(event) => { setForm((current) => ({ ...current, prefix: event.target.value, phone: digitsInput(current.phone, phoneDigitsLimit(event.target.value)) })); setErrors((current) => ({ ...current, phone: "" })); }} aria-label="Código de país">
                 <option value="+51">PE +51</option>
                 <option value="+56">CL +56</option>
                 <option value="+57">CO +57</option>
                 <option value="+52">MX +52</option>
               </select>
               <InputIcon icon={Smartphone}>
-                <input id="phone" type="tel" inputMode="numeric" maxLength={9} className="input input--icon" placeholder="987654321" autoComplete="tel-national" value={form.phone} onChange={set("phone")} aria-invalid={!!errors.phone || undefined} />
+                <input id="phone" data-phone-prefix={form.prefix} type="tel" inputMode="numeric" maxLength={phoneDigitsLimit(form.prefix)} className="input input--icon" placeholder={form.prefix === "+57" || form.prefix === "+52" ? "3001234567" : "987654321"} autoComplete="tel-national" value={form.phone} onChange={set("phone")} aria-invalid={!!errors.phone || undefined} />
               </InputIcon>
             </div>
           </Field>
@@ -129,7 +130,15 @@ export default function Register({ api = defaultApi }) {
 
           <div className="field">
             <label className="check">
-              <input type="checkbox" checked={form.terms} onChange={set("terms")} />
+              <input
+                type="checkbox"
+                checked={form.terms}
+                onBlur={() => { if (!form.terms) setErrors((current) => ({ ...current, terms: "Debes aceptar los términos para continuar." })); }}
+                onChange={(event) => {
+                  set("terms")(event);
+                  if (event.target.checked) setErrors((current) => ({ ...current, terms: "" }));
+                }}
+              />
               <span>
                 Acepto los <Link to="/ayuda#legal" className="link">Términos de Servicio</Link> y la{" "}
                 <Link to="/ayuda#legal" className="link">Política de Privacidad de Datos</Link> de TechFix.AI.

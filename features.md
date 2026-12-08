@@ -137,6 +137,7 @@ cotización y los eventos de auditoría como solo lectura. El portal cliente con
 | /taller/compras | Lista principal de órdenes; proveedores, recepción y espacio PDF vacío |
 
 - /taller/empresa: configuración ADMIN de razón social y RUC usado por el PLE; formulario en src/features/accounting/CompanyProfile.jsx.
+- Consulta RENIEC/SUNAT en `/taller/clientes`, altas desde tickets/ventas, `/taller/compras/proveedores` y `/taller/empresa`: usa radios DNI/RUC al inicio y muestra direccion fiscal solo para clientes RUC; autocompleta nombre/razón social y dirección cuando SUNAT la entrega; teléfono y correo siguen manuales.
 
 ## Validación de formularios
 

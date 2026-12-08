@@ -5,6 +5,7 @@ import { Field } from "../../shared/ui/ui.jsx";
 import { FormAlert } from "../../shared/ui/FormAlert.jsx";
 import { accountingApi } from "./accountingApi.js";
 import { isValidRuc, textFieldError } from "../../domain/validation.js";
+import IdentityLookupFields from "../../shared/ui/IdentityLookupFields.jsx";
 
 export default function CompanyProfile() {
   const navigate = useNavigate();
@@ -14,6 +15,7 @@ export default function CompanyProfile() {
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
+  const [identityLocked, setIdentityLocked] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -50,8 +52,11 @@ export default function CompanyProfile() {
       {error && <FormAlert>{error}</FormAlert>}
       {saved && <p className="muted" role="status">Datos de empresa guardados.</p>}
       {loading ? <p role="status" className="muted">Cargando datos…</p> : <>
-        <Field label="Razón social" htmlFor="company-legal-name" error={fieldErrors.legal_name}><input className="input" id="company-legal-name" autoComplete="organization" maxLength={200} minLength={2} required value={form.legal_name} aria-invalid={Boolean(fieldErrors.legal_name)} onChange={(e) => { setForm({ ...form, legal_name: e.target.value }); setFieldErrors((current) => ({ ...current, legal_name: "" })); }} /></Field>
-        <Field label="RUC" htmlFor="company-ruc" error={fieldErrors.ruc}><input className="input" id="company-ruc" inputMode="numeric" autoComplete="off" pattern="[0-9]{11}" maxLength={11} minLength={11} required value={form.ruc} onChange={(e) => { setForm({ ...form, ruc: e.target.value.replace(/\D/g, "").slice(0, 11) }); setFieldErrors((current) => ({ ...current, ruc: "" })); }} aria-describedby="company-ruc-help" aria-invalid={Boolean(fieldErrors.ruc)} /><small id="company-ruc-help" className="muted">Ingresa los 11 dígitos que aparecerán en el nombre del archivo PLE.</small></Field>
+        <IdentityLookupFields documentType="RUC" documentNumber={form.ruc} fixedType label="RUC"
+          onDocumentTypeChange={() => {}} onDocumentNumberChange={(ruc) => { setIdentityLocked(false); setForm((current) => ({ ...current, ruc, legal_name: "" })); setFieldErrors((current) => ({ ...current, ruc: "", legal_name: "" })); }}
+          onResult={(result) => { setIdentityLocked(true); setForm((current) => ({ ...current, legal_name: result.display_name })); setFieldErrors((current) => ({ ...current, legal_name: "" })); }}
+          idPrefix="company-ruc" validationError={fieldErrors.ruc} />
+        <Field label="Razón social" htmlFor="company-legal-name" error={fieldErrors.legal_name}><input className="input" id="company-legal-name" autoComplete="organization" maxLength={200} minLength={2} required readOnly={identityLocked} value={form.legal_name} aria-invalid={Boolean(fieldErrors.legal_name)} onChange={(e) => { setForm({ ...form, legal_name: e.target.value }); setFieldErrors((current) => ({ ...current, legal_name: "" })); }} />{identityLocked && <p className="field__hint">Razón social completada por la consulta del RUC.</p>}</Field>
         <div className="btn-row"><button type="submit" className="btn btn--primary" disabled={saving}>{saving ? "Guardando…" : "Guardar datos"}</button></div>
       </>}
     </form>

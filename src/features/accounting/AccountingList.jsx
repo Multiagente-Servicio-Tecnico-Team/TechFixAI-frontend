@@ -5,9 +5,10 @@ import { formatAccountingAmount, parseAccountingAmount } from "../../domain/acco
 import { Field, Pagination } from "../../shared/ui/ui.jsx";
 import { FormAlert } from "../../shared/ui/FormAlert.jsx";
 import { accountingApi as defaultApi } from "./accountingApi.js";
+import { localDateInputValue, MAX_FILTER_DATE } from "../../domain/validation.js";
 
 const emptyFilters = { from_date: "", to_date: "", category_id: "", status: "", entry_number: "" };
-const dateToday = () => new Date().toISOString().slice(0, 10);
+const dateToday = () => localDateInputValue();
 
 export default function AccountingList({ api = defaultApi }) {
   const navigate = useNavigate();
@@ -61,7 +62,11 @@ export default function AccountingList({ api = defaultApi }) {
     api.getCompanyProfile().then(setCompanyProfile).catch(() => setCompanyProfile(null));
   }, [api]);
 
-  const apply = (event) => { event.preventDefault(); setApplied(filters); setPage(1); load(filters, 1); };
+  const apply = (event) => {
+    event.preventDefault();
+    if (filters.from_date && filters.to_date && filters.from_date > filters.to_date) return;
+    setApplied(filters); setPage(1); load(filters, 1);
+  };
   const clear = () => { setFilters(emptyFilters); setApplied(emptyFilters); setPage(1); load(emptyFilters, 1); };
   const changePage = (next) => { setPage(next); load(applied, next); };
   const pages = Math.max(1, Math.ceil(result.total / (result.limit || 50)));
@@ -78,8 +83,8 @@ export default function AccountingList({ api = defaultApi }) {
       <h2 className="subtitle">Exportación PLE SUNAT (Libro Diario 5.1)</h2>
       <p className="muted">RUC de la empresa: <strong>{companyProfile?.ruc || "Sin configurar"}</strong> · <Link to="/taller/empresa">Editar datos de empresa</Link></p>
       <div className="grid-2">
-        <Field label="Año" htmlFor="ple-year"><select id="ple-year" className="input" value={pleYear} onChange={e => setPleYear(e.target.value)}>{Array.from({ length: 6 }, (_, i) => now.getFullYear() - i).map(year => <option key={year} value={year}>{year}</option>)}</select></Field>
-        <Field label="Mes" htmlFor="ple-month"><select id="ple-month" className="input" value={pleMonth} onChange={e => setPleMonth(e.target.value)}>{Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, "0")).map(month => <option key={month} value={month}>{month}</option>)}</select></Field>
+        <Field label="Año" htmlFor="ple-year"><select id="ple-year" className="input" value={pleYear} onChange={e => setPleYear(e.target.value)}>{Array.from({ length: now.getFullYear() - 2010 + 1 }, (_, i) => now.getFullYear() - i).map(year => <option key={year} value={year}>{year}</option>)}</select></Field>
+        <Field label="Mes" htmlFor="ple-month"><select id="ple-month" className="input" value={pleMonth} onChange={e => setPleMonth(e.target.value)}>{["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"].map((month, index) => <option key={index + 1} value={String(index + 1).padStart(2, "0")}>{month}</option>)}</select></Field>
       </div>
       <div className="btn-row"><button className="btn btn--primary" type="submit" disabled={pleLoading}>{pleLoading ? "Validando…" : "Validar y Exportar PLE (.txt)"}</button></div>
       {pleError && <FormAlert>{pleError}</FormAlert>}
@@ -87,8 +92,8 @@ export default function AccountingList({ api = defaultApi }) {
     </form>
     <form className="jobtag accounting-filters" onSubmit={apply}>
       <div className="grid-2">
-        <Field label="Desde" htmlFor="accounting-from"><input className="input" id="accounting-from" type="date" value={filters.from_date} max={filters.to_date || undefined} onChange={e => setFilters({...filters, from_date:e.target.value})}/></Field>
-        <Field label="Hasta" htmlFor="accounting-to"><input className="input" id="accounting-to" type="date" value={filters.to_date} min={filters.from_date || undefined} max={dateToday()} onChange={e => setFilters({...filters, to_date:e.target.value})}/></Field>
+        <Field label="Desde" htmlFor="accounting-from"><input className="input" id="accounting-from" type="date" min={MAX_FILTER_DATE} max={filters.to_date || dateToday()} value={filters.from_date} onChange={e => setFilters({...filters, from_date:e.target.value})}/></Field>
+        <Field label="Hasta" htmlFor="accounting-to"><input className="input" id="accounting-to" type="date" min={filters.from_date || MAX_FILTER_DATE} max={dateToday()} value={filters.to_date} onChange={e => setFilters({...filters, to_date:e.target.value})}/></Field>
         <Field label="Categoría" htmlFor="accounting-filter-category"><select className="input" id="accounting-filter-category" value={filters.category_id} onChange={e => setFilters({...filters, category_id:e.target.value})}><option value="">Todas</option>{categories.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></Field>
         <Field label="Estado" htmlFor="accounting-filter-status"><select className="input" id="accounting-filter-status" value={filters.status} onChange={e=>setFilters({...filters,status:e.target.value})}><option value="">Todos</option><option value="CONFIRMED">Confirmado</option><option value="REVERSED">Revertido</option></select></Field>
         <Field label="Correlativo" htmlFor="accounting-filter-number"><input className="input" id="accounting-filter-number" inputMode="numeric" value={filters.entry_number} onChange={e=>setFilters({...filters,entry_number:e.target.value.replace(/\D/g,"")})}/></Field>

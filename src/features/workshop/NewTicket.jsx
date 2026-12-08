@@ -7,7 +7,9 @@ import { decimalInput, digitsInput, EMAIL_RE, isNonsensicalText } from "../../do
 import { centsToInput, formatPEN, parseMoney } from "../../domain/money.js";
 import { REQUEST_TYPE_CODES, REQUEST_TYPE_LABEL, TICKET_CATEGORIES } from "../../domain/tickets.js";
 import { ticketsApi } from "./ticketsApi.js";
-import CustomerPicker from "../customers/CustomerPicker.jsx";
+import CustomerPicker, { emptyCustomerDraft } from "../customers/CustomerPicker.jsx";
+import { customersApi } from "../customers/customersApi.js";
+import { resolveCustomerForOperation } from "../customers/customerResolution.js";
 
 const methods = [
   { label: "Yape/Plin", code: "YAPE_PLIN" },
@@ -22,13 +24,15 @@ export default function NewTicket() {
   const navigate = useNavigate();
   const location = useLocation();
   const [form, setForm] = useState({ client: "", phone: "", email: "", device: "", issue: "", category: apiMode ? "REPAIR" : "Reparación", advance: "", method: apiMode ? "YAPE_PLIN" : "Yape/Plin" });
-  const [selectedCustomer, setSelectedCustomer] = useState(null);
+  const [customerDraft, setCustomerDraft] = useState({ ...emptyCustomerDraft });
+  const [customerError, setCustomerError] = useState(null);
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const set = (key) => (e) => {
     const raw = e.target.value;
-    const value = key === "advance" ? decimalInput(raw, { maxWholeDigits: 8, maxFractionDigits: 2 })
+    const value = key === "advance" ? decimalInput(raw, { maxWholeDigits: 4, maxFractionDigits: 2 })
+      : key === "device" ? raw.replace(/\./g, "")
       : key === "phone" ? digitsInput(raw, 9) : raw;
     setForm((f) => ({ ...f, [key]: value }));
   };
@@ -42,14 +46,12 @@ export default function NewTicket() {
     if (submitting) return;
     const next = {};
     const digits = form.phone.replace(/\D/g, "");
-    const contactPhone = selectedCustomer?.phone || `+51${digits}`;
     const email = form.email.trim();
-    const hasCustomerDetails = !apiMode || Boolean(selectedCustomer);
-    if (hasCustomerDetails && (form.client.trim().length < 3 || form.client.trim().length > 200)) next.client = "Ingresa un nombre de 3 a 200 caracteres.";
-    else if (hasCustomerDetails && isNonsensicalText(form.client)) next.client = "Ingresa un nombre legible, no una repetición de caracteres.";
-    if (apiMode && (!selectedCustomer?.id || !Number.isInteger(Number(selectedCustomer.id)) || Number(selectedCustomer.id) < 1)) next.customer = "Busca y selecciona un cliente comercial antes de crear el ticket.";
-    if (hasCustomerDetails && (digits.length < 9 || contactPhone.length > 20)) next.phone = "Ingresa un número local de 9 a 17 dígitos.";
-    if (hasCustomerDetails && email && (!EMAIL_RE.test(email) || email.length > 255)) next.email = "Correo no válido (máximo 255 caracteres).";
+    if (!apiMode && (form.client.trim().length < 3 || form.client.trim().length > 100)) next.client = "Ingresa un nombre de 3 a 100 caracteres.";
+    else if (!apiMode && isNonsensicalText(form.client)) next.client = "Ingresa un nombre legible, no una repetición de caracteres.";
+    if (!apiMode && /^(\d)\1+$/.test(digits)) next.phone = "No uses el mismo dígito repetido en el teléfono.";
+    else if (!apiMode && (digits.length < 9 || digits.length > 17)) next.phone = "Ingresa un número local de 9 a 17 dígitos.";
+    if (!apiMode && email && (!EMAIL_RE.test(email) || email.length > 50)) next.email = "Correo no válido (máximo 50 caracteres).";
     if (form.device.trim().length < 2 || form.device.trim().length > 200) next.device = "Indica el equipo (2 a 200 caracteres).";
     else if (isNonsensicalText(form.device)) next.device = "Describe el equipo con un nombre o modelo legible.";
     if (form.issue.trim().length < 5 || form.issue.trim().length > 10000) next.issue = "Describe la falla o solicitud (5 a 10000 caracteres).";
@@ -60,19 +62,19 @@ export default function NewTicket() {
     setServerError("");
     if (Object.keys(next).length) {
       const firstError = Object.keys(next)[0];
-      if (firstError === "customer") document.getElementById("customer-search")?.focus();
-      else document.getElementById(`nt-${{ client: "client", phone: "phone", email: "email", device: "device", issue: "issue", advance: "adv" }[firstError]}`)?.focus();
+      document.getElementById(`nt-${{ client: "client", phone: "phone", email: "email", device: "device", issue: "issue", advance: "adv" }[firstError]}`)?.focus();
       return;
     }
 
     if (apiMode) {
       setSubmitting(true);
       try {
+        const customer = await resolveCustomerForOperation(customersApi, customerDraft);
         const ticket = await ticketsApi.createManualTicket({
-          customer_id: Number(selectedCustomer.id),
-          contact_name: form.client.trim(),
-          contact_phone: contactPhone,
-          contact_email: email || null,
+          customer_id: Number(customer.id),
+          contact_name: customer.name ?? customer.display_name,
+          contact_phone: customer.phone,
+          contact_email: customer.email || null,
           title: form.device.trim(),
           failure_description: form.issue.trim(),
           request_type: form.category,
@@ -80,7 +82,8 @@ export default function NewTicket() {
         });
         navigate(`/taller/tickets/${ticket.id}`, { state: { createdCode: ticket.code } });
       } catch (error) {
-        if (error.status === 401) navigate("/taller/acceso", { replace: true, state: { from: location.pathname } });
+        if (error.field) setCustomerError({ field: error.field, message: error.message });
+        else if (error.status === 401) navigate("/taller/acceso", { replace: true, state: { from: location.pathname } });
         else setServerError(error.message || "No se pudo registrar el ticket.");
       } finally {
         setSubmitting(false);
@@ -114,30 +117,26 @@ export default function NewTicket() {
         <div className="intake__main">
           <section className="intake__section">
             <div className="intake__head"><h2 className="subtitle">1. Datos del Cliente</h2><p>Recepción rápida en mostrador</p></div>
-            {apiMode && <><CustomerPicker value={selectedCustomer} onChange={(customer) => {
-              setSelectedCustomer(customer);
-              setForm((current) => customer ? ({ ...current, client: customer.name ?? customer.display_name ?? "", phone: customer.phone ?? "", email: customer.email ?? "" }) : ({ ...current, client: "", phone: "", email: "" }));
-            }} />{errors.customer && <p className="field__error" role="alert">{errors.customer}</p>}</>}
-            {selectedCustomer ? <>
+            {apiMode ? <CustomerPicker draft={customerDraft} onDraftChange={(draft) => { setCustomerDraft(draft); setCustomerError(null); }} error={customerError} /> : <>
               <Field label="Nombre Completo / Razón Social" htmlFor="nt-client" required error={errors.client}>
-                <input id="nt-client" maxLength={200} className="input" value={form.client} readOnly autoComplete="off" aria-invalid={!!errors.client || undefined} />
+                <input id="nt-client" maxLength={100} className="input" value={form.client} onChange={set("client")} autoComplete="off" aria-invalid={!!errors.client || undefined} />
               </Field>
               <div className="grid-2">
                 <Field label="WhatsApp / Celular" htmlFor="nt-phone" required error={errors.phone}>
-                  <input id="nt-phone" type="tel" maxLength={30} className="input" value={form.phone} readOnly autoComplete="off" aria-invalid={!!errors.phone || undefined} />
+                  <input id="nt-phone" type="tel" maxLength={30} className="input" value={form.phone} onChange={set("phone")} autoComplete="off" aria-invalid={!!errors.phone || undefined} />
                 </Field>
                 <Field label={<>Correo Electrónico <span className="muted">(Opcional)</span></>} htmlFor="nt-email" error={errors.email}>
-                  <input id="nt-email" type="email" maxLength={255} className="input" value={form.email} readOnly autoComplete="off" aria-invalid={!!errors.email || undefined} />
+                  <input id="nt-email" type="email" maxLength={50} className="input" value={form.email} onChange={set("email")} autoComplete="off" aria-invalid={!!errors.email || undefined} />
                 </Field>
               </div>
-            </> : <p className="small muted">Busca un cliente comercial o regístralo para continuar. Sus datos aparecerán aquí al seleccionarlo.</p>}
+            </>}
           </section>
 
           <section className="intake__section">
             <div className="intake__head"><h2 className="subtitle">2. Detalle del Equipo y Falla</h2><p>Identificación y motivo de ingreso</p></div>
             <div className="grid-2">
               <Field label="Equipo / Marca y Modelo" htmlFor="nt-device" required error={errors.device}>
-                <input id="nt-device" maxLength={200} className="input" placeholder="Laptop Lenovo Legion 5 15ACH6" value={form.device} onChange={set("device")} aria-invalid={!!errors.device || undefined} />
+                <input id="nt-device" maxLength={200} minLength={2} pattern="[^.]+" className="input" placeholder="Laptop Lenovo Legion 5 15ACH6" value={form.device} onChange={set("device")} aria-invalid={!!errors.device || undefined} />
               </Field>
               <Field label="Categoría" htmlFor="nt-cat">
                 <select id="nt-cat" className="input" value={form.category} onChange={set("category")}>
@@ -154,7 +153,7 @@ export default function NewTicket() {
             <div className="intake__head"><h2 className="subtitle">3. Costo y Adelanto</h2><p>Adelanto cobrado en ventanilla (el presupuesto lo emite el diagnóstico)</p></div>
             <div className="grid-2">
               <Field label="Monto Cobrado / Adelanto" htmlFor="nt-adv" error={errors.advance}>
-                <div className="input-prefix"><span>S/.</span><input id="nt-adv" inputMode="decimal" maxLength={11} className="input" placeholder="0.00" value={form.advance} onChange={set("advance")} aria-invalid={!!errors.advance || undefined} /></div>
+                <div className="input-prefix"><span>S/.</span><input id="nt-adv" inputMode="decimal" min="0.01" max="9999.99" step="0.01" maxLength={7} className="input" placeholder="0.00" value={form.advance} onChange={set("advance")} aria-invalid={!!errors.advance || undefined} /></div>
               </Field>
               <fieldset className="field">
                 <legend className="field__label">Método de Pago</legend>

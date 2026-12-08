@@ -1,6 +1,6 @@
 // Reglas de proveedores que comparten el formulario y las pruebas. Los límites son los del backend (SupplierWrite).
 import { isNonsensicalText } from "./validation.js";
-export const SUPPLIER_LIMITS = Object.freeze({ name: 200, tax_id: 20, contact_name: 200, contact_email: 255, phone: 30, address: 500 });
+export const SUPPLIER_LIMITS = Object.freeze({ name: 100, tax_id: 20, contact_name: 70, contact_email: 50, phone: 10, address: 500, delivery_lead_days: 3 });
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^[+\d][\d\s()-]*$/;
@@ -42,18 +42,22 @@ export function validateSupplier(draft) {
   const days = clean("delivery_lead_days");
 
   if (!name) errors.name = "Ingresa la razón social del proveedor.";
-  else if (name.length > SUPPLIER_LIMITS.name) errors.name = `La razón social admite hasta ${SUPPLIER_LIMITS.name} caracteres.`;
+  else if (name.length > SUPPLIER_LIMITS.name) errors.name = `Admite hasta ${SUPPLIER_LIMITS.name} caracteres.`;
   else if (isNonsensicalText(name)) errors.name = "Ingresa una razón social legible.";
   if (taxId && (taxId.length > SUPPLIER_LIMITS.tax_id || !TAX_ID_RE.test(taxId))) {
     errors.tax_id = `Usa solo letras, números o guiones (máximo ${SUPPLIER_LIMITS.tax_id}).`;
   }
-  if (contactName.length > SUPPLIER_LIMITS.contact_name) errors.contact_name = `El contacto admite hasta ${SUPPLIER_LIMITS.contact_name} caracteres.`;
+  if (contactName.length > SUPPLIER_LIMITS.contact_name) errors.contact_name = `Admite hasta ${SUPPLIER_LIMITS.contact_name} caracteres.`;
   else if (contactName && isNonsensicalText(contactName)) errors.contact_name = "Ingresa un nombre de contacto legible.";
   if (email && (email.length > SUPPLIER_LIMITS.contact_email || !EMAIL_RE.test(email))) errors.contact_email = "Ingresa un correo válido, por ejemplo ventas@proveedor.pe.";
-  if (phone && (phone.length > SUPPLIER_LIMITS.phone || !PHONE_RE.test(phone))) errors.phone = "Ingresa un teléfono válido, por ejemplo +51 987 654 321.";
-  if (address.length > SUPPLIER_LIMITS.address) errors.address = `La dirección admite hasta ${SUPPLIER_LIMITS.address} caracteres.`;
+  const phoneDigits = phone.replace(/\D/g, "");
+  const phonePrefix = ["+51", "+56", "+57", "+52"].find((prefix) => phone.startsWith(prefix)) || "+51";
+  const localPhoneDigits = phoneDigits.startsWith(phonePrefix.slice(1)) ? phoneDigits.slice(phonePrefix.length - 1) : phoneDigits;
+  if (phone && /^([0-9])\1+$/.test(localPhoneDigits)) errors.phone = "No uses el mismo dígito repetido en el teléfono.";
+  else if (phone && (!PHONE_RE.test(phone) || localPhoneDigits.length < 7 || localPhoneDigits.length > SUPPLIER_LIMITS.phone)) errors.phone = "Ingresa un teléfono de 7 a 10 dígitos locales con un prefijo admitido.";
+  if (address.length > SUPPLIER_LIMITS.address) errors.address = `Admite hasta ${SUPPLIER_LIMITS.address} caracteres.`;
   else if (address && isNonsensicalText(address)) errors.address = "Ingresa una dirección legible.";
-  if (days && !/^\d{1,3}$/.test(days)) errors.delivery_lead_days = "Indica los días como un número entero entre 0 y 999.";
+  if (!days || !/^\d{1,3}$/.test(days) || Number(days) < 1 || Number(days) > 999) errors.delivery_lead_days = "Ingresa un plazo entero entre 1 y 999 días.";
 
   if (Object.keys(errors).length) return { errors, payload: null };
   return {

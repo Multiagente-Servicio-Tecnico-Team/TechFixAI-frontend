@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { RotateCcw } from "lucide-react";
-import { BackLink, Pagination } from "../../shared/ui/ui.jsx";
+import { BackLink, Field, Pagination } from "../../shared/ui/ui.jsx";
 import { FormAlert } from "../../shared/ui/FormAlert.jsx";
+import { localDateInputValue, MAX_FILTER_DATE } from "../../domain/validation.js";
 import { inventoryApi } from "./inventoryApi.js";
 
 const PAGE_SIZE = 50;
@@ -127,8 +128,8 @@ export default function InventoryMovements({ api = inventoryApi }) {
             {Object.entries(TYPE_LABELS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
           </select>
         </label>
-        <label className="field"><span className="field__label">Desde</span><input className="input" type="date" value={fromDate} onChange={(event) => setFromDate(event.target.value)} /></label>
-        <label className="field"><span className="field__label">Hasta</span><input className="input" type="date" value={toDate} onChange={(event) => setToDate(event.target.value)} /></label>
+        <Field label="Desde" htmlFor="movement-filter-from"><input id="movement-filter-from" className="input" type="date" min={MAX_FILTER_DATE} max={toDate || localDateInputValue()} value={fromDate} onChange={(event) => setFromDate(event.target.value)} /></Field>
+        <Field label="Hasta" htmlFor="movement-filter-to"><input id="movement-filter-to" className="input" type="date" min={fromDate || MAX_FILTER_DATE} max={localDateInputValue()} value={toDate} onChange={(event) => setToDate(event.target.value)} /></Field>
         <div className="inventory-movement-filters__actions"><button className="btn btn--primary" type="submit">Aplicar filtros</button><button className="btn" type="button" onClick={() => { setMovementType(""); setFromDate(""); setToDate(""); setApplied({ movement_type: "", from_date: "", to_date: "" }); setFilterError(""); setOffset(0); }}>Limpiar</button></div>
       </form>
       {filterError && <p className="field__error" role="alert">{filterError}</p>}

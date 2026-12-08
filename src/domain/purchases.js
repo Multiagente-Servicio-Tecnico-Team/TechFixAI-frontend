@@ -66,7 +66,7 @@ export const PAYMENT_METHOD_LABELS = Object.freeze({ TRANSFER: "Transferencia", 
 export const DOCUMENT_TYPE_LABELS = Object.freeze({ FACTURA: "Factura", BOLETA: "Boleta", RECIBO: "Recibo", NOTA_CREDITO: "Nota de crédito", OTRO: "Otro" });
 
 export function parsePurchaseMoney(value) {
-  const match = /^(0|[1-9]\d{0,11})\.(\d{2})$/.exec(String(value ?? "").trim());
+  const match = /^(0|[1-9]\d{0,3})\.(\d{2})$/.exec(String(value ?? "").trim());
   if (!match) return null;
   return BigInt(match[1]) * 100n + BigInt(match[2]);
 }

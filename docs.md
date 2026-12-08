@@ -60,3 +60,4 @@ Dónde está explicado cada tema. Antes de documentar algo nuevo, revisa si ya e
 - Perfil de empresa para PLE: nueva ruta /taller/empresa y enlace desde menú de usuario ADMIN.
 
 | `src/domain/validation.js`, `src/shared/ui/ui.jsx`, `tests/unit/form-validation.test.js` | Validación compartida de campos y pruebas de formatos permitidos |
+| `src/shared/api/identityLookup.js`, `src/shared/ui/IdentityLookupFields.jsx` | Consulta backend ADMIN de DNI/RUC y presentación de errores/datos de Decolecta |

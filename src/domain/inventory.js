@@ -42,10 +42,10 @@ export function validatePart(form, { editing = false, existingSkus = [] } = {}) 
   if (compat && isNonsensicalText(compat)) errors.compat = "Ingresa modelos compatibles legibles.";
   const stockText = String(form.stock ?? "").trim();
   const minText = String(form.min ?? "").trim();
-  if (!WHOLE.test(stockText)) errors.stock = "Cantidad entera mayor o igual a 0.";
-  if (!WHOLE.test(minText)) errors.min = "Cantidad entera mayor o igual a 0.";
+  if (!WHOLE.test(stockText) || Number(stockText) < 1) errors.stock = "Ingresa una cantidad entera entre 1 y 999999.";
+  if (!WHOLE.test(minText) || Number(minText) < 1) errors.min = "Ingresa un mínimo entero entre 1 y 999999.";
   const price = parseMoney(form.price ?? "");
-  if (price === null || price === 0) errors.price = "Importe válido, ej. 114.75.";
+  if (price === null || price === 0 || price > 999999) errors.price = "Ingresa un precio entre 0.01 y 9999.99 (máximo 2 decimales).";
 
   if (Object.keys(errors).length) return { errors, part: null };
   return {

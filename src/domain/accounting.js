@@ -89,6 +89,10 @@ export function validateEntryDraft(draft) {
       else if (Number(line.account_id) !== Number(line.account.id)) issues.account_id = "La cuenta seleccionada cambió. Vuelve a elegirla.";
       if (String(line.description ?? "").length > 1000) issues.description = "La descripción admite hasta 1000 caracteres.";
       else if (line.description && isNonsensicalText(line.description)) issues.description = "Ingresa una descripción legible.";
+      const debit = parseAccountingAmount(line.debit || "0");
+      const credit = parseAccountingAmount(line.credit || "0");
+      if (debit != null && debit > 9999999n) issues.debit = "El monto máximo por línea es 99999.99.";
+      if (credit != null && credit > 9999999n) issues.credit = "El monto máximo por línea es 99999.99.";
       return issues;
     });
     if (lineErrors.some((entry) => Object.keys(entry).length)) errors.line_fields = lineErrors;

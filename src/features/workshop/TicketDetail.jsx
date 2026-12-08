@@ -130,7 +130,7 @@ export default function TicketDetail() {
   const createQuote = async (event) => {
     event.preventDefault();
     const fieldErrors = {};
-    const laborError = decimalFieldError(quoteDraft.laborCost, { label: "La mano de obra", min: 0, max: 99999999.99 });
+    const laborError = decimalFieldError(quoteDraft.laborCost, { label: "La mano de obra", min: 0, max: 9999.99 });
     if (laborError) fieldErrors.laborCost = laborError;
     const observationsError = textFieldError(quoteDraft.observations, { label: "Las observaciones", max: 2000 });
     if (observationsError) fieldErrors.observations = observationsError;
@@ -142,7 +142,7 @@ export default function TicketDetail() {
       if (quantityError) fieldErrors[`parts.${index}.quantity`] = quantityError;
       if (line.kind === "custom") {
         const descriptionError = textFieldError(line.description, { label: "El concepto", min: 1, max: 150, required: true });
-        const priceError = decimalFieldError(line.unitPrice, { label: "El precio unitario", min: 0 });
+        const priceError = decimalFieldError(line.unitPrice, { label: "El precio unitario", min: 0, max: 9999.99 });
         if (descriptionError) fieldErrors[`parts.${index}.description`] = descriptionError;
         if (priceError) fieldErrors[`parts.${index}.unitPrice`] = priceError;
       } else {
@@ -291,7 +291,7 @@ export default function TicketDetail() {
           {quoteFormOpen && <form className="commerce-form" onSubmit={createQuote}>
             <h3 className="subtitle">Nueva cotización</h3>
             <p className="small muted">Tipo de cotización: {quoteTypeLabel[serviceQuoteType]}. Se determina por el tipo de ticket.</p>
-            <Field label="Mano de obra (S/)" htmlFor="service-quote-labor-cost" required error={quoteFieldErrors.laborCost}><input id="service-quote-labor-cost" className="input" type="number" min="0" max="99999999.99" step="0.01" inputMode="decimal" value={quoteDraft.laborCost} onChange={(e) => setQuoteDraft({ ...quoteDraft, laborCost: decimalInput(e.target.value, { maxWholeDigits: 8, maxFractionDigits: 2 }) })} /></Field>
+            <Field label="Mano de obra (S/)" htmlFor="service-quote-labor-cost" required error={quoteFieldErrors.laborCost}><input id="service-quote-labor-cost" className="input" type="number" min="0" max="9999.99" step="0.01" inputMode="decimal" value={quoteDraft.laborCost} onChange={(e) => setQuoteDraft({ ...quoteDraft, laborCost: decimalInput(e.target.value, { maxWholeDigits: 4, maxFractionDigits: 2 }) })} /></Field>
             {serviceQuoteType === "PC_BUILD"
               ? <p className="small muted">Mano de obra: armado de PC.</p>
               : <Field label="Tipo de mano de obra" htmlFor="service-quote-labor-task" required><select id="service-quote-labor-task" className="input" value={quoteDraft.laborTaskType} onChange={(e) => setQuoteDraft({ ...quoteDraft, laborTaskType: e.target.value })}>{laborTaskOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></Field>}
@@ -307,7 +307,7 @@ export default function TicketDetail() {
               <div className="commerce-card__head"><h4 className="subtitle">Conceptos libres (opcional)</h4><button type="button" className="btn btn--sm" onClick={() => setQuoteDraft((current) => ({ ...current, parts: [...current.parts, { kind: "custom", description: "", unitPrice: "", quantity: "1" }] }))}><Plus size={14} aria-hidden="true"/> Añadir concepto</button></div>
               {quoteDraft.parts.map((line, index) => line.kind === "custom" && <div className="grid-2 commerce-line-form" key={`custom-${index}`}>
                 <Field label={`Concepto ${index + 1}`} htmlFor={`service-quote-custom-${index}`} required error={quoteFieldErrors[`parts.${index}.description`]}><input id={`service-quote-custom-${index}`} className="input" maxLength={150} value={line.description} onChange={(e) => setQuoteDraft((current) => ({ ...current, parts: current.parts.map((item, itemIndex) => itemIndex === index ? { ...item, description: e.target.value } : item) }))} /></Field>
-                <Field label="Precio unitario (S/)" htmlFor={`service-quote-price-${index}`} required error={quoteFieldErrors[`parts.${index}.unitPrice`]}><input id={`service-quote-price-${index}`} className="input" type="number" min="0" step="0.01" value={line.unitPrice} onChange={(e) => setQuoteDraft((current) => ({ ...current, parts: current.parts.map((item, itemIndex) => itemIndex === index ? { ...item, unitPrice: decimalInput(e.target.value, { maxFractionDigits: 2 }) } : item) }))} /></Field>
+                <Field label="Precio unitario (S/)" htmlFor={`service-quote-price-${index}`} required error={quoteFieldErrors[`parts.${index}.unitPrice`]}><input id={`service-quote-price-${index}`} className="input" type="number" min="0" max="9999.99" step="0.01" value={line.unitPrice} onChange={(e) => setQuoteDraft((current) => ({ ...current, parts: current.parts.map((item, itemIndex) => itemIndex === index ? { ...item, unitPrice: decimalInput(e.target.value, { maxWholeDigits: 4, maxFractionDigits: 2 }) } : item) }))} /></Field>
                 <Field label="Cantidad" htmlFor={`service-quote-custom-quantity-${index}`} required error={quoteFieldErrors[`parts.${index}.quantity`]}><input id={`service-quote-custom-quantity-${index}`} className="input" type="number" min="1" max="1000" value={line.quantity} onChange={(e) => setQuoteDraft((current) => ({ ...current, parts: current.parts.map((item, itemIndex) => itemIndex === index ? { ...item, quantity: digitsInput(e.target.value, 4) } : item) }))} /></Field>
                 <button type="button" className="btn btn--sm" onClick={() => setQuoteDraft((current) => ({ ...current, parts: current.parts.filter((_, itemIndex) => itemIndex !== index) }))}><Trash2 size={14} aria-hidden="true"/> Quitar concepto</button>
               </div>)}

@@ -4,6 +4,7 @@ import { FileDown, Search } from "lucide-react";
 import { Field } from "../../../shared/ui/ui.jsx";
 import { FormAlert } from "../../../shared/ui/FormAlert.jsx";
 import { accountingApi } from "../accountingApi.js";
+import { localDateInputValue, MAX_FILTER_DATE } from "../../../domain/validation.js";
 
 const reportLinks = [
   ["journal", "/taller/contabilidad/informes/diario", "Diario"],
@@ -54,8 +55,8 @@ export default function ReportControls({ kind, filters, setFilters, plans, appli
     <nav className="accounting-shortcuts" aria-label="Tipos de informe">{reportLinks.map(([type, to, label]) => <Link key={to} className={`btn${type === kind ? " btn--primary" : ""}`} to={to}>{label}</Link>)}</nav>
     <form className="jobtag accounting-filters accounting-report-filters" onSubmit={submit}>
       <div className="grid-2">
-        <Field label="Desde" htmlFor={`${kind}-from`} required><input className="input" id={`${kind}-from`} type="date" value={filters.from_date} max={filters.to_date || undefined} onChange={(e) => change("from_date", e.target.value)} /></Field>
-        <Field label="Hasta" htmlFor={`${kind}-to`} required><input className="input" id={`${kind}-to`} type="date" value={filters.to_date} min={filters.from_date || undefined} onChange={(e) => change("to_date", e.target.value)} /></Field>
+        <Field label="Desde" htmlFor={`${kind}-from`} required><input className="input" id={`${kind}-from`} type="date" min={MAX_FILTER_DATE} max={filters.to_date || localDateInputValue()} value={filters.from_date} onChange={(e) => change("from_date", e.target.value)} /></Field>
+        <Field label="Hasta" htmlFor={`${kind}-to`} required><input className="input" id={`${kind}-to`} type="date" min={filters.from_date || MAX_FILTER_DATE} max={localDateInputValue()} value={filters.to_date} onChange={(e) => change("to_date", e.target.value)} /></Field>
         <Field label="Estado del asiento" htmlFor={`${kind}-status`}><select className="input" id={`${kind}-status`} value={filters.status} onChange={(e) => change("status", e.target.value)}><option value="">Todos</option><option value="CONFIRMED">Confirmado</option><option value="REVERSED">Revertido</option></select></Field>
         {kind !== "ledger" && <Field label="Plan contable" htmlFor={`${kind}-plan`}><select className="input" id={`${kind}-plan`} value={filters.plan_id} onChange={(e) => change("plan_id", e.target.value)}><option value="">Todos los planes</option>{plans.map((plan) => <option key={plan.id} value={plan.id}>{plan.name}</option>)}</select></Field>}
       </div>

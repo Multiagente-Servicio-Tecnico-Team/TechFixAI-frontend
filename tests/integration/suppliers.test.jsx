@@ -6,6 +6,9 @@ import SupplierList from "../../src/features/purchases/SupplierList.jsx";
 import SupplierForm from "../../src/features/purchases/SupplierForm.jsx";
 import { PurchaseError } from "../../src/features/purchases/purchasesApi.js";
 
+vi.mock("../../src/shared/api/identityLookup.js", () => ({ identityLookupApi: { lookup: vi.fn() } }));
+import { identityLookupApi } from "../../src/shared/api/identityLookup.js";
+
 const active = { id: 1, name: "Distribuidora Tech", tax_id: "20601234567", contact_name: "Ana Torres", contact_email: "ventas@tech.pe", phone: "+51 999 111 222", address: null, delivery_lead_days: 3, active: true };
 const inactive = { id: 2, name: "Repuestos Norte", tax_id: null, contact_name: null, contact_email: null, phone: null, address: null, delivery_lead_days: null, active: false };
 
@@ -107,6 +110,18 @@ describe("listado de proveedores", () => {
 });
 
 describe("formulario de proveedor", () => {
+  it("consulta RUC y completa razón social y dirección", async () => {
+    identityLookupApi.lookup.mockResolvedValue({ document_type: "RUC", document_number: "20601030013", display_name: "REXTIE S.A.C.", address: "AV. EJEMPLO 123", status: "ACTIVO", condition: "HABIDO" });
+    const api = fakeApi();
+    const user = userEvent.setup();
+    renderAt("/taller/compras/proveedores/nuevo", api);
+    await user.type(screen.getByLabelText("RUC"), "20601030013");
+    await user.click(screen.getByRole("button", { name: "Consultar SUNAT" }));
+    expect(await screen.findByDisplayValue("REXTIE S.A.C.")).toBeInTheDocument();
+    expect(screen.getByDisplayValue("AV. EJEMPLO 123")).toBeInTheDocument();
+    expect(await screen.findByText(/Estado: ACTIVO/)).toBeInTheDocument();
+  });
+
   it("valida antes de enviar y marca el campo con error", async () => {
     const api = fakeApi();
     const user = userEvent.setup();

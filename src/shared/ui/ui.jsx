@@ -1,11 +1,138 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Battery, Check, ChevronLeft, ChevronRight, CircleCheck, Cpu, Eye, EyeOff, Laptop, MemoryStick, Monitor } from "lucide-react";
+import { formFieldError } from "../../domain/validation.js";
 
 export function Field({ label, htmlFor, required, hint, error, aside, children, className = "" }) {
   const errorId = htmlFor ? `${htmlFor}-error` : undefined;
+  const fieldRef = useRef(null);
+  const [touched, setTouched] = useState(false);
+  const [blurError, setBlurError] = useState("");
+  const [limitMessage, setLimitMessage] = useState("");
+  const fieldLabel = () => fieldRef.current?.querySelector(".field__label")?.textContent?.replace(/\*\s*\(obligatorio\)/i, "").trim();
+  const validateControl = (event) => {
+    const target = event.target;
+    if (!target || !["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return;
+    // A Field may contain a country selector plus a phone input. Only validate the
+    // control associated with this Field's label.
+    if (htmlFor && target.id !== htmlFor) return;
+    if (target.type === "search" || target.readOnly || target.disabled) return;
+    const nextError = formFieldError(target, { label: fieldLabel(), required });
+    setBlurError(nextError);
+
+  };
+  const showCharacterLimitIfExceeded = (event, target, insertedText) => {
+    const maximum = Number(target.maxLength) > 0 ? Number(target.maxLength) : null;
+    if (!maximum) return false;
+    let selectionStart = target.value.length;
+    let selectionEnd = target.value.length;
+    try {
+      selectionStart = target.selectionStart ?? selectionStart;
+      selectionEnd = target.selectionEnd ?? selectionEnd;
+    } catch { /* Number inputs do not expose selection offsets. */ }
+    const nextLength = target.value.length - (selectionEnd - selectionStart) + insertedText.length;
+    if (nextLength <= maximum) return false;
+    event.preventDefault();
+    setLimitMessage(`M\u00e1ximo ${maximum} caracteres.`);
+    return true;
+  };
+  const handleLimitKeyDown = (event) => {
+    const target = event.target;
+    if (!target || !["INPUT", "TEXTAREA"].includes(target.tagName)) return;
+    if ((htmlFor && target.id !== htmlFor) || target.readOnly || target.disabled) return;
+    if (event.key === "Backspace" || event.key === "Delete") {
+      setLimitMessage("");
+      return;
+    }
+    if (event.key.length !== 1 || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (showCharacterLimitIfExceeded(event, target, event.key)) return;
+    const numericInput = target.type === "number" || ["decimal", "numeric"].includes(target.inputMode);
+    if (numericInput && target.max) {
+      let start = target.value.length;
+      let end = target.value.length;
+      try {
+        start = target.selectionStart ?? start;
+        end = target.selectionEnd ?? end;
+      } catch { /* Number inputs do not expose selection offsets. */ }
+      const candidate = `${target.value.slice(0, start)}${event.key}${target.value.slice(end)}`;
+      const numericValue = Number(candidate);
+      if (candidate && Number.isFinite(numericValue) && numericValue > Number(target.max)) {
+        event.preventDefault();
+        setLimitMessage(`M\u00e1ximo ${target.max}.`);
+      }
+    }
+  };
+  const handleLimitPaste = (event) => {
+    const target = event.target;
+    if (!target || !["INPUT", "TEXTAREA"].includes(target.tagName)) return;
+    if ((htmlFor && target.id !== htmlFor) || target.readOnly || target.disabled) return;
+    const insertedText = event.clipboardData?.getData("text/plain");
+    if (insertedText) showCharacterLimitIfExceeded(event, target, insertedText);
+  };
+  const detectLimitAttempt = (event) => {
+    const target = event.target;
+    if (!target || !["INPUT", "TEXTAREA"].includes(target.tagName)) return;
+    if ((htmlFor && target.id !== htmlFor) || target.readOnly || target.disabled) return;
+
+    const nativeEvent = event.nativeEvent;
+    const inputType = nativeEvent?.inputType || "";
+    const maximum = Number(target.maxLength) > 0 ? Number(target.maxLength) : null;
+    if (maximum && inputType.startsWith("insert")) {
+      let selectionStart = target.value.length;
+      let selectionEnd = target.value.length;
+      try {
+        selectionStart = target.selectionStart ?? selectionStart;
+        selectionEnd = target.selectionEnd ?? selectionEnd;
+      } catch { /* Number inputs do not expose selection offsets. */ }
+
+      const pasted = nativeEvent?.dataTransfer?.getData?.("text/plain");
+      const insertedText = nativeEvent?.data ?? pasted;
+      const exceeds = insertedText == null
+        ? target.value.length - (selectionEnd - selectionStart) >= maximum
+        : target.value.length - (selectionEnd - selectionStart) + insertedText.length > maximum;
+      if (exceeds) {
+        event.preventDefault();
+        setLimitMessage(`M\u00e1ximo ${maximum} caracteres.`);
+        return;
+      }
+    }
+
+    const numericInput = target.type === "number" || ["decimal", "numeric"].includes(target.inputMode);
+    if (event.type === "change" && numericInput && target.max) {
+      const maximumValue = Number(target.max);
+      const enteredValue = Number(target.value);
+      if (target.value !== "" && Number.isFinite(enteredValue) && enteredValue > maximumValue) {
+        setLimitMessage(`M\u00e1ximo ${target.max}.`);
+        return;
+      }
+    }
+    setLimitMessage("");
+  };
+  const visibleError = touched ? blurError : error;
+  const message = visibleError || limitMessage;
+  const displayedError = message ? String(message).charAt(0).toLocaleUpperCase() + String(message).slice(1) : "";
   return (
-    <div className={`field ${className}`}>
+    <div
+      ref={fieldRef}
+      className={`field ${className}`}
+      onBlurCapture={(event) => {
+        if (event.target?.tagName === "INPUT" || event.target?.tagName === "TEXTAREA" || event.target?.tagName === "SELECT") {
+          setTouched(true);
+          setLimitMessage("");
+          validateControl(event);
+        }
+      }}
+      onKeyDownCapture={handleLimitKeyDown}
+      onPasteCapture={handleLimitPaste}
+      onBeforeInputCapture={detectLimitAttempt}
+      onChangeCapture={(event) => {
+        const target = event.target;
+        if (!target || !["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return;
+        if (htmlFor && target.id !== htmlFor) return;
+        detectLimitAttempt(event);
+        if (touched) validateControl(event);
+      }}
+    >
       {(label || aside) && (
         <div className="field__top">
           {label && (
@@ -18,8 +145,8 @@ export function Field({ label, htmlFor, required, hint, error, aside, children, 
         </div>
       )}
       {children}
-      {error ? (
-        <p className="field__error" id={errorId} role="alert">{error}</p>
+      {message ? (
+        <p className="field__error" id={errorId} role="alert">{displayedError}</p>
       ) : (
         hint && <p className="field__hint">{hint}</p>
       )}
@@ -37,7 +164,7 @@ export function InputIcon({ icon: Icon, suffix, children }) {
   );
 }
 
-export function PasswordInput({ id, value, onChange, icon, autoComplete = "current-password", placeholder, invalid }) {
+export function PasswordInput({ id, value, onChange, icon, autoComplete = "current-password", placeholder, invalid, maxLength = 1024 }) {
   const [show, setShow] = useState(false);
   return (
     <InputIcon icon={icon}>
@@ -48,6 +175,7 @@ export function PasswordInput({ id, value, onChange, icon, autoComplete = "curre
         value={value}
         onChange={onChange}
         autoComplete={autoComplete}
+        maxLength={maxLength}
         placeholder={placeholder}
         aria-invalid={invalid || undefined}
       />

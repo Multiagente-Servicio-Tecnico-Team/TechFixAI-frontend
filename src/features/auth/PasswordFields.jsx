@@ -14,10 +14,11 @@ export default function PasswordFields({ password, confirm, onPassword, onConfir
       <Field
         label={label}
         htmlFor={`${idPrefix}-pass`}
+        required
         error={errors.password}
         aside={password && <span className={`strength strength--${passed}`}>Seguridad: {strengthLabel[passed]}</span>}
       >
-        <PasswordInput id={`${idPrefix}-pass`} icon={KeyRound} autoComplete="new-password" value={password} onChange={onPassword} invalid={!!errors.password} />
+        <PasswordInput id={`${idPrefix}-pass`} icon={KeyRound} autoComplete="new-password" maxLength={72} value={password} onChange={onPassword} invalid={!!errors.password} />
         <div className="meter" aria-hidden="true">
           <span style={{ width: `${(passed / PASSWORD_RULES.length) * 100}%` }} className={`meter__bar meter__bar--${passed}`} />
         </div>
@@ -38,10 +39,11 @@ export default function PasswordFields({ password, confirm, onPassword, onConfir
       <Field
         label="Confirmar Contraseña"
         htmlFor={`${idPrefix}-confirm`}
+        required
         error={errors.confirm}
         aside={matches && <span className="match" role="status"><CircleCheck size={14} aria-hidden="true" /> Coinciden</span>}
       >
-        <PasswordInput id={`${idPrefix}-confirm`} icon={KeyRound} autoComplete="new-password" value={confirm} onChange={onConfirm} invalid={!!errors.confirm} />
+        <PasswordInput id={`${idPrefix}-confirm`} icon={KeyRound} autoComplete="new-password" maxLength={72} value={confirm} onChange={onConfirm} invalid={!!errors.confirm} />
       </Field>
     </>
   );

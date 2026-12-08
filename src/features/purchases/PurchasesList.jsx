@@ -5,15 +5,21 @@ import { formatPurchaseMoney, parsePurchaseMoney, PURCHASE_STATUS_LABELS, PAYMEN
 import { Field, Pagination } from "../../shared/ui/ui.jsx";
 import { FormAlert } from "../../shared/ui/FormAlert.jsx";
 import { usePurchases } from "./usePurchases.js";
+import { localDateInputValue, MAX_FILTER_DATE } from "../../domain/validation.js";
 
 const PAGE_SIZE = 20;
 
 export default function PurchasesList({ api }) {
   const { filters, setFilters, applied, page, result, listState, error, suppliers, applyFilters, clearFilters, changePage, reload } = usePurchases(api);
   const [searching, setSearching] = useState(false);
+  const [filterError, setFilterError] = useState("");
   const set = (key, value) => setFilters((current) => ({ ...current, [key]: value }));
 
   const submit = async (event) => {
+    if (filters.from_date && filters.to_date && filters.from_date > filters.to_date) {
+      event.preventDefault(); setFilterError("La fecha inicial no puede ser posterior a la fecha final."); return;
+    }
+    setFilterError("");
     setSearching(true);
     await applyFilters(event);
     setSearching(false);
@@ -30,11 +36,12 @@ export default function PurchasesList({ api }) {
       <div className="grid-2">
         <Field label="Proveedor" htmlFor="purchase-filter-supplier"><select className="input" id="purchase-filter-supplier" value={filters.supplier_id} onChange={(event) => set("supplier_id", event.target.value)}><option value="">Todos</option>{suppliers.map((supplier) => <option value={supplier.id} key={supplier.id}>{supplier.name}{supplier.active ? "" : " (inactivo)"}</option>)}</select></Field>
         <Field label="Número de comprobante" htmlFor="purchase-filter-number"><input className="input" id="purchase-filter-number" value={filters.document_number} onChange={(event) => set("document_number", event.target.value)} maxLength={40} /></Field>
-        <Field label="Desde" htmlFor="purchase-filter-from"><input className="input" id="purchase-filter-from" type="date" value={filters.from_date} max={filters.to_date || undefined} onChange={(event) => set("from_date", event.target.value)} /></Field>
-        <Field label="Hasta" htmlFor="purchase-filter-to"><input className="input" id="purchase-filter-to" type="date" value={filters.to_date} min={filters.from_date || undefined} onChange={(event) => set("to_date", event.target.value)} /></Field>
+        <Field label="Desde" htmlFor="purchase-filter-from"><input className="input" id="purchase-filter-from" type="date" min={MAX_FILTER_DATE} max={filters.to_date || localDateInputValue()} value={filters.from_date} onChange={(event) => set("from_date", event.target.value)} /></Field>
+        <Field label="Hasta" htmlFor="purchase-filter-to"><input className="input" id="purchase-filter-to" type="date" min={filters.from_date || MAX_FILTER_DATE} max={localDateInputValue()} value={filters.to_date} onChange={(event) => set("to_date", event.target.value)} /></Field>
         <Field label="Recepción" htmlFor="purchase-filter-status"><select className="input" id="purchase-filter-status" value={filters.status} onChange={(event) => set("status", event.target.value)}><option value="">Todos</option>{Object.entries(PURCHASE_STATUS_LABELS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></Field>
         <Field label="Pago" htmlFor="purchase-filter-payment"><select className="input" id="purchase-filter-payment" value={filters.payment_status} onChange={(event) => set("payment_status", event.target.value)}><option value="">Todos</option>{Object.entries(PAYMENT_STATUS_LABELS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></Field>
       </div>
+      {filterError && <p className="field__error" role="alert">{filterError}</p>}
       <div className="btn-row"><button className="btn btn--primary" type="submit" disabled={searching}><Search size={15} aria-hidden="true" /> Filtrar</button><button className="btn" type="button" onClick={clearFilters}>Limpiar filtros</button></div>
     </form>
 

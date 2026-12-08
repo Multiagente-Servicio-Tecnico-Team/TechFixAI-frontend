@@ -6,7 +6,7 @@ import { ConfirmDialog } from "../../../shared/ui/ConfirmDialog.jsx";
 import { FormAlert } from "../../../shared/ui/FormAlert.jsx";
 import { accountingApi } from "../accountingApi.js";
 import { auditActorLabel, auditDateLabel, auditEventLabel } from "../../../shared/auditPresentation.js";
-import { digitsInput } from "../../../domain/validation.js";
+import { digitsInput, localDateTimeInputValue, MAX_FILTER_DATE } from "../../../domain/validation.js";
 
 const PAGE_SIZE = 50;
 const blankAccount = { code: "", name: "", parent_account_id: "", account_group: "", normal_balance: "DEBIT", is_postable: true, status: "ACTIVE", effective_from: "", effective_to: "" };
@@ -40,6 +40,7 @@ export default function AccountingAccounts() {
   const [appliedAuditRange, setAppliedAuditRange] = useState({ from_at: "", to_at: "" });
   const [auditState, setAuditState] = useState("loading");
   const [auditError, setAuditError] = useState("");
+  const [auditFilterError, setAuditFilterError] = useState("");
 
   const loadPlans = useCallback(async () => {
     try {
@@ -167,7 +168,7 @@ export default function AccountingAccounts() {
       </tr>)}</tbody></table></div>}
       <Pagination page={page} pages={totalPages} onChange={changePage} label={`Página ${page} de ${totalPages}`} />
     </>}
-    <section className="accounting-section"><div className="accounting-card__top"><h2 className="subtitle">Auditoría de cuentas</h2><form className="accounting-audit-filters" onSubmit={(event) => { event.preventDefault(); const next = { from_at: auditFrom ? new Date(auditFrom).toISOString() : "", to_at: auditTo ? new Date(auditTo).toISOString() : "" }; setAppliedAuditRange(next); setAuditPage(1); loadAudit(1, next); }}><Field label="Desde" htmlFor="account-audit-from"><input id="account-audit-from" className="input" type="datetime-local" value={auditFrom} onChange={(e) => setAuditFrom(e.target.value)} /></Field><Field label="Hasta" htmlFor="account-audit-to"><input id="account-audit-to" className="input" type="datetime-local" value={auditTo} onChange={(e) => setAuditTo(e.target.value)} /></Field><button type="submit" className="btn btn--sm">Filtrar auditoría</button></form></div>
+    <section className="accounting-section"><div className="accounting-card__top"><h2 className="subtitle">Auditoría de cuentas</h2><form className="accounting-audit-filters" onSubmit={(event) => { event.preventDefault(); if (auditFrom && auditTo && auditFrom > auditTo) { setAuditFilterError("La fecha inicial no puede ser posterior a la fecha final."); return; } setAuditFilterError(""); const next = { from_at: auditFrom ? new Date(auditFrom).toISOString() : "", to_at: auditTo ? new Date(auditTo).toISOString() : "" }; setAppliedAuditRange(next); setAuditPage(1); loadAudit(1, next); }}><Field label="Desde" htmlFor="account-audit-from"><input id="account-audit-from" className="input" type="datetime-local" min={`${MAX_FILTER_DATE}T00:00`} max={auditTo || localDateTimeInputValue()} value={auditFrom} onChange={(e) => setAuditFrom(e.target.value)} /></Field><Field label="Hasta" htmlFor="account-audit-to"><input id="account-audit-to" className="input" type="datetime-local" min={auditFrom || `${MAX_FILTER_DATE}T00:00`} max={localDateTimeInputValue()} value={auditTo} onChange={(e) => setAuditTo(e.target.value)} /></Field><button type="submit" className="btn btn--sm">Filtrar auditoría</button>{auditFilterError && <p className="field__error" role="alert">{auditFilterError}</p>}</form></div>
       {auditState === "loading" && <p className="empty" role="status">Cargando cambios…</p>}
       {auditState === "error" && <div><FormAlert>{auditError}</FormAlert><button className="btn" type="button" onClick={() => loadAudit(auditPage)}>Reintentar auditoría</button></div>}
       {auditState === "ready" && (audit.items.length ? <><div className="accounting-audit-list">{audit.items.map((event) => <article className="jobtag accounting-audit-card" key={event.id}><strong>{auditEventLabel(event.action)}</strong><span>Cuenta contable · {auditDateLabel(event.occurred_at)} · {auditActorLabel(event)}</span>{event.reason && <p>Motivo: {event.reason}</p>}<p>Se registró un cambio en la configuración de la cuenta.</p></article>)}</div><Pagination page={auditPage} pages={auditPages} onChange={(next) => { setAuditPage(next); loadAudit(next); }} label={`Página ${auditPage} de ${auditPages}`} /></> : <p className="muted">No hay cambios auditados de cuentas.</p>)}

@@ -8,7 +8,7 @@ import { accountingApi } from "../accountingApi.js";
 import { isNonsensicalText } from "../../../domain/validation.js";
 
 const PAGE_SIZE = 50;
-const currentPeriod = () => new Date().toISOString().slice(0, 7);
+const currentPeriod = () => { const now = new Date(); return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`; };
 const splitPeriod = (value) => value.split("-").map(Number);
 const periodName = (period) => `${String(period.year).padStart(4, "0")}-${String(period.month).padStart(2, "0")}`;
 const dateTime = (value) => value ? new Date(value).toLocaleString("es-PE") : "Sin transición registrada";
@@ -43,7 +43,7 @@ export default function AccountingPeriods() {
   }, [applied, location.pathname, navigate, page]);
   useEffect(() => { load(applied, 1); }, []);
 
-  const apply = (event) => { event.preventDefault(); const next = { from_period: fromPeriod, to_period: toPeriod, status }; setApplied(next); setPage(1); load(next, 1); };
+  const apply = (event) => { event.preventDefault(); if (fromPeriod && toPeriod && fromPeriod > toPeriod) return; const next = { from_period: fromPeriod, to_period: toPeriod, status }; setApplied(next); setPage(1); load(next, 1); };
   const changePage = (next) => { setPage(next); load(applied, next); };
   const beginClose = (value) => { const [year, month] = splitPeriod(value); setAction({ type: "close", year, month }); setActionError(""); };
   const beginReopen = (period) => { setAction({ type: "reopen", year: period.year, month: period.month }); setReason(""); setActionError(""); };
@@ -75,7 +75,7 @@ export default function AccountingPeriods() {
       <button type="button" className="btn btn--primary" disabled={!/^\d{4}-(0[1-9]|1[0-2])$/.test(closeTarget)} onClick={() => beginClose(closeTarget)}><CalendarDays size={16} aria-hidden="true" /> Cerrar periodo</button>
     </section>
     <form className="jobtag accounting-filters" onSubmit={apply}>
-      <div className="grid-2"><Field label="Desde" htmlFor="period-from"><input id="period-from" className="input" type="month" min="2000-01" max={toPeriod || undefined} value={fromPeriod} onChange={(e) => setFromPeriod(e.target.value)} /></Field><Field label="Hasta" htmlFor="period-to"><input id="period-to" className="input" type="month" min={fromPeriod || "2000-01"} value={toPeriod} onChange={(e) => setToPeriod(e.target.value)} /></Field><Field label="Estado" htmlFor="period-status"><select id="period-status" className="input" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">Todos</option><option value="OPEN">Abierto</option><option value="CLOSED">Cerrado</option></select></Field></div>
+      <div className="grid-2"><Field label="Desde" htmlFor="period-from"><input id="period-from" className="input" type="month" min="2010-01" max={toPeriod || currentPeriod()} value={fromPeriod} onChange={(e) => setFromPeriod(e.target.value)} /></Field><Field label="Hasta" htmlFor="period-to"><input id="period-to" className="input" type="month" min={fromPeriod || "2010-01"} max={currentPeriod()} value={toPeriod} onChange={(e) => setToPeriod(e.target.value)} /></Field><Field label="Estado" htmlFor="period-status"><select id="period-status" className="input" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">Todos</option><option value="OPEN">Abierto</option><option value="CLOSED">Cerrado</option></select></Field></div>
       <div className="btn-row"><button className="btn btn--primary">Aplicar filtros</button><button type="button" className="btn" onClick={() => { const next = { from_period: "", to_period: "", status: "" }; setFromPeriod(""); setToPeriod(""); setStatus(""); setApplied(next); setPage(1); load(next, 1); }}>Limpiar</button></div>
     </form>
     {state === "loading" && <p className="empty" role="status">Cargando periodos…</p>}

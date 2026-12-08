@@ -3,7 +3,9 @@ import { Plus, Trash2 } from "lucide-react";
 import { Field } from "../../shared/ui/ui.jsx";
 import { inventoryApi } from "../workshop/inventoryApi.js";
 import { formatPEN } from "../../domain/money.js";
-import CustomerPicker from "../customers/CustomerPicker.jsx";
+import CustomerPicker, { emptyCustomerDraft } from "../customers/CustomerPicker.jsx";
+import { customersApi as defaultCustomersApi } from "../customers/customersApi.js";
+import { resolveCustomerForOperation } from "../customers/customerResolution.js";
 import { commerceApi as defaultApi } from "./commerceApi.js";
 import { decimalFieldError, decimalInput, digitsInput, integerFieldError, textFieldError } from "../../domain/validation.js";
 
@@ -11,8 +13,9 @@ const expiryDefault = () => new Date(Date.now() + 7 * 86400000).toISOString().sl
 const catalogLine = () => ({ kind: "catalog", spare_part_id: "", quantity: "1" });
 const customLine = () => ({ kind: "custom", description: "", unit_price: "", quantity: "1" });
 
-export default function SalesQuoteForm({ api = defaultApi, onCreated, onCancel }) {
-  const [customer, setCustomer] = useState(null);
+export default function SalesQuoteForm({ api = defaultApi, customersApi = defaultCustomersApi, onCreated, onCancel }) {
+  const [customerDraft, setCustomerDraft] = useState({ ...emptyCustomerDraft });
+  const [customerError, setCustomerError] = useState(null);
   const [parts, setParts] = useState([]);
   const [lines, setLines] = useState([]);
   const [expiresAt, setExpiresAt] = useState(expiryDefault);
@@ -50,7 +53,6 @@ export default function SalesQuoteForm({ api = defaultApi, onCreated, onCancel }
     event.preventDefault();
     setError("");
     const next = {};
-    if (!customer?.id) next.customer = "Selecciona un cliente comercial.";
     if (!lines.length) next.lines = "Agrega al menos un repuesto o concepto libre.";
     const mapped = [];
     for (const [index, line] of lines.entries()) {
@@ -62,7 +64,7 @@ export default function SalesQuoteForm({ api = defaultApi, onCreated, onCancel }
         const unitPrice = Number(line.unit_price);
         const descriptionError = textFieldError(line.description, { label: "El concepto", min: 1, max: 150, required: true });
         if (descriptionError) next[`lines.${index}.description`] = descriptionError;
-        const priceError = decimalFieldError(line.unit_price, { label: "El precio unitario", min: 0.01, max: 999999999999.99 });
+        const priceError = decimalFieldError(line.unit_price, { label: "El precio unitario", min: 0.01, max: 9999.99 });
         if (priceError) next[`lines.${index}.unit_price`] = priceError;
         if (quantityError || descriptionError || priceError) continue;
         mapped.push({ spare_part_id: null, description, unit_price: unitPrice.toFixed(2), quantity });
@@ -82,7 +84,9 @@ export default function SalesQuoteForm({ api = defaultApi, onCreated, onCancel }
     setFieldErrors(next);
     if (Object.keys(next).length) return;
     setSaving(true);
+    setCustomerError(null);
     try {
+      const customer = await resolveCustomerForOperation(customersApi, customerDraft);
       const quote = await api.createAdminSalesQuote({
         customer_id: customer.id,
         lines: mapped,
@@ -91,7 +95,8 @@ export default function SalesQuoteForm({ api = defaultApi, onCreated, onCancel }
       });
       onCreated?.(quote);
     } catch (apiError) {
-      setError(apiError.message || "No se pudo registrar la cotizacion.");
+      if (apiError.field) setCustomerError({ field: apiError.field, message: apiError.message });
+      else setError(apiError.message || "No se pudo registrar la cotización.");
     } finally {
       setSaving(false);
     }
@@ -99,8 +104,7 @@ export default function SalesQuoteForm({ api = defaultApi, onCreated, onCancel }
 
   return <form className="jobtag commerce-card commerce-form" onSubmit={submit}>
     <div className="commerce-card__head"><h2 className="subtitle">Datos de la cotizacion</h2></div>
-    <CustomerPicker value={customer} onChange={setCustomer} label="Cliente de la venta" />
-    {fieldErrors.customer && <p className="field__error" role="alert">{fieldErrors.customer}</p>}
+    <CustomerPicker draft={customerDraft} onDraftChange={(draft) => { setCustomerDraft(draft); setCustomerError(null); }} error={customerError} label="Cliente de la venta" />
     <section className="commerce-form__lines" aria-label="Articulos de la cotizacion">
       <div className="commerce-card__head">
         <h3 className="subtitle">Articulos y conceptos</h3>
@@ -116,7 +120,7 @@ export default function SalesQuoteForm({ api = defaultApi, onCreated, onCancel }
       {lines.map((line, index) => <div className="grid-2 commerce-line-form" key={index}>
         {line.kind === "custom" ? <>
           <Field label={`Concepto ${index + 1}`} htmlFor={`sale-concept-${index}`} required error={fieldErrors[`lines.${index}.description`]}><input id={`sale-concept-${index}`} className="input" maxLength={150} value={line.description} aria-invalid={Boolean(fieldErrors[`lines.${index}.description`])} onChange={(event) => updateLine(index, "description", event.target.value)} /></Field>
-          <Field label="Precio unitario (S/)" htmlFor={`sale-concept-price-${index}`} required error={fieldErrors[`lines.${index}.unit_price`]}><input id={`sale-concept-price-${index}`} className="input" inputMode="decimal" min="0.01" step="0.01" value={line.unit_price} aria-invalid={Boolean(fieldErrors[`lines.${index}.unit_price`])} onChange={(event) => updateLine(index, "unit_price", event.target.value)} /></Field>
+          <Field label="Precio unitario (S/)" htmlFor={`sale-concept-price-${index}`} required error={fieldErrors[`lines.${index}.unit_price`]}><input id={`sale-concept-price-${index}`} className="input" inputMode="decimal" min="0.01" max="9999.99" step="0.01" value={line.unit_price} aria-invalid={Boolean(fieldErrors[`lines.${index}.unit_price`])} onChange={(event) => updateLine(index, "unit_price", event.target.value)} /></Field>
         </> : <Field label={`Repuesto ${index + 1}`} htmlFor={`sale-part-${index}`} required error={fieldErrors[`lines.${index}.spare_part_id`]}><select id={`sale-part-${index}`} className="input" value={line.spare_part_id} onChange={(event) => updateLine(index, "spare_part_id", event.target.value)} disabled={loadingParts || !inventoryAvailable}><option value="">Selecciona un repuesto</option>{parts.map((part) => <option key={part.id} value={part.id}>{part.name} - {part.stock} disponibles - {formatPEN(part.price)}</option>)}</select></Field>}
         <div className="commerce-line-form__quantity">
           <Field label="Cantidad" htmlFor={`sale-quantity-${index}`} required error={fieldErrors[`lines.${index}.quantity`]}><input id={`sale-quantity-${index}`} className="input" type="number" min="1" max="1000" step="1" value={line.quantity} aria-invalid={Boolean(fieldErrors[`lines.${index}.quantity`])} onChange={(event) => updateLine(index, "quantity", event.target.value)} /></Field>

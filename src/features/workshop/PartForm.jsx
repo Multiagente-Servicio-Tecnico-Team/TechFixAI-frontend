@@ -242,7 +242,7 @@ function PartEditor({ existing, inventory }) {
               </Field>
             </div>
             <Field label="Nombre del Componente" htmlFor="pf-name" required error={errors.name}>
-              <input id="pf-name" className="input" placeholder="SSD NVMe M.2 2TB Kingston KC3000 PCIe 4.0" value={form.name} onChange={set("name")} disabled={Boolean(pendingOpening)} />
+              <input id="pf-name" className="input" minLength={3} maxLength={150} placeholder="SSD NVMe M.2 2TB Kingston KC3000 PCIe 4.0" value={form.name} onChange={set("name")} disabled={Boolean(pendingOpening)} />
             </Field>
               <Field label="Equipos y Modelos Compatibles" htmlFor="pf-compat" error={errors.compat}>
               <InputIcon icon={Laptop}><input id="pf-compat" className="input input--icon" placeholder="Dell XPS 13/15, ThinkPad X1 Carbon, Universales NVMe M.2 2280" value={form.compat} onChange={set("compat")} disabled={Boolean(pendingOpening)} /></InputIcon>
@@ -261,14 +261,14 @@ function PartEditor({ existing, inventory }) {
                 </Field>
               ) : (
                 <Field label="Cantidad inicial" htmlFor="pf-stock" required error={errors.stock}>
-                  <InputIcon suffix="Unid."><input id="pf-stock" inputMode="numeric" className="input" placeholder="0" value={form.stock} onChange={set("stock")} disabled={Boolean(pendingOpening)} /></InputIcon>
+                  <InputIcon suffix="Unid."><input id="pf-stock" type="number" inputMode="numeric" min="1" max="999999" step="1" className="input" placeholder="1" value={form.stock} onChange={set("stock")} disabled={Boolean(pendingOpening)} /></InputIcon>
                 </Field>
               )}
               <Field label="Stock Mínimo de Alerta" htmlFor="pf-min" required error={errors.min}>
-                <InputIcon suffix="Unid."><input id="pf-min" inputMode="numeric" className="input" placeholder="0" value={form.min} onChange={set("min")} disabled={Boolean(pendingOpening)} /></InputIcon>
+                <InputIcon suffix="Unid."><input id="pf-min" type="number" inputMode="numeric" min="1" max="999999" step="1" className="input" placeholder="1" value={form.min} onChange={set("min")} disabled={Boolean(pendingOpening)} /></InputIcon>
               </Field>
               <Field label="Precio de Venta / Cotización (PEN)" htmlFor="pf-price" required error={errors.price}>
-                <div className="input-prefix"><span>S/.</span><input id="pf-price" inputMode="decimal" className="input mono" placeholder="0.00" value={form.price} onChange={set("price")} disabled={Boolean(pendingOpening)} /></div>
+                <div className="input-prefix"><span>S/.</span><input id="pf-price" inputMode="decimal" min="0.01" max="9999.99" step="0.01" className="input mono" placeholder="0.00" value={form.price} onChange={set("price")} disabled={Boolean(pendingOpening)} /></div>
               </Field>
             </div>
             {!editing && Number(form.stock) > 0 && (

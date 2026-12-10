@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer } from "react";
 import { clientTickets, parts, staffTickets } from "./demoData.js";
 import { readSession, writeSession } from "./session.js";
-import { SESSION_EXPIRED_EVENT } from "../shared/api/sessionExpiry.js";
+import { SESSION_EXPIRED_EVENT } from "../domain/sessionEvents.js";
 
 function today() {
   const d = new Date();

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CircleCheck, CircleX, Info, Mic, MicOff, Paperclip, RotateCcw, SendHorizontal, TriangleAlert } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { authApi } from "../auth/authApi.js";
 import { useStore } from "../../state/store.jsx";
 import RichText from "../../shared/ui/RichText.jsx";
@@ -429,6 +429,7 @@ export default function AdminChat({ api = defaultApi }) {
           {conversationId && !pendingProposal && <button type="button" className="btn btn--sm" disabled={busy || voiceActive} onClick={startNewConversation}><RotateCcw size={14} aria-hidden="true" /> Nueva conversación</button>}
           {pendingProposal && <p className="admin-chat-notice" role="status">Confirma o cancela la propuesta para continuar con otra operación.</p>}
           <p className="small muted">Las propuestas pendientes viven en la conversación actual. Si la página se recarga o la sesión del servidor se reinicia, vuelve a formular la operación y revisa su propuesta antes de confirmarla.</p>
+          <Link to="/taller/asistente/comparar" className="btn btn--sm">Comparar arquitecturas en vivo</Link>
           <div className="admin-chat-capabilities">
             <strong>Acciones disponibles</strong>
             <p>Clientes, tickets, inventario, proveedores, compras, órdenes, ventas y contabilidad.</p>

@@ -43,6 +43,7 @@ import CustomerOrders from "../features/commerce/CustomerOrders.jsx";
 import CustomerManager from "../features/customers/CustomerManager.jsx";
 import AdminCommerce from "../features/commerce/AdminCommerce.jsx";
 import AdminChat from "../features/chat/AdminChat.jsx";
+import CompareArchitectures from "../features/chat/CompareArchitectures.jsx";
 
 export default function App() {
   return (
@@ -82,6 +83,7 @@ export default function App() {
           {/* El personal sin rol ADMIN vuelve a Repuestos: el Banco también es solo para ADMIN. */}
           <Route element={<RequireRole role="staff" accountRole="ADMIN" deniedStateKey="adminChatDenied" deniedTo="/taller/inventario"><Outlet /></RequireRole>}>
             <Route path="/taller/asistente" element={<AdminChat />} />
+            <Route path="/taller/asistente/comparar" element={<CompareArchitectures />} />
           </Route>
           <Route element={<RequireRole role="staff" accountRole="ADMIN" deniedTo="/taller/inventario"><Outlet /></RequireRole>}>
             <Route path="/taller/empresa" element={<CompanyProfile />} />

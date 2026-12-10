@@ -3,7 +3,7 @@ import { decimalFieldError, decimalInput, digitsInput, integerFieldError, isNons
 
 describe("validación compartida de campos", () => {
   it("valida textos obligatorios y sus límites", () => {
-    expect(textFieldError("  ", { label: "Nombre", required: true })).toMatch(/obligatorio/);
+    expect(textFieldError("  ", { label: "Nombre", required: true })).toMatch(/completa este campo/i);
     expect(textFieldError("A", { label: "Nombre", min: 2 })).toMatch(/al menos 2/);
     expect(textFieldError("Ana", { label: "Nombre", min: 2, max: 20, required: true })).toBe("");
     expect(textFieldError("x".repeat(21), { label: "Nombre", max: 20 })).toMatch(/hasta 20/);
@@ -31,7 +31,7 @@ describe("validación compartida de campos", () => {
       expect(decimalFieldError(value, { min: 0 })).not.toBe("");
     }
     expect(decimalFieldError("0", { min: 0.01 })).toMatch(/al menos/);
-    expect(decimalFieldError("10", { min: 0, max: 5 })).toMatch(/superar/);
+    expect(decimalFieldError("10", { min: 0, max: 5 })).toBe("El m\u00e1ximo permitido es 5.");
     expect(decimalFieldError("", { required: false })).toBe("");
   });
 

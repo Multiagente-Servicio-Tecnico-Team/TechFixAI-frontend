@@ -11,7 +11,7 @@ describe("validateSupplier", () => {
   });
 
   it("envía campos vacíos como null y normaliza RUC, correo y espacios", () => {
-    const { payload } = validateSupplier(draft({ name: "  Distribuidora   Tech ", tax_id: " 20601234567 ", contact_email: " Ventas@Prov.PE ", delivery_lead_days: "0" }));
+    const { payload } = validateSupplier(draft({ name: "  Distribuidora   Tech ", tax_id: " 20601234567 ", contact_email: " Ventas@Prov.PE ", delivery_lead_days: "1" }));
     expect(payload).toEqual({
       name: "Distribuidora Tech",
       tax_id: "20601234567",
@@ -19,7 +19,7 @@ describe("validateSupplier", () => {
       contact_email: "ventas@prov.pe",
       phone: null,
       address: null,
-      delivery_lead_days: 0,
+      delivery_lead_days: 1,
     });
   });
 
@@ -28,6 +28,7 @@ describe("validateSupplier", () => {
     ["phone", "llamar mañana"],
     ["tax_id", "RUC 2060"],
     ["delivery_lead_days", "-1"],
+    ["delivery_lead_days", "0"],
     ["delivery_lead_days", "2.5"],
   ])("rechaza %s inválido (%s)", (field, value) => {
     const { errors, payload } = validateSupplier(draft({ [field]: value }));

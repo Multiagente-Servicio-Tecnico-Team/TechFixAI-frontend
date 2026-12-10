@@ -1,4 +1,4 @@
-const SESSION_EXPIRED_EVENT = "techfix:session-expired";
+import { SESSION_EXPIRED_EVENT } from "../../domain/sessionEvents.js";
 
 /** Clears the stale browser session when a protected API rejects its cookie. */
 export function sessionAwareFetch(fetchImpl = (...args) => globalThis.fetch(...args)) {

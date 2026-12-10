@@ -68,6 +68,13 @@ export function createAdminChatApi({ baseUrl = "", fetchImpl } = {}) {
       const data = await request("/api/admin/chat/patterns");
       return Array.isArray(data?.patterns) ? data.patterns : [];
     },
+    async uploadDocument({ file, pattern = "hierarchical", conversationId = null }) {
+      const form = new FormData();
+      form.append("file", file, file.name);
+      form.append("pattern", pattern);
+      if (conversationId) form.append("conversation_id", conversationId);
+      return request("/api/admin/chat/document", { method: "POST", body: form });
+    },
     async sendMessage({ conversationId = null, message = null, action = null, proposalId = null, pattern = "hierarchical" }) {
       return request("/api/admin/chat", {
         method: "POST",

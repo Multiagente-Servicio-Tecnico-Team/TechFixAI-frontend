@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : estado de la comparación de arquitecturas > marca errores y tiempos agotados sin afectar a las otras columnas
+Archivo    : tests/unit/comparison.test.js
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

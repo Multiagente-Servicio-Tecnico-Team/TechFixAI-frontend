@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : live chat voice flow > sends one audio turn using the selected pattern and renders transcript with reply
+Archivo    : tests/integration/chat-audio.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.992 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : useVoiceRecorder > stops a recording and releases tracks when unmounted
+Archivo    : tests/unit/voice-recorder.test.js
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.015 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

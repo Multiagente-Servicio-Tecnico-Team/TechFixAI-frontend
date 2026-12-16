@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : estado de la comparación de arquitecturas > agrega cada paso a la columna de su patrón y guarda la respuesta y las métricas
+Archivo    : tests/unit/comparison.test.js
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.005 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

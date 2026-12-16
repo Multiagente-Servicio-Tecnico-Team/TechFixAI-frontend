@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : pantalla Comparar arquitecturas > no envía un mensaje vacío
+Archivo    : tests/integration/compare-architectures.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.036 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

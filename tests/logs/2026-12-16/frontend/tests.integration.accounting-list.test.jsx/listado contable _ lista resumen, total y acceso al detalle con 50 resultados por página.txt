@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : listado contable > lista resumen, total y acceso al detalle con 50 resultados por página
+Archivo    : tests/integration/accounting-list.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.452 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

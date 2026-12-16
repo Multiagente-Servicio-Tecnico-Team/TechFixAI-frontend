@@ -1,0 +1,25 @@
+==============================================================================
+Prueba     : apertura inicial de inventario conectado > crea con saldo cero sin solicitar ni registrar un movimiento de apertura
+Archivo    : tests/integration/inventory.test.jsx
+Suite      : frontend (vitest)
+Resultado  : FALLÓ
+Duración   : 0.210 s
+==============================================================================
+
+--- Motivo ---
+clear()` is only supported on editable elements.
+
+--- Detalle ---
+Error: clear()` is only supported on editable elements.
+ ❯ Object.clear node_modules/@testing-library/user-event/dist/esm/utility/clear.js:17:15
+ ❯ node_modules/@testing-library/user-event/dist/esm/setup/setup.js:83:35
+ ❯ Object.asyncWrapper node_modules/@testing-library/react/dist/pure.js:88:28
+ ❯ wrapAsync node_modules/@testing-library/user-event/dist/esm/setup/wrapAsync.js:6:24
+ ❯ Object.method [as clear] node_modules/@testing-library/user-event/dist/esm/setup/setup.js:83:16
+ ❯ tests/integration/inventory.test.jsx:385:16
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

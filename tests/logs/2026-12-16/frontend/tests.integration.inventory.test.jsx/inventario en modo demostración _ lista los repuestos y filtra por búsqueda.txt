@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : inventario en modo demostración > lista los repuestos y filtra por búsqueda
+Archivo    : tests/integration/inventory.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.891 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

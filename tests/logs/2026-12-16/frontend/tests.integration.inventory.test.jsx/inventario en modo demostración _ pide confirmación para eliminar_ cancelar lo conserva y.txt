@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : inventario en modo demostración > pide confirmación para eliminar: cancelar lo conserva y confirmar lo quita
+Archivo    : tests/integration/inventory.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.437 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

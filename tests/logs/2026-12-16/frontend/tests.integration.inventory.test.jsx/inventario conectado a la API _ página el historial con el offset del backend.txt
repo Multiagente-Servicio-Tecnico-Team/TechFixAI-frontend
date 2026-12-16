@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : inventario conectado a la API > página el historial con el offset del backend
+Archivo    : tests/integration/inventory.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.137 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : validateSupplier > envía campos vacíos como null y normaliza RUC, correo y espacios
+Archivo    : tests/unit/suppliers-domain.test.js
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.004 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

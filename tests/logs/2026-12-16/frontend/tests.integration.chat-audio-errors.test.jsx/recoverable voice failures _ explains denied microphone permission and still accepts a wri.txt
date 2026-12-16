@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : recoverable voice failures > explains denied microphone permission and still accepts a written message
+Archivo    : tests/integration/chat-audio-errors.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.466 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

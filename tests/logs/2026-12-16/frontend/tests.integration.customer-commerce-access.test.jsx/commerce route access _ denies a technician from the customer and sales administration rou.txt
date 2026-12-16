@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : commerce route access > denies a technician from the customer and sales administration routes
+Archivo    : tests/integration/customer-commerce-access.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.478 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

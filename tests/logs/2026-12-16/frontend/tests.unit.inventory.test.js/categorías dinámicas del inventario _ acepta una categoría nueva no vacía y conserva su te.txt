@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : categorías dinámicas del inventario > acepta una categoría nueva no vacía y conserva su texto
+Archivo    : tests/unit/inventory.test.js
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.000 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

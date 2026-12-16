@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : detalle contable > presenta resumen, líneas ordenadas, responsable, historial y acción permitida
+Archivo    : tests/integration/accounting-detail.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.424 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

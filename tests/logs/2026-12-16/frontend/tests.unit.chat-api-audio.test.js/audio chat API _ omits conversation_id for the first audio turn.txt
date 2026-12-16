@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : audio chat API > omits conversation_id for the first audio turn
+Archivo    : tests/unit/chat-api-audio.test.js
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

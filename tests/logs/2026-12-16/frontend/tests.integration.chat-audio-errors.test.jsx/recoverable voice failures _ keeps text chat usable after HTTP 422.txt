@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : recoverable voice failures > keeps text chat usable after HTTP 422
+Archivo    : tests/integration/chat-audio-errors.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.572 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

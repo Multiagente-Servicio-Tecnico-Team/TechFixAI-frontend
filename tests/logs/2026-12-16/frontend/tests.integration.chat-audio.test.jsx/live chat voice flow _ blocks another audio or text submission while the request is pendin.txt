@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : live chat voice flow > blocks another audio or text submission while the request is pending
+Archivo    : tests/integration/chat-audio.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.177 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

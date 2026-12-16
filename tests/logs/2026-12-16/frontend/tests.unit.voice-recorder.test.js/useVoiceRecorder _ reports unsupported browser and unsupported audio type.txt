@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : useVoiceRecorder > reports unsupported browser and unsupported audio type
+Archivo    : tests/unit/voice-recorder.test.js
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.011 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

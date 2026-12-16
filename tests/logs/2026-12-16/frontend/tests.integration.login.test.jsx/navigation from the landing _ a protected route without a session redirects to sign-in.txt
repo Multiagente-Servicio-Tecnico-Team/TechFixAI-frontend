@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : navigation from the landing > a protected route without a session redirects to sign-in
+Archivo    : tests/integration/login.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.082 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

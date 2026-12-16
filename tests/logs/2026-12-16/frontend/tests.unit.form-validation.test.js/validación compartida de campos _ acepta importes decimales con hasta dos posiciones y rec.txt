@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : validación compartida de campos > acepta importes decimales con hasta dos posiciones y rechaza formatos inválidos
+Archivo    : tests/unit/form-validation.test.js
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.003 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : sign out > goes back to the landing and protected routes ask for access again
+Archivo    : tests/integration/consultation.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.524 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

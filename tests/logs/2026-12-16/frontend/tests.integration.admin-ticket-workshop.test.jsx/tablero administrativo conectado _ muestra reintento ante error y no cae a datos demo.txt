@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : tablero administrativo conectado > muestra reintento ante error y no cae a datos demo
+Archivo    : tests/integration/admin-ticket-workshop.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.130 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

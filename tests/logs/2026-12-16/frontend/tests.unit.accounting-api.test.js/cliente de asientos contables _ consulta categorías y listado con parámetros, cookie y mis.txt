@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : cliente de asientos contables > consulta categorías y listado con parámetros, cookie y misma base URL
+Archivo    : tests/unit/accounting-api.test.js
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.002 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : reglas del inventario > valida el formulario y devuelve el repuesto con el precio en céntimos
+Archivo    : tests/unit/inventory.test.js
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.003 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

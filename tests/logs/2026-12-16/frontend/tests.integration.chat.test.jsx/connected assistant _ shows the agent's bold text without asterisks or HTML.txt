@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : connected assistant > shows the agent's bold text without asterisks or HTML
+Archivo    : tests/integration/chat.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.571 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : categorías y respuestas estrictas de la API > consulta las categorías del backend con la cookie de sesión
+Archivo    : tests/unit/inventory.test.js
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.000 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : commerce route access > allows ADMIN into the commercial area but backend still supplies its records
+Archivo    : tests/integration/customer-commerce-access.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.080 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

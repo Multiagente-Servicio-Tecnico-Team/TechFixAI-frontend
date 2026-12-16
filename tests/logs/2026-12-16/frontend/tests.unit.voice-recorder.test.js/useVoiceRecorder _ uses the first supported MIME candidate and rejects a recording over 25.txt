@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : useVoiceRecorder > uses the first supported MIME candidate and rejects a recording over 25 MB
+Archivo    : tests/unit/voice-recorder.test.js
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.027 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

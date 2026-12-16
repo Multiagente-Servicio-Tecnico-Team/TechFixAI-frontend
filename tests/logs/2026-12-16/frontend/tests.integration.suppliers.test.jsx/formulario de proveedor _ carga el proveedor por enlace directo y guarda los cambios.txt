@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : formulario de proveedor > carga el proveedor por enlace directo y guarda los cambios
+Archivo    : tests/integration/suppliers.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.584 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

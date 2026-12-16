@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : acceso a tickets administrativos > deniega TECHNICIAN con un mensaje estático
+Archivo    : tests/integration/admin-ticket-access.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.123 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

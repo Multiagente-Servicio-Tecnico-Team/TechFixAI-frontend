@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : inventario conectado a la API > actualiza el saldo solo con el resultado confirmado por el backend
+Archivo    : tests/integration/inventory.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.694 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

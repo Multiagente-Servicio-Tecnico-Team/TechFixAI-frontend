@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : useVoiceRecorder > reports denied microphone permission and can start again
+Archivo    : tests/unit/voice-recorder.test.js
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.004 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

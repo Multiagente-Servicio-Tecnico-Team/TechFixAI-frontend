@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : backend integration > logout calls POST /auth/logout and does not fail if the server does not respond
+Archivo    : tests/unit/auth-api.test.js
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

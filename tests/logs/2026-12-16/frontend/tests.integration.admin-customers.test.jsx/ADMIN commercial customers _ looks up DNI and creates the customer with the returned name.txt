@@ -1,0 +1,399 @@
+==============================================================================
+Prueba     : ADMIN commercial customers > looks up DNI and creates the customer with the returned name and document
+Archivo    : tests/integration/admin-customers.test.jsx
+Suite      : frontend (vitest)
+Resultado  : FALLÓ
+Duración   : 0.164 s
+==============================================================================
+
+--- Motivo ---
+Unable to find an accessible element with the role "button" and name `/registrar cliente sin cuenta/i`  Here are the accessible roles:    heading:    Name "Cliente comercial":   [36m<h3[39m     [33mclass[39m=[32m"subtitle"[39m   [36m/>[39m    --------------------------------------------------   paragraph:    Name "":   [36m<p[39m     [33mclass[39m=[32m"small muted"[39m   [36m/>[39m    Name "":   [36m<p[39m     [33mclass[39m=[32m"field__hint"[39m   [36m/>[39m    --------------------------------------------------   group:    Name "Tipo de documento":   [36m<fieldset[39m     [33maria-label[39m=[32m"Tipo de documento"[39m     [33mclass[39m=[32m"identity-lookup__types"[39m   [36m/>[39m    --------------------------------------------------   radio:    Name "DNI":   [36m<input[39m     [33mchecked[39m=[32m""[39m     [33mname[39m=[32m"customer-picker-type"[39m     [33mtype[39m=[32m"radio"[39m     [33mvalue[39m=[32m"DNI"[39m   [36m/>[39m    Name "RUC":   [36m<input[39m     [33mname[39m=[32m"customer-picker-type"[39m     [33mtype[39m=[32m"radio"[39m     [33mvalue[39m=[32m"RUC"[39m   [36m/>[39m    --------------------------------------------------   textbox:    Name "Documento (DNI)":   [36m<input[39m     [33mautocomplete[39m=[32m"off"[39m     [33mclass[39m=[32m"input mono"[39m     [33mid[39m=[32m"customer-picker-number"[39m     [33minputmode[39m=[32m"numeric"[39m     [33mmaxlength[39m=[32m"8"[39m     [33mvalue[39m=[32m""[39m   [36m/>[39m    Name "Nombre o razón social * (obligatorio)":   [36m<input[39m     [33mclass[39m=[32m"input"[39m     [33mid[39m=[32m"customer-name"[39m     [33mmaxlength[39m=[32m"100"[39m     [33mminlength[39m=[32m"3"[39m     [33mrequired[39m=[32m""[39m     [33mvalue[39m=[32m""[39m   [36m/>[39m    Name "Teléfono móvil * (obligatorio)":   [36m<input[39m     [33mclass[39m=[32m"input"[39m     [33mdata-phone-prefix[39m=[32m"+51"[39m     [33mid[39m=[32m"customer-phone"[39m     [33minputmode[39m=[32m"numeric"[39m     [33mmaxlength[39m=[32m"9"[39m     [33mplaceholder[39m=[32m"987654321"[39m     [33mrequired[39m=[32m""[39m     [33mtype[39m=[32m"tel"[39m     [33mvalue[39m=[32m""[39m   [36m/>[39m    Name "Correo (opcional)":   [36m<input[39m     [33mclass[39m=[32m"input"[39m     [33mid[39m=[32m"customer-email"[39m     [33mmaxlength[39m=[32m"50"[39m     [33mtype[39m=[32m"email"[39m     [33mvalue[39m=[32m""[39m   [36m/>[39m    --------------------------------------------------   button:    Name "Consultar RENIEC":   [36m<button[39m     [33mclass[39m=[32m"btn btn--sm"[39m     [33mdisabled[39m=[32m""[39m     [33mtype[39m=[32m"button"[39m   [36m/>[39m    --------------------------------------------------   combobox:    Name "Código de país":   [36m<select[39m     [33maria-label[39m=[32m"Código de país"[39m     [33mclass[39m=[32m"input"[39m   [36m/>[39m    --------------------------------------------------   option:    Name "PE +51":   [36m<option[39m     [33mvalue[39m=[32m"+51"[39m   [36m/>[39m    Name "CL +56":   [36m<option[39m     [33mvalue[39m=[32m"+56"[39m   [36m/>[39m    Name "CO +57":   [36m<option[39m     [33mvalue[39m=[32m"+57"[39m   [36m/>[39m    Name "MX +52":   [36m<option[39m     [33mvalue[39m=[32m"+52"[39m   [36m/>[39m    --------------------------------------------------  Ignored nodes: comments, script, style [36m<body>[39m   [36m<div>[39m     [36m<div[39m       [33maria-label[39m=[32m"Cliente comercial"[39m       [33mclass[39m=[32m"customer-picker"[39m     [36m>[39m       [36m<h3[39m         [33mclass[39m=[32m"subtitle"[39m       [36m>[39m         [0mCliente comercial[0m       [36m</h3>[39m       [36m<div[39m         [33mclass[39m=[32m"customer-picker__create"[39m       [36m>[39m         [36m<p[39m           [33mclass[39m=[32m"small muted"[39m         [36m>[39m           [0mIngresa el DNI o RUC y consulta los datos. Al generar la operación se usará el cliente existente si el documento ya está registrado; si no, se creará y vinculará automáticamente.[0m         [36m</p>[39m         [36m<div[39m           [33mclass[39m=[32m"identity-lookup"[39m         [36m>[39m           [36m<fieldset[39m             [33maria-label[39m=[32m"Tipo de documento"[39m             [33mclass[39m=[32m"identity-lookup__types"[39m           [36m>[39m             [36m<legend>[39m               [0mTipo de documento[0m             [36m</legend>[39m             [36m<label[39m               [33mclass[39m=[32m"is-selected"[39m             [36m>[39m               [36m<input[39m                 [33mchecked[39m=[32m""[39m                 [33mname[39m=[32m"customer-picker-type"[39m                 [33mtype[39m=[32m"radio"[39m                 [33mvalue[39m=[32m"DNI"[39m               [36m/>[39m               [0m DNI[0m             [36m</label>[39m             [36m<label[39m               [33mclass[39m=[32m""[39m             [36m>[39m               [36m<input[39m                 [33mname[39m=[32m"customer-picker-type"[39m                 [33mtype[39m=[32m"radio"[39m                 [33mvalue[39m=[32m"RUC"[39m               [36m/>[39m               [0m RUC[0m             [36m</label>[39m           [36m</fieldset>[39m           [36m<div[39m             [33mclass[39m=[32m"identity-lookup__row"[39m           [36m>[39m             [36m<div[39m               [33mclass[39m=[32m"field "[39m             [36m>[39m               [36m<div[39m                 [33mclass[39m=[32m"field__top"[39m               [36m>[39m                 [36m<label[39m                   [33mclass[39m=[32m"field__label"[39m                   [33mfor[39m=[32m"customer-picker-number"[39m                 [36m>[39m                   [0mDocumento (DNI)[0m                 [36m</label>[39m               [36m</div>[39m               [36m<input[39m                 [33mautocomplete[39m=[32m"off"[39m                 [33mclass[39m=[32m"input mono"[39m                 [33mid[39m=[32m"customer-picker-number"[39m                 [33minputmode[39m=[32m"numeric"[39m                 [33mmaxlength[39m=[32m"8"[39m                 [33mvalue[39m=[32m""[39m               [36m/>[39m             [36m</div>[39m             [36m<button[39m               [33mclass[39m=[32m"btn btn--sm"[39m               [33mdisabled[39m=[32m""[39m               [33mtype[39m=[32m"button"[39m             [36m>[39m               [36m<svg[39m                 [33maria-hidden[39m=[32m"true"[39m                 [33mclass[39m=[32m"lucide lucide-search"[39m                 [33mfill[39m=[32m"none"[39m                 [33mheight[39m=[32m"15"[39m                 [33mstroke[39m=[32m"currentColor"[39m                 [33mstroke-linecap[39m=[32m"round"[39m                 [33mstroke-linejoin[39m=[32m"round"[39m                 [33mstroke-width[39m=[32m"2"[39m                 [33mviewBox[39m=[32m"0 0 24 24"[39m                 [33mwidth[39m=[32m"15"[39m                 [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m               [36m>[39m                 [36m<circle[39m                   [33mcx[39m=[32m"11"[39m                   [33mcy[39m=[32m"11"[39m                   [33mr[39m=[32m"8"[39m                 [36m/>[39m                 [36m<path[39m                   [33md[39m=[32m"m21 21-4.3-4.3"[39m                 [36m/>[39m               [36m</svg>[39m               [0mConsultar RENIEC[0m             [36m</button>[39m           [36m</div>[39m           [36m<p[39m             [33mclass[39m=[32m"field__hint"[39m           [36m>[39m             [0mIngresa [0m             [0m8[0m             [0m dígitos.[0m           [36m</p>[39m         [36m</div>[39m         [36m<div[39m           [33mclass[39m=[32m"field "[39m         [36m>[39m           [36m<div[39m             [33mclass[39m=[32m"field__top"[39m           [36m>[39m             [36m<label[39m               [33mclass[39m=[32m"field__label"[39m               [33mfor[39m=[32m"customer-name"[39m             [36m>[39m               [0mNombre o razón social[0m               [36m<span[39m                 [33mclass[39m=[32m"field__req"[39m               [36m>[39m                 [0m *[0m                 [36m<span[39m                   [33mclass[39m=[32m"vh"[39m                 [36m>[39m                   [0m (obligatorio)[0m                 [36m</span>[39m               [36m</span>[39m             [36m</label>[39m           [36m</div>[39m           [36m<input[39m             [33mclass[39m=[32m"input"[39m             [33mid[39m=[32m"customer-name"[39m             [33mmaxlength[39m=[32m"100"[39m             [33mminlength[39m=[32m"3"[39m             [33mrequired[39m=[32m""[39m             [33mvalue[39m=[32m""[39m           [36m/>[39m         [36m</div>[39m         [36m<div[39m           [33mclass[39m=[32m"field "[39m         [36m>[39m           [36m<div[39m             [33mclass[39m=[32m"field__top"[39m           [36m>[39m             [36m<label[39m               [33mclass[39m=[32m"field__label"[39m               [33mfor[39m=[32m"customer-phone"[39m             [36m>[39m               [0mTeléfono móvil[0m               [36m<span[39m                 [33mclass[39m=[32m"field__req"[39m               [36m>[39m                 [0m *[0m                 [36m<span[39m                   [33mclass[39m=[32m"vh"[39m                 [36m>[39m                   [0m (obligatorio)[0m                 [36m</span>[39m               [36m</span>[39m             [36m</label>[39m           [36m</div>[39m           [36m<div[39m             [33mclass[39m=[32m"phone-row"[39m           [36m>[39m             [36m<select[39m               [33maria-label[39m=[32m"Código de país"[39m               [33mclass[39m=[32m"input"[39m             [36m>[39m               [36m<option[39m                 [33mvalue[39m=[32m"+51"[39m               [36m>[39m                 [0mPE +51[0m               [36m</option>[39m               [36m<option[39m                 [33mvalue[39m=[32m"+56"[39m               [36m>[39m                 [0mCL +56[0m               [36m</option>[39m               [36m<option[39m                 [33mvalue[39m=[32m"+57"[39m               [36m>[39m                 [0mCO +57[0m               [36m</option>[39m               [36m<option[39m                 [33mvalue[39m=[32m"+52"[39m               [36m>[39m                 [0mMX +52[0m               [36m</option>[39m             [36m</select>[39m             [36m<input[39m               [33mclass[39m=[32m"input"[39m               [33mdata-phone-prefix[39m=[32m"+51"[39m               [33mid[39m=[32m"customer-phone"[39m               [33minputmode[39m=[32m"numeric"[39m               [33mmaxlength[39m=[32m"9"[39m               [33mplaceholder[39m=[32m"987654321"[39m               [33mrequired[39m=[32m""[39m               [33mtype[39m=[32m"tel"[39m               [33mvalue[39m=[32m""[39m             [36m/>[39m           [36m</div>[39m         [36m</div>[39m         [36m<div[39m           [33mclass[39m=[32m"field "[39m         [36m>[39m           [36m<div[39m             [33mclass[39m=[32m"field__top"[39m           [36m>[39m             [36m<label[39m               [33mclass[39m=[32m"field__label"[39m               [33mfor[39m=[32m"customer-email"[39m             [36m>[39m               [0mCorreo (opcional)[0m             [36m</label>[39m           [36m</div>[39m           [36m<input[39m             [33mclass[39m=[32m"input"[39m             [33mid[39m=[32m"customer-email"[39m             [33mmaxlength[39m=[32m"50"[39m             [33mtype[39m=[32m"email"[39m             [33mvalue[39m=[32m""[39m           [36m/>[39m         [36m</div>[39m       [36m</div>[39m     [36m</div>[39m   [36m</div>[39m [36m</body>[39m
+
+--- Detalle ---
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name `/registrar cliente sin cuenta/i`
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Cliente comercial":
+  <h3
+    class="subtitle"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p
+    class="small muted"
+  />
+
+  Name "":
+  <p
+    class="field__hint"
+  />
+
+  --------------------------------------------------
+  group:
+
+  Name "Tipo de documento":
+  <fieldset
+    aria-label="Tipo de documento"
+    class="identity-lookup__types"
+  />
+
+  --------------------------------------------------
+  radio:
+
+  Name "DNI":
+  <input
+    checked=""
+    name="customer-picker-type"
+    type="radio"
+    value="DNI"
+  />
+
+  Name "RUC":
+  <input
+    name="customer-picker-type"
+    type="radio"
+    value="RUC"
+  />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Documento (DNI)":
+  <input
+    autocomplete="off"
+    class="input mono"
+    id="customer-picker-number"
+    inputmode="numeric"
+    maxlength="8"
+    value=""
+  />
+
+  Name "Nombre o razón social * (obligatorio)":
+  <input
+    class="input"
+    id="customer-name"
+    maxlength="100"
+    minlength="3"
+    required=""
+    value=""
+  />
+
+  Name "Teléfono móvil * (obligatorio)":
+  <input
+    class="input"
+    data-phone-prefix="+51"
+    id="customer-phone"
+    inputmode="numeric"
+    maxlength="9"
+    placeholder="987654321"
+    required=""
+    type="tel"
+    value=""
+  />
+
+  Name "Correo (opcional)":
+  <input
+    class="input"
+    id="customer-email"
+    maxlength="50"
+    type="email"
+    value=""
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Consultar RENIEC":
+  <button
+    class="btn btn--sm"
+    disabled=""
+    type="button"
+  />
+
+  --------------------------------------------------
+  combobox:
+
+  Name "Código de país":
+  <select
+    aria-label="Código de país"
+    class="input"
+  />
+
+  --------------------------------------------------
+  option:
+
+  Name "PE +51":
+  <option
+    value="+51"
+  />
+
+  Name "CL +56":
+  <option
+    value="+56"
+  />
+
+  Name "CO +57":
+  <option
+    value="+57"
+  />
+
+  Name "MX +52":
+  <option
+    value="+52"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      aria-label="Cliente comercial"
+      class="customer-picker"
+    >
+      <h3
+        class="subtitle"
+      >
+        Cliente comercial
+      </h3>
+      <div
+        class="customer-picker__create"
+      >
+        <p
+          class="small muted"
+        >
+          Ingresa el DNI o RUC y consulta los datos. Al generar la operación se usará el cliente existente si el documento ya está registrado; si no, se creará y vinculará automáticamente.
+        </p>
+        <div
+          class="identity-lookup"
+        >
+          <fieldset
+            aria-label="Tipo de documento"
+            class="identity-lookup__types"
+          >
+            <legend>
+              Tipo de documento
+            </legend>
+            <label
+              class="is-selected"
+            >
+              <input
+                checked=""
+                name="customer-picker-type"
+                type="radio"
+                value="DNI"
+              />
+               DNI
+            </label>
+            <label
+              class=""
+            >
+              <input
+                name="customer-picker-type"
+                type="radio"
+                value="RUC"
+              />
+               RUC
+            </label>
+          </fieldset>
+          <div
+            class="identity-lookup__row"
+          >
+            <div
+              class="field "
+            >
+              <div
+                class="field__top"
+              >
+                <label
+                  class="field__label"
+                  for="customer-picker-number"
+                >
+                  Documento (DNI)
+                </label>
+              </div>
+              <input
+                autocomplete="off"
+                class="input mono"
+                id="customer-picker-number"
+                inputmode="numeric"
+                maxlength="8"
+                value=""
+              />
+            </div>
+            <button
+              class="btn btn--sm"
+              disabled=""
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-search"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="15"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle
+                  cx="11"
+                  cy="11"
+                  r="8"
+                />
+                <path
+                  d="m21 21-4.3-4.3"
+                />
+              </svg>
+              Consultar RENIEC
+            </button>
+          </div>
+          <p
+            class="field__hint"
+          >
+            Ingresa 
+            8
+             dígitos.
+          </p>
+        </div>
+        <div
+          class="field "
+        >
+          <div
+            class="field__top"
+          >
+            <label
+              class="field__label"
+              for="customer-name"
+            >
+              Nombre o razón social
+              <span
+                class="field__req"
+              >
+                 *
+                <span
+                  class="vh"
+                >
+                   (obligatorio)
+                </span>
+              </span>
+            </label>
+          </div>
+          <input
+            class="input"
+            id="customer-name"
+            maxlength="100"
+            minlength="3"
+            required=""
+            value=""
+          />
+        </div>
+        <div
+          class="field "
+        >
+          <div
+            class="field__top"
+          >
+            <label
+              class="field__label"
+              for="customer-phone"
+            >
+              Teléfono móvil
+              <span
+                class="field__req"
+              >
+                 *
+                <span
+                  class="vh"
+                >
+                   (obligatorio)
+                </span>
+              </span>
+            </label>
+          </div>
+          <div
+            class="phone-row"
+          >
+            <select
+              aria-label="Código de país"
+              class="input"
+            >
+              <option
+                value="+51"
+              >
+                PE +51
+              </option>
+              <option
+                value="+56"
+              >
+                CL +56
+              </option>
+              <option
+                value="+57"
+              >
+                CO +57
+              </option>
+              <option
+                value="+52"
+              >
+                MX +52
+              </option>
+            </select>
+            <input
+              class="input"
+              data-phone-prefix="+51"
+              id="customer-phone"
+              inputmode="numeric"
+              maxlength="9"
+              placeholder="987654321"
+              required=""
+              type="tel"
+              value=""
+            />
+          </div>
+        </div>
+        <div
+          class="field "
+        >
+          <div
+            class="field__top"
+          >
+            <label
+              class="field__label"
+              for="customer-email"
+            >
+              Correo (opcional)
+            </label>
+          </div>
+          <input
+            class="input"
+            id="customer-email"
+            maxlength="50"
+            type="email"
+            value=""
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/integration/admin-customers.test.jsx:47:29
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : inventario conectado a la API > no agrega historial de demostración en modo mock y lo identifica claramente
+Archivo    : tests/integration/inventory.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.020 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

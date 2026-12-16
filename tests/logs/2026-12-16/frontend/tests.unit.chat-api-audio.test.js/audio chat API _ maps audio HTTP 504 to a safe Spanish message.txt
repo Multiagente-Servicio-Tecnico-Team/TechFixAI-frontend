@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : audio chat API > maps audio HTTP 504 to a safe Spanish message
+Archivo    : tests/unit/chat-api-audio.test.js
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.002 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

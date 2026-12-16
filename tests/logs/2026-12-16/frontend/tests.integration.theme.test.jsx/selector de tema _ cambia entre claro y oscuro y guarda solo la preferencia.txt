@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : selector de tema > cambia entre claro y oscuro y guarda solo la preferencia
+Archivo    : tests/integration/theme.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.324 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

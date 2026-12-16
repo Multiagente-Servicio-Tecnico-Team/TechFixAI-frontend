@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : commerce route access > denies a customer access to admin sales routes
+Archivo    : tests/integration/customer-commerce-access.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.077 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

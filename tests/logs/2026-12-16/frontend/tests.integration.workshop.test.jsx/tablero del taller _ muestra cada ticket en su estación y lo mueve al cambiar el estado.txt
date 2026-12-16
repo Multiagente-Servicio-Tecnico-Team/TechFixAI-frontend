@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : tablero del taller > muestra cada ticket en su estación y lo mueve al cambiar el estado
+Archivo    : tests/integration/workshop.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.590 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

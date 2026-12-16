@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : cliente administrativo de tickets > usa el mensaje genérico si el 422 no trae detalle útil
+Archivo    : tests/unit/admin-tickets-api.test.js
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

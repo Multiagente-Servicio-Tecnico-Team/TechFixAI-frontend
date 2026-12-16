@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : authentication client (API mode) > sends POST /auth/login and returns the user without the password
+Archivo    : tests/unit/auth-api.test.js
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

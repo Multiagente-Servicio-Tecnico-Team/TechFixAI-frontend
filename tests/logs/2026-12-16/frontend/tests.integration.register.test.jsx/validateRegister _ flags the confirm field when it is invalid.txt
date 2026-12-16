@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : validateRegister > flags the confirm field when it is invalid
+Archivo    : tests/integration/register.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

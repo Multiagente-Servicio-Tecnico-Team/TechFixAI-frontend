@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : inventario conectado a la API > muestra las instantáneas, el responsable y la marca de historia anterior al corte
+Archivo    : tests/integration/inventory.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.057 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

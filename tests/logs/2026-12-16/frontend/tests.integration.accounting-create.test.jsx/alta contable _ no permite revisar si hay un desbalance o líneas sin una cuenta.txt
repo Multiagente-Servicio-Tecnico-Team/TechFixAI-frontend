@@ -1,0 +1,212 @@
+==============================================================================
+Prueba     : alta contable > no permite revisar si hay un desbalance o líneas sin una cuenta
+Archivo    : tests/integration/accounting-create.test.jsx
+Suite      : frontend (vitest)
+Resultado  : FALLÓ
+Duración   : 2.158 s
+==============================================================================
+
+--- Motivo ---
+Unable to find an element with the text: Selecciona una cuenta del catálogo.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.  Ignored nodes: comments, script, style [36m<body>[39m   [36m<div>[39m     [36m<div[39m       [33mclass[39m=[32m"page accounting-page"[39m     [36m>[39m       [36m<a[39m         [33mclass[39m=[32m"back-link"[39m         [33mhref[39m=[32m"/taller/contabilidad"[39m       [36m>[39m         [36m<svg[39m           [33maria-hidden[39m=[32m"true"[39m           [33mclass[39m=[32m"lucide lucide-arrow-left"[39m           [33mfill[39m=[32m"none"[39m           [33mheight[39m=[32m"16"[39m           [33mstroke[39m=[32m"currentColor"[39m           [33mstroke-linecap[39m=[32m"round"[39m           [33mstroke-linejoin[39m=[32m"round"[39m           [33mstroke-width[39m=[32m"2"[39m           [33mviewBox[39m=[32m"0 0 24 24"[39m           [33mwidth[39m=[32m"16"[39m           [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m         [36m>[39m           [36m<path[39m             [33md[39m=[32m"m12 19-7-7 7-7"[39m           [36m/>[39m           [36m<path[39m             [33md[39m=[32m"M19 12H5"[39m           [36m/>[39m         [36m</svg>[39m         [0m [0m         [36m<svg[39m           [33maria-hidden[39m=[32m"true"[39m           [33mclass[39m=[32m"lucide lucide-arrow-left"[39m           [33mfill[39m=[32m"none"[39m           [33mheight[39m=[32m"15"[39m           [33mstroke[39m=[32m"currentColor"[39m           [33mstroke-linecap[39m=[32m"round"[39m           [33mstroke-linejoin[39m=[32m"round"[39m           [33mstroke-width[39m=[32m"2"[39m           [33mviewBox[39m=[32m"0 0 24 24"[39m           [33mwidth[39m=[32m"15"[39m           [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m         [36m>[39m           [36m<path[39m             [33md[39m=[32m"m12 19-7-7 7-7"[39m           [36m/>[39m           [36m<path[39m             [33md[39m=[32m"M19 12H5"[39m           [36m/>[39m         [36m</svg>[39m         [0m Contabilidad[0m       [36m</a>[39m       [36m<div[39m         [33mclass[39m=[32m"page-head"[39m       [36m>[39m         [36m<div>[39m           [36m<p[39m             [33mclass[39m=[32m"kicker"[39m           [36m>[39m             [0mREGISTRO INTERNO · PEN[0m           [36m</p>[39m           [36m<h1[39m             [33mclass[39m=[32m"title"[39m           [36m>[39m             [0mNuevo asiento[0m           [36m</h1>[39m         [36m</div>[39m       [36m</div>[39m       [36m<p[39m         [33mclass[39m=[32m"muted"[39m       [36m>[39m         [0mAl registrarlo quedará confirmado. No podrás editarlo ni eliminarlo; una corrección se registra mediante una reversión.[0m       [36m</p>[39m       [36m<form[39m         [33maria-busy[39m=[32m"false"[39m         [33mclass[39m=[32m"accounting-form"[39m         [33mnovalidate[39m=[32m""[39m       [36m>[39m         [36m<section[39m           [33mclass[39m=[32m"jobtag accounting-section"[39m         [36m>[39m           [36m<h2[39m             [33mclass[39m=[32m"subtitle"[39m           [36m>[39m             [0mDatos del asiento[0m           [36m</h2>[39m           [36m<div[39m             [33mclass[39m=[32m"grid-2"[39m           [36m>[39m             [36m<div[39m               [33mclass[39m=[32m"field "[39m             [36m>[39m               [36m<div[39m                 [33mclass[39m=[32m"field__top"[39m               [36m>[39m                 [36m<label[39m                   [33mclass[39m=[32m"field__label"[39m                   [33mfor[39m=[32m"operation-date"[39m                 [36m>[39m                   [0mFecha de operación[0m                   [36m<span[39m                     [33mclass[39m=[32m"field__req"[39m                   [36m>[39m                     [0m *[0m                     [36m<span[39m                       [33mclass[39m=[32m"vh"[39m                     [36m>[39m                       [0m (obligatorio)[0m                     [36m</span>[39m                   [36m</span>[39m                 [36m</label>[39m               [36m</div>[39m               [36m<input[39m                 [33mclass[39m=[32m"input"[39m                 [33mid[39m=[32m"operation-date"[39m                 [33mtype[39m=[32m"date"[39m                 [33mvalue[39m=[32m"2026-12-16"[39m               [36m/>[39m             [36m</div>[39m             [36m<div[39m               [33mclass[39m=[32m"field "[39m             [36m>[39m               [36m<div[39m                 [33mclass[39m=[32m"field__top"[39m               [36m>[39m                 [36m<label[39m                   [33mclass[39m=[32m"field__label"[39m                   [33mfor[39m=[32m"accounting-plan"[39m                 [36m>[39m                   [0mPlan contable[0m                   [36m<span[39m                     [33mclass[39m=[32m"field__req"[39m                   [36m>[39m                     [0m *[0m                     [36m<span[39m                       [33mclass[39m=[32m"vh"[39m                     [36m>[39m                       [0m (obligatorio)[0m                     [36m</span>[39m                   [36m</span>[39m                 [36m</label>[39m               [36m</div>[39m               [36m<select[39m                 [33mclass[39m=[32m"input"[39m                 [33mid[39m=[32m"accounting-plan"[39m               [36m>[39m                 [36m<option[39m                   [33mvalue[39m=[32m""[39m                 [36m>[39m                   [0mSelecciona un plan[0m                 [36m</option>[39m                 [36m<option[39m                   [33mvalue[39m=[32m"1"[39m                 [36m>[39m                   [0mPCGE Perú[0m                   [0m (predeterminado)[0m                 [36m</option>[39m               [36m</select>[39m             [36m</div>[39m             [36m<div[39m               [33mclass[39m=[32m"field "[39m             [36m>[39m               [36m<div[39m                 [33mclass[39m=[32m"field__top"[39m               [36m>[39m                 [36m<label[39m                   [33mclass[39m=[32m"field__label"[39m                   [33mfor[39m=[32m"accounting-category"[39m                 [36m>[39m                   [0mCategoría[0m                   [36m<span[39m                     [33mclass[39m=[32m"field__req"[39m                   [36m>[39m                     [0m *[0m                     [36m<span[39m                       [33mclass[39m=[32m"vh"[39m                     [36m>[39m                       [0m (obligatorio)[0m                     [36m</span>[39m                   [36m</span>[39m                 [36m</label>[39m               [36m</div>[39m               [36m<select[39m                 [33mclass[39m=[32m"input"[39m                 [33mid[39m=[32m"accounting-category"[39m               [36m>...
+
+--- Detalle ---
+TestingLibraryElementError: Unable to find an element with the text: Selecciona una cuenta del catálogo.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="page accounting-page"
+    >
+      <a
+        class="back-link"
+        href="/taller/contabilidad"
+      >
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-arrow-left"
+          fill="none"
+          height="16"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="16"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="m12 19-7-7 7-7"
+          />
+          <path
+            d="M19 12H5"
+          />
+        </svg>
+         
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-arrow-left"
+          fill="none"
+          height="15"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="15"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="m12 19-7-7 7-7"
+          />
+          <path
+            d="M19 12H5"
+          />
+        </svg>
+         Contabilidad
+      </a>
+      <div
+        class="page-head"
+      >
+        <div>
+          <p
+            class="kicker"
+          >
+            REGISTRO INTERNO · PEN
+          </p>
+          <h1
+            class="title"
+          >
+            Nuevo asiento
+          </h1>
+        </div>
+      </div>
+      <p
+        class="muted"
+      >
+        Al registrarlo quedará confirmado. No podrás editarlo ni eliminarlo; una corrección se registra mediante una reversión.
+      </p>
+      <form
+        aria-busy="false"
+        class="accounting-form"
+        novalidate=""
+      >
+        <section
+          class="jobtag accounting-section"
+        >
+          <h2
+            class="subtitle"
+          >
+            Datos del asiento
+          </h2>
+          <div
+            class="grid-2"
+          >
+            <div
+              class="field "
+            >
+              <div
+                class="field__top"
+              >
+                <label
+                  class="field__label"
+                  for="operation-date"
+                >
+                  Fecha de operación
+                  <span
+                    class="field__req"
+                  >
+                     *
+                    <span
+                      class="vh"
+                    >
+                       (obligatorio)
+                    </span>
+                  </span>
+                </label>
+              </div>
+              <input
+                class="input"
+                id="operation-date"
+                type="date"
+                value="2026-12-16"
+              />
+            </div>
+            <div
+              class="field "
+            >
+              <div
+                class="field__top"
+              >
+                <label
+                  class="field__label"
+                  for="accounting-plan"
+                >
+                  Plan contable
+                  <span
+                    class="field__req"
+                  >
+                     *
+                    <span
+                      class="vh"
+                    >
+                       (obligatorio)
+                    </span>
+                  </span>
+                </label>
+              </div>
+              <select
+                class="input"
+                id="accounting-plan"
+              >
+                <option
+                  value=""
+                >
+                  Selecciona un plan
+                </option>
+                <option
+                  value="1"
+                >
+                  PCGE Perú
+                   (predeterminado)
+                </option>
+              </select>
+            </div>
+            <div
+              class="field "
+            >
+              <div
+                class="field__top"
+              >
+                <label
+                  class="field__label"
+                  for="accounting-category"
+                >
+                  Categoría
+                  <span
+                    class="field__req"
+                  >
+                     *
+                    <span
+                      class="vh"
+                    >
+                       (obligatorio)
+                    </span>
+                  </span>
+                </label>
+              </div>
+              <select
+                class="input"
+                id="accounting-category"
+              >...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/integration/accounting-create.test.jsx:96:19
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

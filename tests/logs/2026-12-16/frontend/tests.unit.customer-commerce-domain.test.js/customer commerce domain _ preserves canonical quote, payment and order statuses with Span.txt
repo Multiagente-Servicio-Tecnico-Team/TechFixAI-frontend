@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : customer commerce domain > preserves canonical quote, payment and order statuses with Spanish labels
+Archivo    : tests/unit/customer-commerce-domain.test.js
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.002 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

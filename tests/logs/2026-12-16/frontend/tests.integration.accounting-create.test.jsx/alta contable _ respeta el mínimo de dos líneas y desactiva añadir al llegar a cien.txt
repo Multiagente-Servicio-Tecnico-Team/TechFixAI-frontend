@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : alta contable > respeta el mínimo de dos líneas y desactiva añadir al llegar a cien
+Archivo    : tests/integration/accounting-create.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 1.562 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

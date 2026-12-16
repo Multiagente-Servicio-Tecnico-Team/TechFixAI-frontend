@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : pantalla Comparar arquitecturas > muestra los pasos de cada arquitectura y al final la tabla con la más rápida
+Archivo    : tests/integration/compare-architectures.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.528 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

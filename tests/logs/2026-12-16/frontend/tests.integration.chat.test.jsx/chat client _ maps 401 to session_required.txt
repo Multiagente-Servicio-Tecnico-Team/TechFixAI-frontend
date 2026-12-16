@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : chat client > maps 401 to session_required
+Archivo    : tests/integration/chat.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.003 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

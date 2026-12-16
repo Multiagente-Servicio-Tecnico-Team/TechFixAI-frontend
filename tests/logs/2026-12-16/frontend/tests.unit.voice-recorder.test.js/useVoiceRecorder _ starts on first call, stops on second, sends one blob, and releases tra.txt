@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : useVoiceRecorder > starts on first call, stops on second, sends one blob, and releases tracks
+Archivo    : tests/unit/voice-recorder.test.js
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.039 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

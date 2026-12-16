@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : reversión contable > confirma y presenta la reversión recibida, vinculada al original
+Archivo    : tests/integration/accounting-reversal.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.829 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

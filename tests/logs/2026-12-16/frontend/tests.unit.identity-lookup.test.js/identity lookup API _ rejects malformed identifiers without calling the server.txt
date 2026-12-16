@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : identity lookup API > rejects malformed identifiers without calling the server
+Archivo    : tests/unit/identity-lookup.test.js
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.004 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

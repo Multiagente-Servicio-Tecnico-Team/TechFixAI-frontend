@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : connected assistant > allows retrying after a temporary error
+Archivo    : tests/integration/chat.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.700 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

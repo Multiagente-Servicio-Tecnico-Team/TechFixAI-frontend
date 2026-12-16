@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : arquitectura del frontend > el dominio no usa React ni el navegador
+Archivo    : tests/unit/architecture.test.js
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.006 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

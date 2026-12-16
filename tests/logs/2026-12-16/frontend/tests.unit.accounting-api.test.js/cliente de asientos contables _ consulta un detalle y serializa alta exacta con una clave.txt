@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : cliente de asientos contables > consulta un detalle y serializa alta exacta con una clave idempotente
+Archivo    : tests/unit/accounting-api.test.js
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

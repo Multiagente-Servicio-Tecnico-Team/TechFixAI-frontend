@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : purchasesApi · proveedores > informa 404 si el proveedor no existe
+Archivo    : tests/unit/purchases-api.test.js
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.000 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

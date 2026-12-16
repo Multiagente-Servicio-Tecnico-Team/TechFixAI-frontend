@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : portal commerce > shows a recoverable profile message without switching to demo tickets
+Archivo    : tests/integration/portal-commerce.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.160 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

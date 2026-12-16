@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : detalle contable > muestra 404 de forma recuperable y ofrece volver al listado
+Archivo    : tests/integration/accounting-detail.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.029 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

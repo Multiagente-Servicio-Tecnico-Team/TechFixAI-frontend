@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : categorías y respuestas estrictas de la API > rechaza una respuesta de categorías con valores que no son texto
+Archivo    : tests/unit/inventory.test.js
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.000 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : customer quotes > shows confirmed payment and sales to the customer without payment controls
+Archivo    : tests/integration/customer-quotes.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.029 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : customer commerce domain > keeps all ticket quotes when the plural contract is present
+Archivo    : tests/unit/customer-commerce-domain.test.js
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

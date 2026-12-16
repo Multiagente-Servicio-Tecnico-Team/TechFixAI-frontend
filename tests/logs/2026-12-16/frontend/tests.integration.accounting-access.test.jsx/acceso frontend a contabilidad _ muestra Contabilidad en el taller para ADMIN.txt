@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : acceso frontend a contabilidad > muestra Contabilidad en el taller para ADMIN
+Archivo    : tests/integration/accounting-access.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.551 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

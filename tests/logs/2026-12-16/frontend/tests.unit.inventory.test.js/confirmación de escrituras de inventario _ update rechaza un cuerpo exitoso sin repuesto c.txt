@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : confirmación de escrituras de inventario > update rechaza un cuerpo exitoso sin repuesto confirmado
+Archivo    : tests/unit/inventory.test.js
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.000 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

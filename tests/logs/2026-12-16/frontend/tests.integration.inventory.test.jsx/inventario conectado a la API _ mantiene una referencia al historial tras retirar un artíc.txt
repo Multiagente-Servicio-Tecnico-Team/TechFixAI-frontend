@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : inventario conectado a la API > mantiene una referencia al historial tras retirar un artículo conectado
+Archivo    : tests/integration/inventory.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.169 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

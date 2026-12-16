@@ -1,0 +1,13 @@
+==============================================================================
+Prueba     : Field con error de validación > muestra el error debajo del control
+Archivo    : tests/unit/field-validation.test.jsx
+Suite      : frontend (vitest)
+Resultado  : APROBADA
+Duración   : 0.079 s
+==============================================================================
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

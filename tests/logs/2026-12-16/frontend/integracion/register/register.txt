@@ -1,0 +1,1428 @@
+Archivo de pruebas : tests/integration/register.test.jsx
+Tipo               : integracion
+Comando            : npx vitest run tests/integration/register.test.jsx --reporter=verbose
+Código de salida   : 1 (hay fallas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/integration/register.test.jsx > validateRegister > accepts a complete form
+ ✓ tests/integration/register.test.jsx > validateRegister > flags the password field when it is invalid
+ ✓ tests/integration/register.test.jsx > validateRegister > flags the password field when it is invalid
+ ✓ tests/integration/register.test.jsx > validateRegister > flags the confirm field when it is invalid
+ ✓ tests/integration/register.test.jsx > validateRegister > flags the phone field when it is invalid
+ ✓ tests/integration/register.test.jsx > validateRegister > flags the email field when it is invalid
+ ✓ tests/integration/register.test.jsx > validateRegister > flags the terms field when it is invalid
+ × tests/integration/register.test.jsx > sign-up screen > shows errors and does not call the API when the form is empty
+   → Unable to find an element with the text: Ingresa tu nombre y apellido.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="auth auth--wide"
+    >
+      <div
+        class="auth__intro"
+      >
+        <h1
+          class="auth__title"
+        >
+          Crear Cuenta de Cliente
+        </h1>
+        <p
+          class="auth__lead"
+        >
+          Únete a TechFix.AI para registrar tus dispositivos, solicitar triage inteligente y gestionar garantías en tiempo real.
+        </p>
+        <p
+          class="auth__links"
+        >
+          ¿Ya tienes una cuenta registrada? 
+          <a
+            class="link"
+            href="/portal/acceso"
+          >
+            Inicia sesión aquí
+          </a>
+        </p>
+      </div>
+      <div
+        class="jobtag jobtag--lg"
+      >
+        <form
+          aria-busy="false"
+          class="form"
+          novalidate=""
+        >
+          <div
+            class="reg-grid"
+          >
+            <div
+              class="reg-grid__col"
+            >
+              <div
+                class="field "
+              >
+                <div
+                  class="field__top"
+                >
+                  <label
+                    class="field__label"
+                    for="name"
+                  >
+                    Nombre y Apellido
+                    <span
+                      class="field__req"
+                    >
+                       *
+                      <span
+                        class="vh"
+                      >
+                         (obligatorio)
+                      </span>
+                    </span>
+                  </label>
+                </div>
+                <div
+                  class="input-wrap"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-contact input-wrap__icon"
+                    fill="none"
+                    height="18"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M16 2v2"
+                    />
+                    <path
+                      d="M7 22v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"
+                    />
+                    <path
+                      d="M8 2v2"
+                    />
+                    <circle
+                      cx="12"
+                      cy="11"
+                      r="3"
+                    />
+                    <rect
+                      height="18"
+                      rx="2"
+                      width="18"
+                      x="3"
+                      y="4"
+                    />
+                  </svg>
+                  <input
+                    aria-invalid="true"
+                    autocomplete="name"
+                    class="input input--icon"
+                    id="name"
+                    maxlength="100"
+                    placeholder="Martín Gómez"
+                    value=""
+                  />
+                </div>
+                <p
+                  class="field__error"
+                  id="name-error"
+                  role="alert"
+                >
+                  Ingresa tu nombre y apellido (máximo 100 caracteres).
+                </p>
+              </div>
+              <div
+                class="field "
+              >
+                <div
+                  class="field__top"
+                >
+                  <label
+                    class="field__label"
+                    for="reg-email"
+                  >
+                    Correo Electrónico
+                    <span
+                      class="field__req"
+                    >
+                       *
+                      <span
+                        class="vh"
+                      >
+                         (obligatorio)
+                      </span>
+                    </span>
+                  </label>
+                </div>
+                <div
+                  class="input-wrap"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-mail input-wrap__icon"
+                    fill="none"
+                    height="18"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="16...
+ × tests/integration/register.test.jsx > sign-up screen > updates the password requirements list
+   → Unable to find a label with the text of: Contraseña
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="auth auth--wide"
+    >
+      <div
+        class="auth__intro"
+      >
+        <h1
+          class="auth__title"
+        >
+          Crear Cuenta de Cliente
+        </h1>
+        <p
+          class="auth__lead"
+        >
+          Únete a TechFix.AI para registrar tus dispositivos, solicitar triage inteligente y gestionar garantías en tiempo real.
+        </p>
+        <p
+          class="auth__links"
+        >
+          ¿Ya tienes una cuenta registrada? 
+          <a
+            class="link"
+            href="/portal/acceso"
+          >
+            Inicia sesión aquí
+          </a>
+        </p>
+      </div>
+      <div
+        class="jobtag jobtag--lg"
+      >
+        <form
+          aria-busy="false"
+          class="form"
+          novalidate=""
+        >
+          <div
+            class="reg-grid"
+          >
+            <div
+              class="reg-grid__col"
+            >
+              <div
+                class="field "
+              >
+                <div
+                  class="field__top"
+                >
+                  <label
+                    class="field__label"
+                    for="name"
+                  >
+                    Nombre y Apellido
+                    <span
+                      class="field__req"
+                    >
+                       *
+                      <span
+                        class="vh"
+                      >
+                         (obligatorio)
+                      </span>
+                    </span>
+                  </label>
+                </div>
+                <div
+                  class="input-wrap"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-contact input-wrap__icon"
+                    fill="none"
+                    height="18"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M16 2v2"
+                    />
+                    <path
+                      d="M7 22v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"
+                    />
+                    <path
+                      d="M8 2v2"
+                    />
+                    <circle
+                      cx="12"
+                      cy="11"
+                      r="3"
+                    />
+                    <rect
+                      height="18"
+                      rx="2"
+                      width="18"
+                      x="3"
+                      y="4"
+                    />
+                  </svg>
+                  <input
+                    autocomplete="name"
+                    class="input input--icon"
+                    id="name"
+                    maxlength="100"
+                    placeholder="Martín Gómez"
+                    value=""
+                  />
+                </div>
+              </div>
+              <div
+                class="field "
+              >
+                <div
+                  class="field__top"
+                >
+                  <label
+                    class="field__label"
+                    for="reg-email"
+                  >
+                    Correo Electrónico
+                    <span
+                      class="field__req"
+                    >
+                       *
+                      <span
+                        class="vh"
+                      >
+                         (obligatorio)
+                      </span>
+                    </span>
+                  </label>
+                </div>
+                <div
+                  class="input-wrap"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-mail input-wrap__icon"
+                    fill="none"
+                    height="18"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="16"
+                      rx="2"
+                      width="20"
+                      x="2"
+                      y="4"
+                    />
+                    <path
+                      d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"
+                    />[3...
+ × tests/integration/register.test.jsx > sign-up screen > signs up with an E.164 phone, opens the session and does not store the password
+   → Unable to find a label with the text of: Nombre y Apellido
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="auth auth--wide"
+    >
+      <div
+        class="auth__intro"
+      >
+        <h1
+          class="auth__title"
+        >
+          Crear Cuenta de Cliente
+        </h1>
+        <p
+          class="auth__lead"
+        >
+          Únete a TechFix.AI para registrar tus dispositivos, solicitar triage inteligente y gestionar garantías en tiempo real.
+        </p>
+        <p
+          class="auth__links"
+        >
+          ¿Ya tienes una cuenta registrada? 
+          <a
+            class="link"
+            href="/portal/acceso"
+          >
+            Inicia sesión aquí
+          </a>
+        </p>
+      </div>
+      <div
+        class="jobtag jobtag--lg"
+      >
+        <form
+          aria-busy="false"
+          class="form"
+          novalidate=""
+        >
+          <div
+            class="reg-grid"
+          >
+            <div
+              class="reg-grid__col"
+            >
+              <div
+                class="field "
+              >
+                <div
+                  class="field__top"
+                >
+                  <label
+                    class="field__label"
+                    for="name"
+                  >
+                    Nombre y Apellido
+                    <span
+                      class="field__req"
+                    >
+                       *
+                      <span
+                        class="vh"
+                      >
+                         (obligatorio)
+                      </span>
+                    </span>
+                  </label>
+                </div>
+                <div
+                  class="input-wrap"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-contact input-wrap__icon"
+                    fill="none"
+                    height="18"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M16 2v2"
+                    />
+                    <path
+                      d="M7 22v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"
+                    />
+                    <path
+                      d="M8 2v2"
+                    />
+                    <circle
+                      cx="12"
+                      cy="11"
+                      r="3"
+                    />
+                    <rect
+                      height="18"
+                      rx="2"
+                      width="18"
+                      x="3"
+                      y="4"
+                    />
+                  </svg>
+                  <input
+                    autocomplete="name"
+                    class="input input--icon"
+                    id="name"
+                    maxlength="100"
+                    placeholder="Martín Gómez"
+                    value=""
+                  />
+                </div>
+              </div>
+              <div
+                class="field "
+              >
+                <div
+                  class="field__top"
+                >
+                  <label
+                    class="field__label"
+                    for="reg-email"
+                  >
+                    Correo Electrónico
+                    <span
+                      class="field__req"
+                    >
+                       *
+                      <span
+                        class="vh"
+                      >
+                         (obligatorio)
+                      </span>
+                    </span>
+                  </label>
+                </div>
+                <div
+                  class="input-wrap"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-mail input-wrap__icon"
+                    fill="none"
+                    height="18"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="16"
+                      rx="2"
+                      width="20"
+                      x="2"
+                      y="4"
+                    />
+                    <path
+                      d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"
+                    />[3...
+ × tests/integration/register.test.jsx > sign-up screen > shows the duplicate email error on the matching field
+   → Unable to find a label with the text of: Nombre y Apellido
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="auth auth--wide"
+    >
+      <div
+        class="auth__intro"
+      >
+        <h1
+          class="auth__title"
+        >
+          Crear Cuenta de Cliente
+        </h1>
+        <p
+          class="auth__lead"
+        >
+          Únete a TechFix.AI para registrar tus dispositivos, solicitar triage inteligente y gestionar garantías en tiempo real.
+        </p>
+        <p
+          class="auth__links"
+        >
+          ¿Ya tienes una cuenta registrada? 
+          <a
+            class="link"
+            href="/portal/acceso"
+          >
+            Inicia sesión aquí
+          </a>
+        </p>
+      </div>
+      <div
+        class="jobtag jobtag--lg"
+      >
+        <form
+          aria-busy="false"
+          class="form"
+          novalidate=""
+        >
+          <div
+            class="reg-grid"
+          >
+            <div
+              class="reg-grid__col"
+            >
+              <div
+                class="field "
+              >
+                <div
+                  class="field__top"
+                >
+                  <label
+                    class="field__label"
+                    for="name"
+                  >
+                    Nombre y Apellido
+                    <span
+                      class="field__req"
+                    >
+                       *
+                      <span
+                        class="vh"
+                      >
+                         (obligatorio)
+                      </span>
+                    </span>
+                  </label>
+                </div>
+                <div
+                  class="input-wrap"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-contact input-wrap__icon"
+                    fill="none"
+                    height="18"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M16 2v2"
+                    />
+                    <path
+                      d="M7 22v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"
+                    />
+                    <path
+                      d="M8 2v2"
+                    />
+                    <circle
+                      cx="12"
+                      cy="11"
+                      r="3"
+                    />
+                    <rect
+                      height="18"
+                      rx="2"
+                      width="18"
+                      x="3"
+                      y="4"
+                    />
+                  </svg>
+                  <input
+                    autocomplete="name"
+                    class="input input--icon"
+                    id="name"
+                    maxlength="100"
+                    placeholder="Martín Gómez"
+                    value=""
+                  />
+                </div>
+              </div>
+              <div
+                class="field "
+              >
+                <div
+                  class="field__top"
+                >
+                  <label
+                    class="field__label"
+                    for="reg-email"
+                  >
+                    Correo Electrónico
+                    <span
+                      class="field__req"
+                    >
+                       *
+                      <span
+                        class="vh"
+                      >
+                         (obligatorio)
+                      </span>
+                    </span>
+                  </label>
+                </div>
+                <div
+                  class="input-wrap"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-mail input-wrap__icon"
+                    fill="none"
+                    height="18"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="16"
+                      rx="2"
+                      width="20"
+                      x="2"
+                      y="4"
+                    />
+                    <path
+                      d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"
+                    />[3...
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 7 passed (11)
+   Start at  01:54:47
+   Duration  2.49s (transform 136ms, setup 312ms, collect 395ms, tests 276ms, environment 923ms, prepare 208ms)
+
+
+--- stderr ---
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/register.test.jsx > sign-up screen > shows errors and does not call the API when the form is empty
+TestingLibraryElementError: Unable to find an element with the text: Ingresa tu nombre y apellido.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="auth auth--wide"
+    >
+      <div
+        class="auth__intro"
+      >
+        <h1
+          class="auth__title"
+        >
+          Crear Cuenta de Cliente
+        </h1>
+        <p
+          class="auth__lead"
+        >
+          Únete a TechFix.AI para registrar tus dispositivos, solicitar triage inteligente y gestionar garantías en tiempo real.
+        </p>
+        <p
+          class="auth__links"
+        >
+          ¿Ya tienes una cuenta registrada? 
+          <a
+            class="link"
+            href="/portal/acceso"
+          >
+            Inicia sesión aquí
+          </a>
+        </p>
+      </div>
+      <div
+        class="jobtag jobtag--lg"
+      >
+        <form
+          aria-busy="false"
+          class="form"
+          novalidate=""
+        >
+          <div
+            class="reg-grid"
+          >
+            <div
+              class="reg-grid__col"
+            >
+              <div
+                class="field "
+              >
+                <div
+                  class="field__top"
+                >
+                  <label
+                    class="field__label"
+                    for="name"
+                  >
+                    Nombre y Apellido
+                    <span
+                      class="field__req"
+                    >
+                       *
+                      <span
+                        class="vh"
+                      >
+                         (obligatorio)
+                      </span>
+                    </span>
+                  </label>
+                </div>
+                <div
+                  class="input-wrap"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-contact input-wrap__icon"
+                    fill="none"
+                    height="18"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M16 2v2"
+                    />
+                    <path
+                      d="M7 22v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"
+                    />
+                    <path
+                      d="M8 2v2"
+                    />
+                    <circle
+                      cx="12"
+                      cy="11"
+                      r="3"
+                    />
+                    <rect
+                      height="18"
+                      rx="2"
+                      width="18"
+                      x="3"
+                      y="4"
+                    />
+                  </svg>
+                  <input
+                    aria-invalid="true"
+                    autocomplete="name"
+                    class="input input--icon"
+                    id="name"
+                    maxlength="100"
+                    placeholder="Martín Gómez"
+                    value=""
+                  />
+                </div>
+                <p
+                  class="field__error"
+                  id="name-error"
+                  role="alert"
+                >
+                  Ingresa tu nombre y apellido (máximo 100 caracteres).
+                </p>
+              </div>
+              <div
+                class="field "
+              >
+                <div
+                  class="field__top"
+                >
+                  <label
+                    class="field__label"
+                    for="reg-email"
+                  >
+                    Correo Electrónico
+                    <span
+                      class="field__req"
+                    >
+                       *
+                      <span
+                        class="vh"
+                      >
+                         (obligatorio)
+                      </span>
+                    </span>
+                  </label>
+                </div>
+                <div
+                  class="input-wrap"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-mail input-wrap__icon"
+                    fill="none"
+                    height="18"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="16...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/integration/register.test.jsx:58:19
+     56|     await user.click(screen.getByRole("button", { name: /crear mi cuen…
+     57| 
+     58|     expect(screen.getByText("Ingresa tu nombre y apellido.")).toBeInTh…
+       |                   ^
+     59|     expect(screen.getByText("Debes aceptar los términos para continuar…
+     60|     expect(api.register).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/integration/register.test.jsx > sign-up screen > updates the password requirements list
+TestingLibraryElementError: Unable to find a label with the text of: Contraseña
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="auth auth--wide"
+    >
+      <div
+        class="auth__intro"
+      >
+        <h1
+          class="auth__title"
+        >
+          Crear Cuenta de Cliente
+        </h1>
+        <p
+          class="auth__lead"
+        >
+          Únete a TechFix.AI para registrar tus dispositivos, solicitar triage inteligente y gestionar garantías en tiempo real.
+        </p>
+        <p
+          class="auth__links"
+        >
+          ¿Ya tienes una cuenta registrada? 
+          <a
+            class="link"
+            href="/portal/acceso"
+          >
+            Inicia sesión aquí
+          </a>
+        </p>
+      </div>
+      <div
+        class="jobtag jobtag--lg"
+      >
+        <form
+          aria-busy="false"
+          class="form"
+          novalidate=""
+        >
+          <div
+            class="reg-grid"
+          >
+            <div
+              class="reg-grid__col"
+            >
+              <div
+                class="field "
+              >
+                <div
+                  class="field__top"
+                >
+                  <label
+                    class="field__label"
+                    for="name"
+                  >
+                    Nombre y Apellido
+                    <span
+                      class="field__req"
+                    >
+                       *
+                      <span
+                        class="vh"
+                      >
+                         (obligatorio)
+                      </span>
+                    </span>
+                  </label>
+                </div>
+                <div
+                  class="input-wrap"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-contact input-wrap__icon"
+                    fill="none"
+                    height="18"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M16 2v2"
+                    />
+                    <path
+                      d="M7 22v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"
+                    />
+                    <path
+                      d="M8 2v2"
+                    />
+                    <circle
+                      cx="12"
+                      cy="11"
+                      r="3"
+                    />
+                    <rect
+                      height="18"
+                      rx="2"
+                      width="18"
+                      x="3"
+                      y="4"
+                    />
+                  </svg>
+                  <input
+                    autocomplete="name"
+                    class="input input--icon"
+                    id="name"
+                    maxlength="100"
+                    placeholder="Martín Gómez"
+                    value=""
+                  />
+                </div>
+              </div>
+              <div
+                class="field "
+              >
+                <div
+                  class="field__top"
+                >
+                  <label
+                    class="field__label"
+                    for="reg-email"
+                  >
+                    Correo Electrónico
+                    <span
+                      class="field__req"
+                    >
+                       *
+                      <span
+                        class="vh"
+                      >
+                         (obligatorio)
+                      </span>
+                    </span>
+                  </label>
+                </div>
+                <div
+                  class="input-wrap"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-mail input-wrap__icon"
+                    fill="none"
+                    height="18"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="16"
+                      rx="2"
+                      width="20"
+                      x="2"
+                      y="4"
+                    />
+                    <path
+                      d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"
+                    />[3...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/integration/register.test.jsx:67:28
+     65|     renderRegister({ mode: "api", register: vi.fn() });
+     66| 
+     67|     await user.type(screen.getByLabelText("Contraseña"), "Abc");
+       |                            ^
+     68|     const rules = screen.getByRole("list", { name: /requisitos/i });
+     69|     expect(rules.querySelectorAll("li.is-ok")).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/integration/register.test.jsx > sign-up screen > signs up with an E.164 phone, opens the session and does not store the password
+TestingLibraryElementError: Unable to find a label with the text of: Nombre y Apellido
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="auth auth--wide"
+    >
+      <div
+        class="auth__intro"
+      >
+        <h1
+          class="auth__title"
+        >
+          Crear Cuenta de Cliente
+        </h1>
+        <p
+          class="auth__lead"
+        >
+          Únete a TechFix.AI para registrar tus dispositivos, solicitar triage inteligente y gestionar garantías en tiempo real.
+        </p>
+        <p
+          class="auth__links"
+        >
+          ¿Ya tienes una cuenta registrada? 
+          <a
+            class="link"
+            href="/portal/acceso"
+          >
+            Inicia sesión aquí
+          </a>
+        </p>
+      </div>
+      <div
+        class="jobtag jobtag--lg"
+      >
+        <form
+          aria-busy="false"
+          class="form"
+          novalidate=""
+        >
+          <div
+            class="reg-grid"
+          >
+            <div
+              class="reg-grid__col"
+            >
+              <div
+                class="field "
+              >
+                <div
+                  class="field__top"
+                >
+                  <label
+                    class="field__label"
+                    for="name"
+                  >
+                    Nombre y Apellido
+                    <span
+                      class="field__req"
+                    >
+                       *
+                      <span
+                        class="vh"
+                      >
+                         (obligatorio)
+                      </span>
+                    </span>
+                  </label>
+                </div>
+                <div
+                  class="input-wrap"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-contact input-wrap__icon"
+                    fill="none"
+                    height="18"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M16 2v2"
+                    />
+                    <path
+                      d="M7 22v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"
+                    />
+                    <path
+                      d="M8 2v2"
+                    />
+                    <circle
+                      cx="12"
+                      cy="11"
+                      r="3"
+                    />
+                    <rect
+                      height="18"
+                      rx="2"
+                      width="18"
+                      x="3"
+                      y="4"
+                    />
+                  </svg>
+                  <input
+                    autocomplete="name"
+                    class="input input--icon"
+                    id="name"
+                    maxlength="100"
+                    placeholder="Martín Gómez"
+                    value=""
+                  />
+                </div>
+              </div>
+              <div
+                class="field "
+              >
+                <div
+                  class="field__top"
+                >
+                  <label
+                    class="field__label"
+                    for="reg-email"
+                  >
+                    Correo Electrónico
+                    <span
+                      class="field__req"
+                    >
+                       *
+                      <span
+                        class="vh"
+                      >
+                         (obligatorio)
+                      </span>
+                    </span>
+                  </label>
+                </div>
+                <div
+                  class="input-wrap"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-mail input-wrap__icon"
+                    fill="none"
+                    height="18"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="16"
+                      rx="2"
+                      width="20"
+                      x="2"
+                      y="4"
+                    />
+                    <path
+                      d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"
+                    />[3...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ fillValid tests/integration/register.test.jsx:23:26
+     21| 
+     22| async function fillValid(user) {
+     23|   await user.type(screen.getByLabelText("Nombre y Apellido"), "Martín …
+       |                          ^
+     24|   await user.type(screen.getByLabelText("Correo Electrónico"), "martin…
+     25|   await user.type(screen.getByLabelText("Teléfono Móvil"), "987 654 32…
+ ❯ tests/integration/register.test.jsx:80:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/integration/register.test.jsx > sign-up screen > shows the duplicate email error on the matching field
+TestingLibraryElementError: Unable to find a label with the text of: Nombre y Apellido
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="auth auth--wide"
+    >
+      <div
+        class="auth__intro"
+      >
+        <h1
+          class="auth__title"
+        >
+          Crear Cuenta de Cliente
+        </h1>
+        <p
+          class="auth__lead"
+        >
+          Únete a TechFix.AI para registrar tus dispositivos, solicitar triage inteligente y gestionar garantías en tiempo real.
+        </p>
+        <p
+          class="auth__links"
+        >
+          ¿Ya tienes una cuenta registrada? 
+          <a
+            class="link"
+            href="/portal/acceso"
+          >
+            Inicia sesión aquí
+          </a>
+        </p>
+      </div>
+      <div
+        class="jobtag jobtag--lg"
+      >
+        <form
+          aria-busy="false"
+          class="form"
+          novalidate=""
+        >
+          <div
+            class="reg-grid"
+          >
+            <div
+              class="reg-grid__col"
+            >
+              <div
+                class="field "
+              >
+                <div
+                  class="field__top"
+                >
+                  <label
+                    class="field__label"
+                    for="name"
+                  >
+                    Nombre y Apellido
+                    <span
+                      class="field__req"
+                    >
+                       *
+                      <span
+                        class="vh"
+                      >
+                         (obligatorio)
+                      </span>
+                    </span>
+                  </label>
+                </div>
+                <div
+                  class="input-wrap"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-contact input-wrap__icon"
+                    fill="none"
+                    height="18"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M16 2v2"
+                    />
+                    <path
+                      d="M7 22v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"
+                    />
+                    <path
+                      d="M8 2v2"
+                    />
+                    <circle
+                      cx="12"
+                      cy="11"
+                      r="3"
+                    />
+                    <rect
+                      height="18"
+                      rx="2"
+                      width="18"
+                      x="3"
+                      y="4"
+                    />
+                  </svg>
+                  <input
+                    autocomplete="name"
+                    class="input input--icon"
+                    id="name"
+                    maxlength="100"
+                    placeholder="Martín Gómez"
+                    value=""
+                  />
+                </div>
+              </div>
+              <div
+                class="field "
+              >
+                <div
+                  class="field__top"
+                >
+                  <label
+                    class="field__label"
+                    for="reg-email"
+                  >
+                    Correo Electrónico
+                    <span
+                      class="field__req"
+                    >
+                       *
+                      <span
+                        class="vh"
+                      >
+                         (obligatorio)
+                      </span>
+                    </span>
+                  </label>
+                </div>
+                <div
+                  class="input-wrap"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-mail input-wrap__icon"
+                    fill="none"
+                    height="18"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      height="16"
+                      rx="2"
+                      width="20"
+                      x="2"
+                      y="4"
+                    />
+                    <path
+                      d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"
+                    />[3...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ fillValid tests/integration/register.test.jsx:23:26
+     21| 
+     22| async function fillValid(user) {
+     23|   await user.type(screen.getByLabelText("Nombre y Apellido"), "Martín …
+       |                          ^
+     24|   await user.type(screen.getByLabelText("Correo Electrónico"), "martin…
+     25|   await user.type(screen.getByLabelText("Teléfono Móvil"), "987 654 32…
+ ❯ tests/integration/register.test.jsx:104:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯

@@ -1,0 +1,21 @@
+Archivo de pruebas : tests/unit/commerce-api.test.js
+Tipo               : unitarias
+Comando            : npx vitest run tests/unit/commerce-api.test.js --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/unit/commerce-api.test.js > commercial API > loads portal resources with cookie credentials and no customer identifier
+ ✓ tests/unit/commerce-api.test.js > commercial API > strips ownership and contact overrides from a portal ticket request
+ ✓ tests/unit/commerce-api.test.js > commercial API > accepts a quote with idempotency header and does not change payment state
+ ✓ tests/unit/commerce-api.test.js > commercial API > uses numeric inventory IDs when creating a direct sale quote
+ ✓ tests/unit/commerce-api.test.js > commercial API > returns the backend sale after an idempotent payment confirmation
+ ✓ tests/unit/commerce-api.test.js > commercial API > does not turn a missing commercial profile into an account ID fallback
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  01:55:43
+   Duration  2.01s (transform 70ms, setup 302ms, collect 69ms, tests 8ms, environment 996ms, prepare 237ms)

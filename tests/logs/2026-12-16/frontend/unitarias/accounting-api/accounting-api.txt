@@ -1,0 +1,27 @@
+Archivo de pruebas : tests/unit/accounting-api.test.js
+Tipo               : unitarias
+Comando            : npx vitest run tests/unit/accounting-api.test.js --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/unit/accounting-api.test.js > cliente de asientos contables > se desactiva sin URL en desarrollo y no usa datos de demostración
+ ✓ tests/unit/accounting-api.test.js > cliente de asientos contables > consulta categorías y listado con parámetros, cookie y misma base URL
+ ✓ tests/unit/accounting-api.test.js > cliente de asientos contables > consulta un detalle y serializa alta exacta con una clave idempotente
+ ✓ tests/unit/accounting-api.test.js > cliente de asientos contables > reproduce la operación con la misma UUID y devuelve la respuesta replay del servidor
+ ✓ tests/unit/accounting-api.test.js > cliente de asientos contables > envía reversión y conserva una base de same-origin en producción
+ ✓ tests/unit/accounting-api.test.js > cliente de asientos contables > mapea HTTP 401 a un error seguro
+ ✓ tests/unit/accounting-api.test.js > cliente de asientos contables > mapea HTTP 403 a un error seguro
+ ✓ tests/unit/accounting-api.test.js > cliente de asientos contables > mapea HTTP 404 a un error seguro
+ ✓ tests/unit/accounting-api.test.js > cliente de asientos contables > mapea HTTP 409 a un error seguro
+ ✓ tests/unit/accounting-api.test.js > cliente de asientos contables > mapea HTTP 422 a un error seguro
+ ✓ tests/unit/accounting-api.test.js > cliente de asientos contables > mapea HTTP 503 a un error seguro
+ ✓ tests/unit/accounting-api.test.js > cliente de asientos contables > mapea fallo de red a error seguro
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  01:55:16
+   Duration  1.96s (transform 67ms, setup 291ms, collect 58ms, tests 13ms, environment 932ms, prepare 202ms)

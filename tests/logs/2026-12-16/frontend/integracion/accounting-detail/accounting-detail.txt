@@ -1,0 +1,17 @@
+Archivo de pruebas : tests/integration/accounting-detail.test.jsx
+Tipo               : integracion
+Comando            : npx vitest run tests/integration/accounting-detail.test.jsx --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/integration/accounting-detail.test.jsx > detalle contable > presenta resumen, líneas ordenadas, responsable, historial y acción permitida
+ ✓ tests/integration/accounting-detail.test.jsx > detalle contable > muestra 404 de forma recuperable y ofrece volver al listado
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  01:52:45
+   Duration  2.11s (transform 133ms, setup 292ms, collect 268ms, tests 162ms, environment 922ms, prepare 140ms)

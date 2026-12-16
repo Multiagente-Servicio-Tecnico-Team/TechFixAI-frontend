@@ -1,0 +1,17 @@
+Archivo de pruebas : tests/integration/accounting-list.test.jsx
+Tipo               : integracion
+Comando            : npx vitest run tests/integration/accounting-list.test.jsx --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/integration/accounting-list.test.jsx > listado contable > lista resumen, total y acceso al detalle con 50 resultados por página
+ ✓ tests/integration/accounting-list.test.jsx > listado contable > envía filtros y permite limpiarlos; muestra error y reintenta 351ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  01:52:49
+   Duration  2.53s (transform 127ms, setup 285ms, collect 348ms, tests 512ms, environment 893ms, prepare 140ms)

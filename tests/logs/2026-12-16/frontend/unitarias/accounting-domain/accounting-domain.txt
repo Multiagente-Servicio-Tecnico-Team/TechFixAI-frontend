@@ -1,0 +1,26 @@
+Archivo de pruebas : tests/unit/accounting-domain.test.js
+Tipo               : unitarias
+Comando            : npx vitest run tests/unit/accounting-domain.test.js --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/unit/accounting-domain.test.js > montos contables exactos > parsea entradas hasta NUMERIC(14,2) sin perder céntimos
+ ✓ tests/unit/accounting-domain.test.js > montos contables exactos > rechaza importe fuera del formato o rango: 
+ ✓ tests/unit/accounting-domain.test.js > montos contables exactos > rechaza importe fuera del formato o rango: -1.00
+ ✓ tests/unit/accounting-domain.test.js > montos contables exactos > rechaza importe fuera del formato o rango: 01.00
+ ✓ tests/unit/accounting-domain.test.js > montos contables exactos > rechaza importe fuera del formato o rango: 1.234
+ ✓ tests/unit/accounting-domain.test.js > montos contables exactos > rechaza importe fuera del formato o rango: 1000000000000.00
+ ✓ tests/unit/accounting-domain.test.js > montos contables exactos > rechaza importe fuera del formato o rango: abc
+ ✓ tests/unit/accounting-domain.test.js > montos contables exactos > formatea soles conservando exactitud y separadores
+ ✓ tests/unit/accounting-domain.test.js > montos contables exactos > suma las líneas exactamente e identifica una línea inválida o desbalanceada
+ ✓ tests/unit/accounting-domain.test.js > reglas del asiento > acepta un asiento balanceado de dos o más líneas
+ ✓ tests/unit/accounting-domain.test.js > reglas del asiento > aplica longitudes y cantidad de líneas del contrato
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  01:55:20
+   Duration  1.95s (transform 52ms, setup 297ms, collect 33ms, tests 23ms, environment 996ms, prepare 214ms)

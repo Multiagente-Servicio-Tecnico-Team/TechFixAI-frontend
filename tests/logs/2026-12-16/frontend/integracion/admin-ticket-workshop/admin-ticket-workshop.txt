@@ -1,0 +1,18 @@
+Archivo de pruebas : tests/integration/admin-ticket-workshop.test.jsx
+Tipo               : integracion
+Comando            : npx vitest run tests/integration/admin-ticket-workshop.test.jsx --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/integration/admin-ticket-workshop.test.jsx > tablero administrativo conectado > recorre las páginas completas, traduce datos, filtra y actualiza por PATCH 1401ms
+ ✓ tests/integration/admin-ticket-workshop.test.jsx > tablero administrativo conectado > exporta el conjunto completo que supera el límite de una página
+ ✓ tests/integration/admin-ticket-workshop.test.jsx > tablero administrativo conectado > muestra reintento ante error y no cae a datos demo
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  01:53:26
+   Duration  3.53s (transform 105ms, setup 289ms, collect 331ms, tests 1.59s, environment 849ms, prepare 140ms)

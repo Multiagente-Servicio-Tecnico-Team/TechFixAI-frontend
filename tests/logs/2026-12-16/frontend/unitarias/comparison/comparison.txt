@@ -1,0 +1,21 @@
+Archivo de pruebas : tests/unit/comparison.test.js
+Tipo               : unitarias
+Comando            : npx vitest run tests/unit/comparison.test.js --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/unit/comparison.test.js > estado de la comparación de arquitecturas > agrega cada paso a la columna de su patrón y guarda la respuesta y las métricas
+ ✓ tests/unit/comparison.test.js > estado de la comparación de arquitecturas > marca errores y tiempos agotados sin afectar a las otras columnas
+ ✓ tests/unit/comparison.test.js > estado de la comparación de arquitecturas > al terminar guarda los ganadores y arma la tabla resumen
+ ✓ tests/unit/comparison.test.js > estado de la comparación de arquitecturas > detener marca como detenidas solo las columnas que seguían en curso
+ ✓ tests/unit/comparison.test.js > estado de la comparación de arquitecturas > formatea milisegundos y segundos
+ ✓ tests/unit/comparison.test.js > lectura del stream SSE > devuelve los eventos completos y conserva el resto incompleto
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  01:55:48
+   Duration  2.05s (transform 82ms, setup 319ms, collect 87ms, tests 6ms, environment 1.02s, prepare 194ms)

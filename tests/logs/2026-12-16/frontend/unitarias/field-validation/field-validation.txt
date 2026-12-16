@@ -1,0 +1,16 @@
+Archivo de pruebas : tests/unit/field-validation.test.jsx
+Tipo               : unitarias
+Comando            : npx vitest run tests/unit/field-validation.test.jsx --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/unit/field-validation.test.jsx > Field con error de validación > muestra el error debajo del control
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  01:56:04
+   Duration  2.09s (transform 78ms, setup 296ms, collect 171ms, tests 67ms, environment 956ms, prepare 204ms)

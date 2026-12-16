@@ -1,0 +1,21 @@
+Archivo de pruebas : tests/unit/voice-recorder.test.js
+Tipo               : unitarias
+Comando            : npx vitest run tests/unit/voice-recorder.test.js --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/unit/voice-recorder.test.js > useVoiceRecorder > starts on first call, stops on second, sends one blob, and releases tracks
+ ✓ tests/unit/voice-recorder.test.js > useVoiceRecorder > stops automatically at 120 seconds
+ ✓ tests/unit/voice-recorder.test.js > useVoiceRecorder > reports denied microphone permission and can start again
+ ✓ tests/unit/voice-recorder.test.js > useVoiceRecorder > reports unsupported browser and unsupported audio type
+ ✓ tests/unit/voice-recorder.test.js > useVoiceRecorder > uses the first supported MIME candidate and rejects a recording over 25 MB
+ ✓ tests/unit/voice-recorder.test.js > useVoiceRecorder > stops a recording and releases tracks when unmounted
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  01:56:36
+   Duration  1.99s (transform 48ms, setup 294ms, collect 29ms, tests 57ms, environment 947ms, prepare 181ms)

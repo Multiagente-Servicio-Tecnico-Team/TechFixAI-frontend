@@ -1,0 +1,17 @@
+Archivo de pruebas : tests/integration/accounting-reversal.test.jsx
+Tipo               : integracion
+Comando            : npx vitest run tests/integration/accounting-reversal.test.jsx --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/integration/accounting-reversal.test.jsx > reversión contable > confirma y presenta la reversión recibida, vinculada al original 584ms
+ ✓ tests/integration/accounting-reversal.test.jsx > reversión contable > en conflicto vuelve a consultar el original y no muestra éxito falso 351ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  01:52:54
+   Duration  2.95s (transform 132ms, setup 289ms, collect 376ms, tests 936ms, environment 886ms, prepare 128ms)

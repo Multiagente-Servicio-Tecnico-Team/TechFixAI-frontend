@@ -1,0 +1,24 @@
+Archivo de pruebas : tests/integration/portal-commerce.test.jsx
+Tipo               : integracion
+Comando            : npx vitest run tests/integration/portal-commerce.test.jsx --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/integration/portal-commerce.test.jsx > portal commerce > shows all service quotes from the session-scoped ticket response
+ ✓ tests/integration/portal-commerce.test.jsx > portal commerce > shows a recoverable profile message without switching to demo tickets
+ ✓ tests/integration/portal-commerce.test.jsx > portal commerce > keeps an empty response separate from sales quotations
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  01:54:34
+   Duration  2.09s (transform 163ms, setup 291ms, collect 309ms, tests 137ms, environment 876ms, prepare 165ms)
+
+
+--- stderr ---
+stderr | tests/integration/portal-commerce.test.jsx > portal commerce > shows all service quotes from the session-scoped ticket response
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.

@@ -1,0 +1,17 @@
+Archivo de pruebas : tests/integration/workshop.test.jsx
+Tipo               : integracion
+Comando            : npx vitest run tests/integration/workshop.test.jsx --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/integration/workshop.test.jsx > tablero del taller > muestra cada ticket en su estación y lo mueve al cambiar el estado
+ ✓ tests/integration/workshop.test.jsx > tablero del taller > filtra por búsqueda, categoría y estado
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  01:55:11
+   Duration  2.75s (transform 125ms, setup 294ms, collect 363ms, tests 528ms, environment 935ms, prepare 191ms)

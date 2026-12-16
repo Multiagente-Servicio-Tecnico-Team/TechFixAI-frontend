@@ -1,0 +1,45 @@
+Archivo de pruebas : tests/unit/inventory.test.js
+Tipo               : unitarias
+Comando            : npx vitest run tests/unit/inventory.test.js --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/unit/inventory.test.js > reglas del inventario > valida el formulario y devuelve el repuesto con el precio en céntimos
+ ✓ tests/unit/inventory.test.js > reglas del inventario > marca cada campo inválido sin devolver repuesto
+ ✓ tests/unit/inventory.test.js > reglas del inventario > rechaza un SKU repetido al crear, pero no lo valida al editar
+ ✓ tests/unit/inventory.test.js > reglas del inventario > considera crítico el stock igual o menor al mínimo
+ ✓ tests/unit/inventory.test.js > cliente de la API de inventario > convierte entre la API y la pantalla con el precio como texto de dos decimales
+ ✓ tests/unit/inventory.test.js > cliente de la API de inventario > sin URL queda en modo demostración
+ ✓ tests/unit/inventory.test.js > cliente de la API de inventario > lista, crea, edita y elimina con la cookie de sesión
+ ✓ tests/unit/inventory.test.js > cliente de la API de inventario > create con 409 devuelve duplicate
+ ✓ tests/unit/inventory.test.js > cliente de la API de inventario > remove con 409 devuelve in_use
+ ✓ tests/unit/inventory.test.js > cliente de la API de inventario > create con 409 devuelve conflict
+ ✓ tests/unit/inventory.test.js > cliente de la API de inventario > list con 401 devuelve session_required
+ ✓ tests/unit/inventory.test.js > cliente de la API de inventario > list con 403 devuelve staff_only
+ ✓ tests/unit/inventory.test.js > cliente de la API de inventario > update con 404 devuelve not_found
+ ✓ tests/unit/inventory.test.js > cliente de la API de inventario > list con 500 devuelve unavailable
+ ✓ tests/unit/inventory.test.js > cliente de la API de inventario > un fallo de red se muestra como inventario no disponible
+ ✓ tests/unit/inventory.test.js > cliente de la API de inventario > registra una apertura con ID numérico y conserva la clave idempotente enviada
+ ✓ tests/unit/inventory.test.js > cliente de la API de inventario > consulta historial con filtros y paginación por ID numérico
+ ✓ tests/unit/inventory.test.js > cliente de la API de inventario > envía un conteo físico y clave idempotente al endpoint de ajustes
+ ✓ tests/unit/inventory.test.js > cliente de la API de inventario > rechaza una página de movimientos con forma inválida
+ ✓ tests/unit/inventory.test.js > cliente de la API de inventario > traduce el conflicto de retiro por reservas sin describirlo como SKU duplicado
+ ✓ tests/unit/inventory.test.js > cliente de la API de inventario > traduce el conflicto reserved_stock sin tratarlo como SKU duplicado
+ ✓ tests/unit/inventory.test.js > cliente de la API de inventario > traduce el conflicto opening_exists sin tratarlo como SKU duplicado
+ ✓ tests/unit/inventory.test.js > cliente de la API de inventario > traduce el conflicto idempotency_conflict sin tratarlo como SKU duplicado
+ ✓ tests/unit/inventory.test.js > categorías dinámicas del inventario > acepta una categoría nueva no vacía y conserva su texto
+ ✓ tests/unit/inventory.test.js > categorías dinámicas del inventario > rechaza una categoría vacía o mayor a 50 caracteres
+ ✓ tests/unit/inventory.test.js > categorías y respuestas estrictas de la API > consulta las categorías del backend con la cookie de sesión
+ ✓ tests/unit/inventory.test.js > categorías y respuestas estrictas de la API > rechaza un payload de listado que no contiene parts como arreglo
+ ✓ tests/unit/inventory.test.js > categorías y respuestas estrictas de la API > rechaza una respuesta de categorías con valores que no son texto
+ ✓ tests/unit/inventory.test.js > confirmación de escrituras de inventario > create rechaza un cuerpo exitoso sin repuesto confirmado
+ ✓ tests/unit/inventory.test.js > confirmación de escrituras de inventario > update rechaza un cuerpo exitoso sin repuesto confirmado
+
+ Test Files  1 passed (1)
+      Tests  30 passed (30)
+   Start at  01:56:16
+   Duration  2.06s (transform 87ms, setup 294ms, collect 94ms, tests 19ms, environment 1.05s, prepare 204ms)

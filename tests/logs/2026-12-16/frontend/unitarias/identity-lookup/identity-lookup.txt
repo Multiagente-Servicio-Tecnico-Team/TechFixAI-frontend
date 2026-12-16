@@ -1,0 +1,18 @@
+Archivo de pruebas : tests/unit/identity-lookup.test.js
+Tipo               : unitarias
+Comando            : npx vitest run tests/unit/identity-lookup.test.js --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/unit/identity-lookup.test.js > identity lookup API > sends authenticated DNI lookup to the backend proxy
+ ✓ tests/unit/identity-lookup.test.js > identity lookup API > rejects malformed identifiers without calling the server
+ ✓ tests/unit/identity-lookup.test.js > identity lookup API > uses the backend error message when the provider cannot find the document
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  01:56:12
+   Duration  2.02s (transform 56ms, setup 301ms, collect 49ms, tests 6ms, environment 982ms, prepare 188ms)

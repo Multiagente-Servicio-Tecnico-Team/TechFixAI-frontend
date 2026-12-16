@@ -1,0 +1,22 @@
+Archivo de pruebas : tests/integration/chat-audio-errors.test.jsx
+Tipo               : integracion
+Comando            : npx vitest run tests/integration/chat-audio-errors.test.jsx --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/integration/chat-audio-errors.test.jsx > recoverable voice failures > keeps text chat usable after HTTP 413 720ms
+ ✓ tests/integration/chat-audio-errors.test.jsx > recoverable voice failures > keeps text chat usable after HTTP 415 580ms
+ ✓ tests/integration/chat-audio-errors.test.jsx > recoverable voice failures > keeps text chat usable after HTTP 422 612ms
+ ✓ tests/integration/chat-audio-errors.test.jsx > recoverable voice failures > keeps text chat usable after HTTP 429 630ms
+ ✓ tests/integration/chat-audio-errors.test.jsx > recoverable voice failures > keeps text chat usable after HTTP 503 583ms
+ ✓ tests/integration/chat-audio-errors.test.jsx > recoverable voice failures > keeps text chat usable after HTTP 504 611ms
+ ✓ tests/integration/chat-audio-errors.test.jsx > recoverable voice failures > explains denied microphone permission and still accepts a written message 440ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  01:53:31
+   Duration  6.29s (transform 141ms, setup 286ms, collect 405ms, tests 4.18s, environment 941ms, prepare 151ms)

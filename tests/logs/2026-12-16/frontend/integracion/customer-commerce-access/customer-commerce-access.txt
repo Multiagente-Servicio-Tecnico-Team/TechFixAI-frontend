@@ -1,0 +1,18 @@
+Archivo de pruebas : tests/integration/customer-commerce-access.test.jsx
+Tipo               : integracion
+Comando            : npx vitest run tests/integration/customer-commerce-access.test.jsx --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/integration/customer-commerce-access.test.jsx > commerce route access > denies a technician from the customer and sales administration routes
+ ✓ tests/integration/customer-commerce-access.test.jsx > commerce route access > denies a customer access to admin sales routes
+ ✓ tests/integration/customer-commerce-access.test.jsx > commerce route access > allows ADMIN into the commercial area but backend still supplies its records
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  01:54:06
+   Duration  3.39s (transform 900ms, setup 284ms, collect 1.53s, tests 229ms, environment 881ms, prepare 132ms)

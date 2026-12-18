@@ -1,0 +1,18 @@
+Archivo de pruebas : tests/integration/compare-architectures.test.jsx
+Tipo               : integracion
+Comando            : npx vitest run tests/integration/compare-architectures.test.jsx --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/integration/compare-architectures.test.jsx > pantalla Comparar arquitecturas > muestra los pasos de cada arquitectura y al final la tabla con la más rápida
+ ✓ tests/integration/compare-architectures.test.jsx > pantalla Comparar arquitecturas > no envía un mensaje vacío
+ ✓ tests/integration/compare-architectures.test.jsx > pantalla Comparar arquitecturas > un técnico que abre la dirección vuelve a Repuestos
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  01:53:52
+   Duration  3.53s (transform 900ms, setup 288ms, collect 1.51s, tests 309ms, environment 937ms, prepare 117ms)

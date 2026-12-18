@@ -1,0 +1,1725 @@
+Archivo de pruebas : tests/integration/admin-commerce.test.jsx
+Tipo               : integracion
+Comando            : npx vitest run tests/integration/admin-commerce.test.jsx --reporter=verbose
+Código de salida   : 1 (hay fallas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ × tests/integration/admin-commerce.test.jsx > ADMIN commerce > requires explicit customer acceptance evidence before recording a manual acceptance
+   → Cannot destructure property 'basename' of 'React__namespace.useContext(...)' as it is null.
+ × tests/integration/admin-commerce.test.jsx > ADMIN commerce > confirms an external payment and only then shows the backend sale
+   → Cannot destructure property 'basename' of 'React__namespace.useContext(...)' as it is null.
+ × tests/integration/admin-commerce.test.jsx > ADMIN commerce > creates a sale quote with the selected numeric inventory ID and no ticket ID 1040ms
+   → Unable to find role="button" and name "Buscar"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="jobtag commerce-card commerce-form"
+    >
+      <div
+        class="commerce-card__head"
+      >
+        <h2
+          class="subtitle"
+        >
+          Datos de la cotizacion
+        </h2>
+      </div>
+      <div
+        aria-label="Cliente de la venta"
+        class="customer-picker"
+      >
+        <h3
+          class="subtitle"
+        >
+          Cliente de la venta
+        </h3>
+        <div
+          class="customer-picker__create"
+        >
+          <p
+            class="small muted"
+          >
+            Ingresa el DNI o RUC y consulta los datos. Al generar la operación se usará el cliente existente si el documento ya está registrado; si no, se creará y vinculará automáticamente.
+          </p>
+          <div
+            class="identity-lookup"
+          >
+            <fieldset
+              aria-label="Tipo de documento"
+              class="identity-lookup__types"
+            >
+              <legend>
+                Tipo de documento
+              </legend>
+              <label
+                class="is-selected"
+              >
+                <input
+                  checked=""
+                  name="customer-picker-type"
+                  type="radio"
+                  value="DNI"
+                />
+                 DNI
+              </label>
+              <label
+                class=""
+              >
+                <input
+                  name="customer-picker-type"
+                  type="radio"
+                  value="RUC"
+                />
+                 RUC
+              </label>
+            </fieldset>
+            <div
+              class="identity-lookup__row"
+            >
+              <div
+                class="field "
+              >
+                <div
+                  class="field__top"
+                >
+                  <label
+                    class="field__label"
+                    for="customer-picker-number"
+                  >
+                    Documento (DNI)
+                  </label>
+                </div>
+                <input
+                  autocomplete="off"
+                  class="input mono"
+                  id="customer-picker-number"
+                  inputmode="numeric"
+                  maxlength="8"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn--sm"
+                disabled=""
+                type="button"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-search"
+                  fill="none"
+                  height="15"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="15"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle
+                    cx="11"
+                    cy="11"
+                    r="8"
+                  />
+                  <path
+                    d="m21 21-4.3-4.3"
+                  />
+                </svg>
+                Consultar RENIEC
+              </button>
+            </div>
+            <p
+              class="field__hint"
+            >
+              Ingresa 
+              8
+               dígitos.
+            </p>
+          </div>
+          <div
+            class="field "
+          >
+            <div
+              class="field__top"
+            >
+              <label
+                class="field__label"
+                for="customer-name"
+              >
+                Nombre o razón social
+                <span
+                  class="field__req"
+                >
+                   *
+                  <span
+                    class="vh"
+                  >
+                     (obligatorio)
+                  </span>
+                </span>
+              </label>
+            </div>
+            <input
+              class="input"
+              id="customer-name"
+              maxlength="100"
+              minlength="3"
+              required=""
+              value=""
+            />
+          </div>
+          <div
+            class="field "
+          >
+            <div
+              class="field__top"
+            >
+              <label
+                class="field__label"
+                for="customer-phone"
+              >
+                Teléfono móvil
+                <span
+                  class="field__req"
+                >
+                   *
+                  <span
+                    class="vh"
+                  >
+                     (obligatorio)
+                  </span>
+                </span>
+              </label>
+            </div>
+            <div
+              class="phone-row"
+            >
+              <select
+                aria-label="Código de país"
+                class="input"
+              >
+                <option
+                  value="+51"
+                >
+                  PE +51
+                </option>
+                <option
+                  value="+56"
+                >
+                  CL +56
+                </option>
+                <option
+                  value="+57"
+                >
+                  CO +57
+                </option>
+                <option
+                  value="+52"
+                >
+                  MX +52
+                </option>
+              </select>
+              <input
+                class="input"
+                data-phone-prefix="+51"
+                id="customer-phone"
+                inputmode="numeric"
+                maxlength="9"
+                placeholder="987654321"
+                required=""
+                type="tel"
+                value=""
+              />
+            </div>
+          </div>
+          <div
+            class="field "
+          >
+            <div
+              class="field__top"
+            >
+              <label
+                class="field__label"
+                for="customer-email"
+              >
+                Correo (opcional)
+              </label>
+            </div>
+            <input
+              class="input"
+              id="customer-email"
+              maxlength="50"
+              type="email"
+              value=""
+            />
+          </div>
+        </div>
+      </div>
+      <section
+        aria-label="Articulos de la cotizacion"
+        class="commerce-form__lines"
+      >
+        <div
+          class="commerce-card__head"
+        >
+          <h3
+            class="subtitle"
+          >
+            Articulos y conceptos
+          </h3>
+          <div
+            class="btn-row"
+          >
+            <button
+              class="btn btn--sm"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-plus"
+                fill="none"
+                height="14"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="14"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M5 12h14"
+                />
+                <path
+                  d="M12 5v14"
+                />
+              </svg>
+               Agregar repuesto
+            </button>
+            <button
+              class="btn btn--sm"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-plus"
+                fill="none"
+                height="14"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="14"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M5 12h14"
+                />
+                <path
+                  d="M12 5v14"
+                />
+              </svg>
+               Agregar concepto libre
+            </button>
+          </div>
+        </div>
+        <p
+          class="empty"
+        >
+          Agrega repuestos o conceptos libres para iniciar la cotizacion.
+        </p>
+      </section>
+      <div
+        class="field "
+      >
+        <div
+          class="field__top"
+        >
+          <label
+            class="field__label"
+            for="sale-expires"
+          >
+            Vencimiento de la oferta
+            <span
+              class="field__req"
+            >
+               *
+              <span
+                class="vh"
+              >
+                 (obligatorio)
+              </span>
+            </span>
+          </label>
+        </div>
+        <input
+          aria-invalid="false"
+          class="input"
+          id="sale-expires"
+          type="datetime-local"
+          value="2026-12-23T06:53"
+        />
+      </div>
+      <div
+        class="field "
+      >
+        <div
+          class="field__top"
+        >
+          <label
+            class="field__label"
+            for="sale-observations"
+          >
+            Observaciones
+          </label>
+        </div>
+        <textarea
+          aria-invalid="false"
+          class="input textarea"
+          id="sale-observations"
+          maxlength="2000"
+        />
+      </div>
+      <p
+        class="small muted"
+      >
+        El backend calcula el total y valida el stock al registrar el pago. La cotizacion no descuenta inventario por si sola.
+      </p>
+      <div
+        class="btn-row"
+      >
+        <button
+          class="btn btn--primary"
+          type="submit"
+        >
+          Crear cotizacion
+        </button>
+      </div>
+    </form>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="jobtag commerce-card commerce-form"
+    >
+      <div
+        class="commerce-card__head"
+      >
+        <h2
+          class="subtitle"
+        >
+          Datos de la cotizacion
+        </h2>
+      </div>
+      <div
+        aria-label="Cliente de la venta"
+        class="customer-picker"
+      >
+        <h3
+          class="subtitle"
+        >
+          Cliente de la venta
+        </h3>
+        <div
+          class="customer-picker__create"
+        >
+          <p
+            class="small muted"
+          >
+            Ingresa el DNI o RUC y consulta los datos. Al generar la operación se usará el cliente existente si el documento ya está registrado; si no, se creará y vinculará automáticamente.
+          </p>
+          <div
+            class="identity-lookup"
+          >
+            <fieldset
+              aria-label="Tipo de documento"
+              class="identity-lookup__types"
+            >
+              <legend>
+                Tipo de documento
+              </legend>
+              <label
+                class="is-selected"
+              >
+                <input
+                  checked=""
+                  name="customer-picker-type"
+                  type="radio"
+                  value="DNI"
+                />
+                 DNI
+              </label>
+              <label
+                class=""
+              >
+                <input
+                  name="customer-picker-type"
+                  type="radio"
+                  value="RUC"
+                />
+                 RUC
+              </label>
+            </fieldset>
+            <div
+              class="identity-lookup__row"
+            >
+              <div
+                class="field "
+              >
+                <div
+                  class="field__top"
+                >
+                  <label
+                    class="field__label"
+                    for="customer-picker-number"
+                  >
+                    Documento (DNI)
+                  </label>
+                </div>
+                <input
+                  autocomplete="off"
+                  class="input mono"
+                  id="customer-picker-number"
+                  inputmode="numeric"
+                  maxlength="8"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn--sm"
+                disabled=""
+                type="button"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-search"
+                  fill="none"
+                  height="15"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="15"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle
+                    cx="11"
+                    cy="11"
+                    r="8"
+                  />
+                  <path
+                    d="m21 21-4.3-4.3"
+                  />
+                </svg>
+                Consultar RENIEC
+              </button>
+            </div>
+            <p
+              class="field__hint"
+            >
+              Ingresa 
+              8
+               dígitos.
+            </p>
+          </div>
+          <div
+            class="field "
+          >
+            <div
+              class="field__top"
+            >
+              <label
+                class="field__label"
+                for="customer-name"
+              >
+                Nombre o razón social
+                <span
+                  class="field__req"
+                >
+                   *
+                  <span
+                    class="vh"
+                  >
+                     (obligatorio)
+                  </span>
+                </span>
+              </label>
+            </div>
+            <input
+              class="input"
+              id="customer-name"
+              maxlength="100"
+              minlength="3"
+              required=""
+              value=""
+            />
+          </div>
+          <div
+            class="field "
+          >
+            <div
+              class="field__top"
+            >
+              <label
+                class="field__label"
+                for="customer-phone"
+              >
+                Teléfono móvil
+                <span
+                  class="field__req"
+                >
+                   *
+                  <span
+                    class="vh"
+                  >
+                     (obligatorio)
+                  </span>
+                </span>
+              </label>
+            </div>
+            <div
+              class="phone-row"
+            >
+              <select
+                aria-label="Código de país"
+                class="input"
+              >
+                <option
+                  value="+51"
+                >
+                  PE +51
+                </option>
+                <option
+                  value="+56"
+                >
+                  CL +56
+                </option>
+                <option
+                  value="+57"
+                >
+                  CO +57
+                </option>
+                <option
+                  value="+52"
+                >
+                  MX +52
+                </option>
+              </select>
+              <input
+                class="input"
+                data-phone-prefix="+51"
+                id="customer-phone"
+                inputmode="numeric"
+                maxlength="9"
+                placeholder="987654321"
+                required=""
+                type="tel"
+                value=""
+              />
+            </div>
+          </div>
+          <div
+            class="field "
+          >
+            <div
+              class="field__top"
+            >
+              <label
+                class="field__label"
+                for="customer-email"
+              >
+                Correo (opcional)
+              </label>
+            </div>
+            <input
+              class="input"
+              id="customer-email"
+              maxlength="50"
+              type="email"
+              value=""
+            />
+          </div>
+        </div>
+      </div>
+      <section
+        aria-label="Articulos de la cotizacion"
+        class="commerce-form__lines"
+      >
+        <div
+          class="commerce-card__head"
+        >
+          <h3
+            class="subtitle"
+          >
+            Articulos y conceptos
+          </h3>
+          <div
+            class="btn-row"
+          >
+            <button
+              class="btn btn--sm"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-plus"
+                fill="none"
+                height="14"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="14"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M5 12h14"
+                />
+                <path
+                  d="M12 5v14"
+                />
+              </svg>
+               Agregar repuesto
+            </button>
+            <button
+              class="btn btn--sm"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-plus"
+                fill="none"
+                height="14"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="14"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M5 12h14"
+                />
+                <path
+                  d="M12 5v14"
+                />
+              </svg>
+               Agregar concepto libre
+            </button>
+          </div>
+        </div>
+        <p
+          class="empty"
+        >
+          Agrega repuestos o conceptos libres para iniciar la cotizacion.
+        </p>
+      </section>
+      <div
+        class="field "
+      >
+        <div
+          class="field__top"
+        >
+          <label
+            class="field__label"
+            for="sale-expires"
+          >
+            Vencimiento de la oferta
+            <span
+              class="field__req"
+            >
+               *
+              <span
+                class="vh"
+              >
+                 (obligatorio)
+              </span>
+            </span>
+          </label>
+        </div>
+        <input
+          aria-invalid="false"
+          class="input"
+          id="sale-expires"
+          type="datetime-local"
+          value="2026-12-23T06:53"
+        />
+      </div>
+      <div
+        class="field "
+      >
+        <div
+          class="field__top"
+        >
+          <label
+            class="field__label"
+            for="sale-observations"
+          >
+            Observaciones
+          </label>
+        </div>
+        <textarea
+          aria-invalid="false"
+          class="input textarea"
+          id="sale-observations"
+          maxlength="2000"
+        />
+      </div>
+      <p
+        class="small muted"
+      >
+        El backend calcula el total y valida el stock al registrar el pago. La cotizacion no descuenta inventario por si sola.
+      </p>
+      <div
+        class="btn-row"
+      >
+        <button
+          class="btn btn--primary"
+          type="submit"
+        >
+          Crear cotizacion
+        </button>
+      </div>
+    </form>
+  </div>
+</body>
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  01:52:59
+   Duration  3.17s (transform 184ms, setup 299ms, collect 439ms, tests 1.12s, environment 864ms, prepare 140ms)
+
+
+--- stderr ---
+stderr | tests/integration/admin-commerce.test.jsx > ADMIN commerce > requires explicit customer acceptance evidence before recording a manual acceptance
+Error: Uncaught [TypeError: Cannot destructure property 'basename' of 'React__namespace.useContext(...)' as it is null.]
+    at reportException (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\helpers\runtime-script-errors.js:66:24)
+    at innerInvokeEventListeners (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:353:9)
+    at invokeEventListeners (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:233:9)
+    at HTMLUnknownElementImpl.dispatchEvent (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:104:17)
+    at HTMLUnknownElement.dispatchEvent (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\generated\EventTarget.js:241:34)
+    at Object.invokeGuardedCallbackDev (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:4213:16)
+    at invokeGuardedCallback (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:4277:31)
+    at beginWork$1 (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:27490:7)
+    at performUnitOfWork (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:26599:12) TypeError: Cannot destructure property 'basename' of 'React__namespace.useContext(...)' as it is null.
+    at LinkWithRef (<repo-frontend>\node_modules\react-router-dom\index.tsx:975:11)
+    at renderWithHooks (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:15486:18)
+    at updateForwardRef (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:19245:20)
+    at beginWork (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:21675:16)
+    at HTMLUnknownElement.callCallback (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\generated\EventListener.js:26:30)
+    at innerInvokeEventListeners (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:350:25)
+    at invokeEventListeners (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:233:9)
+    at HTMLUnknownElementImpl.dispatchEvent (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:104:17)
+Error: Uncaught [TypeError: Cannot destructure property 'basename' of 'React__namespace.useContext(...)' as it is null.]
+    at reportException (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\helpers\runtime-script-errors.js:66:24)
+    at innerInvokeEventListeners (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:353:9)
+    at invokeEventListeners (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:233:9)
+    at HTMLUnknownElementImpl.dispatchEvent (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:104:17)
+    at HTMLUnknownElement.dispatchEvent (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\generated\EventTarget.js:241:34)
+    at Object.invokeGuardedCallbackDev (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:4213:16)
+    at invokeGuardedCallback (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:4277:31)
+    at beginWork$1 (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:27490:7)
+    at performUnitOfWork (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:26599:12) TypeError: Cannot destructure property 'basename' of 'React__namespace.useContext(...)' as it is null.
+    at LinkWithRef (<repo-frontend>\node_modules\react-router-dom\index.tsx:975:11)
+    at renderWithHooks (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:15486:18)
+    at updateForwardRef (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:19245:20)
+    at beginWork (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:21675:16)
+    at HTMLUnknownElement.callCallback (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\generated\EventListener.js:26:30)
+    at innerInvokeEventListeners (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:350:25)
+    at invokeEventListeners (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:233:9)
+    at HTMLUnknownElementImpl.dispatchEvent (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:104:17)
+The above error occurred in the <Link> component:
+
+    at LinkWithRef (<repo-frontend>\node_modules\react-router-dom\dist\umd\react-router-dom.development.js:807:9)
+    at div
+    at div
+    at AdminCommerce (<repo-frontend>\src\features\commerce\AdminCommerce.jsx:20:26)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+stderr | tests/integration/admin-commerce.test.jsx > ADMIN commerce > confirms an external payment and only then shows the backend sale
+Error: Uncaught [TypeError: Cannot destructure property 'basename' of 'React__namespace.useContext(...)' as it is null.]
+    at reportException (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\helpers\runtime-script-errors.js:66:24)
+    at innerInvokeEventListeners (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:353:9)
+    at invokeEventListeners (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:233:9)
+    at HTMLUnknownElementImpl.dispatchEvent (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:104:17)
+    at HTMLUnknownElement.dispatchEvent (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\generated\EventTarget.js:241:34)
+    at Object.invokeGuardedCallbackDev (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:4213:16)
+    at invokeGuardedCallback (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:4277:31)
+    at beginWork$1 (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:27490:7)
+    at performUnitOfWork (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:26599:12) TypeError: Cannot destructure property 'basename' of 'React__namespace.useContext(...)' as it is null.
+    at LinkWithRef (<repo-frontend>\node_modules\react-router-dom\index.tsx:975:11)
+    at renderWithHooks (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:15486:18)
+    at updateForwardRef (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:19245:20)
+    at beginWork (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:21675:16)
+    at HTMLUnknownElement.callCallback (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\generated\EventListener.js:26:30)
+    at innerInvokeEventListeners (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:350:25)
+    at invokeEventListeners (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:233:9)
+    at HTMLUnknownElementImpl.dispatchEvent (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:104:17)
+Error: Uncaught [TypeError: Cannot destructure property 'basename' of 'React__namespace.useContext(...)' as it is null.]
+    at reportException (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\helpers\runtime-script-errors.js:66:24)
+    at innerInvokeEventListeners (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:353:9)
+    at invokeEventListeners (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:233:9)
+    at HTMLUnknownElementImpl.dispatchEvent (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:104:17)
+    at HTMLUnknownElement.dispatchEvent (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\generated\EventTarget.js:241:34)
+    at Object.invokeGuardedCallbackDev (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:4213:16)
+    at invokeGuardedCallback (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:4277:31)
+    at beginWork$1 (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:27490:7)
+    at performUnitOfWork (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:26599:12) TypeError: Cannot destructure property 'basename' of 'React__namespace.useContext(...)' as it is null.
+    at LinkWithRef (<repo-frontend>\node_modules\react-router-dom\index.tsx:975:11)
+    at renderWithHooks (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:15486:18)
+    at updateForwardRef (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:19245:20)
+    at beginWork (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:21675:16)
+    at HTMLUnknownElement.callCallback (<repo-frontend>\node_modules\react-dom\cjs\react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\generated\EventListener.js:26:30)
+    at innerInvokeEventListeners (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:350:25)
+    at invokeEventListeners (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:233:9)
+    at HTMLUnknownElementImpl.dispatchEvent (<repo-frontend>\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:104:17)
+The above error occurred in the <Link> component:
+
+    at LinkWithRef (<repo-frontend>\node_modules\react-router-dom\dist\umd\react-router-dom.development.js:807:9)
+    at div
+    at div
+    at AdminCommerce (<repo-frontend>\src\features\commerce\AdminCommerce.jsx:20:26)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/admin-commerce.test.jsx > ADMIN commerce > requires explicit customer acceptance evidence before recording a manual acceptance
+ FAIL  tests/integration/admin-commerce.test.jsx > ADMIN commerce > confirms an external payment and only then shows the backend sale
+TypeError: Cannot destructure property 'basename' of 'React__namespace.useContext(...)' as it is null.
+ ❯ LinkWithRef node_modules/react-router-dom/index.tsx:975:11
+ ❯ renderWithHooks node_modules/react-dom/cjs/react-dom.development.js:15486:18
+ ❯ updateForwardRef node_modules/react-dom/cjs/react-dom.development.js:19245:20
+ ❯ beginWork node_modules/react-dom/cjs/react-dom.development.js:21675:16
+ ❯ beginWork$1 node_modules/react-dom/cjs/react-dom.development.js:27465:14
+ ❯ performUnitOfWork node_modules/react-dom/cjs/react-dom.development.js:26599:12
+ ❯ workLoopSync node_modules/react-dom/cjs/react-dom.development.js:26505:5
+ ❯ renderRootSync node_modules/react-dom/cjs/react-dom.development.js:26473:7
+ ❯ recoverFromConcurrentError node_modules/react-dom/cjs/react-dom.development.js:25889:20
+ ❯ performConcurrentWorkOnRoot node_modules/react-dom/cjs/react-dom.development.js:25789:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/integration/admin-commerce.test.jsx > ADMIN commerce > creates a sale quote with the selected numeric inventory ID and no ticket ID
+TestingLibraryElementError: Unable to find role="button" and name "Buscar"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="jobtag commerce-card commerce-form"
+    >
+      <div
+        class="commerce-card__head"
+      >
+        <h2
+          class="subtitle"
+        >
+          Datos de la cotizacion
+        </h2>
+      </div>
+      <div
+        aria-label="Cliente de la venta"
+        class="customer-picker"
+      >
+        <h3
+          class="subtitle"
+        >
+          Cliente de la venta
+        </h3>
+        <div
+          class="customer-picker__create"
+        >
+          <p
+            class="small muted"
+          >
+            Ingresa el DNI o RUC y consulta los datos. Al generar la operación se usará el cliente existente si el documento ya está registrado; si no, se creará y vinculará automáticamente.
+          </p>
+          <div
+            class="identity-lookup"
+          >
+            <fieldset
+              aria-label="Tipo de documento"
+              class="identity-lookup__types"
+            >
+              <legend>
+                Tipo de documento
+              </legend>
+              <label
+                class="is-selected"
+              >
+                <input
+                  checked=""
+                  name="customer-picker-type"
+                  type="radio"
+                  value="DNI"
+                />
+                 DNI
+              </label>
+              <label
+                class=""
+              >
+                <input
+                  name="customer-picker-type"
+                  type="radio"
+                  value="RUC"
+                />
+                 RUC
+              </label>
+            </fieldset>
+            <div
+              class="identity-lookup__row"
+            >
+              <div
+                class="field "
+              >
+                <div
+                  class="field__top"
+                >
+                  <label
+                    class="field__label"
+                    for="customer-picker-number"
+                  >
+                    Documento (DNI)
+                  </label>
+                </div>
+                <input
+                  autocomplete="off"
+                  class="input mono"
+                  id="customer-picker-number"
+                  inputmode="numeric"
+                  maxlength="8"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn--sm"
+                disabled=""
+                type="button"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-search"
+                  fill="none"
+                  height="15"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="15"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle
+                    cx="11"
+                    cy="11"
+                    r="8"
+                  />
+                  <path
+                    d="m21 21-4.3-4.3"
+                  />
+                </svg>
+                Consultar RENIEC
+              </button>
+            </div>
+            <p
+              class="field__hint"
+            >
+              Ingresa 
+              8
+               dígitos.
+            </p>
+          </div>
+          <div
+            class="field "
+          >
+            <div
+              class="field__top"
+            >
+              <label
+                class="field__label"
+                for="customer-name"
+              >
+                Nombre o razón social
+                <span
+                  class="field__req"
+                >
+                   *
+                  <span
+                    class="vh"
+                  >
+                     (obligatorio)
+                  </span>
+                </span>
+              </label>
+            </div>
+            <input
+              class="input"
+              id="customer-name"
+              maxlength="100"
+              minlength="3"
+              required=""
+              value=""
+            />
+          </div>
+          <div
+            class="field "
+          >
+            <div
+              class="field__top"
+            >
+              <label
+                class="field__label"
+                for="customer-phone"
+              >
+                Teléfono móvil
+                <span
+                  class="field__req"
+                >
+                   *
+                  <span
+                    class="vh"
+                  >
+                     (obligatorio)
+                  </span>
+                </span>
+              </label>
+            </div>
+            <div
+              class="phone-row"
+            >
+              <select
+                aria-label="Código de país"
+                class="input"
+              >
+                <option
+                  value="+51"
+                >
+                  PE +51
+                </option>
+                <option
+                  value="+56"
+                >
+                  CL +56
+                </option>
+                <option
+                  value="+57"
+                >
+                  CO +57
+                </option>
+                <option
+                  value="+52"
+                >
+                  MX +52
+                </option>
+              </select>
+              <input
+                class="input"
+                data-phone-prefix="+51"
+                id="customer-phone"
+                inputmode="numeric"
+                maxlength="9"
+                placeholder="987654321"
+                required=""
+                type="tel"
+                value=""
+              />
+            </div>
+          </div>
+          <div
+            class="field "
+          >
+            <div
+              class="field__top"
+            >
+              <label
+                class="field__label"
+                for="customer-email"
+              >
+                Correo (opcional)
+              </label>
+            </div>
+            <input
+              class="input"
+              id="customer-email"
+              maxlength="50"
+              type="email"
+              value=""
+            />
+          </div>
+        </div>
+      </div>
+      <section
+        aria-label="Articulos de la cotizacion"
+        class="commerce-form__lines"
+      >
+        <div
+          class="commerce-card__head"
+        >
+          <h3
+            class="subtitle"
+          >
+            Articulos y conceptos
+          </h3>
+          <div
+            class="btn-row"
+          >
+            <button
+              class="btn btn--sm"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-plus"
+                fill="none"
+                height="14"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="14"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M5 12h14"
+                />
+                <path
+                  d="M12 5v14"
+                />
+              </svg>
+               Agregar repuesto
+            </button>
+            <button
+              class="btn btn--sm"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-plus"
+                fill="none"
+                height="14"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="14"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M5 12h14"
+                />
+                <path
+                  d="M12 5v14"
+                />
+              </svg>
+               Agregar concepto libre
+            </button>
+          </div>
+        </div>
+        <p
+          class="empty"
+        >
+          Agrega repuestos o conceptos libres para iniciar la cotizacion.
+        </p>
+      </section>
+      <div
+        class="field "
+      >
+        <div
+          class="field__top"
+        >
+          <label
+            class="field__label"
+            for="sale-expires"
+          >
+            Vencimiento de la oferta
+            <span
+              class="field__req"
+            >
+               *
+              <span
+                class="vh"
+              >
+                 (obligatorio)
+              </span>
+            </span>
+          </label>
+        </div>
+        <input
+          aria-invalid="false"
+          class="input"
+          id="sale-expires"
+          type="datetime-local"
+          value="2026-12-23T06:53"
+        />
+      </div>
+      <div
+        class="field "
+      >
+        <div
+          class="field__top"
+        >
+          <label
+            class="field__label"
+            for="sale-observations"
+          >
+            Observaciones
+          </label>
+        </div>
+        <textarea
+          aria-invalid="false"
+          class="input textarea"
+          id="sale-observations"
+          maxlength="2000"
+        />
+      </div>
+      <p
+        class="small muted"
+      >
+        El backend calcula el total y valida el stock al registrar el pago. La cotizacion no descuenta inventario por si sola.
+      </p>
+      <div
+        class="btn-row"
+      >
+        <button
+          class="btn btn--primary"
+          type="submit"
+        >
+          Crear cotizacion
+        </button>
+      </div>
+    </form>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <form
+      class="jobtag commerce-card commerce-form"
+    >
+      <div
+        class="commerce-card__head"
+      >
+        <h2
+          class="subtitle"
+        >
+          Datos de la cotizacion
+        </h2>
+      </div>
+      <div
+        aria-label="Cliente de la venta"
+        class="customer-picker"
+      >
+        <h3
+          class="subtitle"
+        >
+          Cliente de la venta
+        </h3>
+        <div
+          class="customer-picker__create"
+        >
+          <p
+            class="small muted"
+          >
+            Ingresa el DNI o RUC y consulta los datos. Al generar la operación se usará el cliente existente si el documento ya está registrado; si no, se creará y vinculará automáticamente.
+          </p>
+          <div
+            class="identity-lookup"
+          >
+            <fieldset
+              aria-label="Tipo de documento"
+              class="identity-lookup__types"
+            >
+              <legend>
+                Tipo de documento
+              </legend>
+              <label
+                class="is-selected"
+              >
+                <input
+                  checked=""
+                  name="customer-picker-type"
+                  type="radio"
+                  value="DNI"
+                />
+                 DNI
+              </label>
+              <label
+                class=""
+              >
+                <input
+                  name="customer-picker-type"
+                  type="radio"
+                  value="RUC"
+                />
+                 RUC
+              </label>
+            </fieldset>
+            <div
+              class="identity-lookup__row"
+            >
+              <div
+                class="field "
+              >
+                <div
+                  class="field__top"
+                >
+                  <label
+                    class="field__label"
+                    for="customer-picker-number"
+                  >
+                    Documento (DNI)
+                  </label>
+                </div>
+                <input
+                  autocomplete="off"
+                  class="input mono"
+                  id="customer-picker-number"
+                  inputmode="numeric"
+                  maxlength="8"
+                  value=""
+                />
+              </div>
+              <button
+                class="btn btn--sm"
+                disabled=""
+                type="button"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-search"
+                  fill="none"
+                  height="15"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="15"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle
+                    cx="11"
+                    cy="11"
+                    r="8"
+                  />
+                  <path
+                    d="m21 21-4.3-4.3"
+                  />
+                </svg>
+                Consultar RENIEC
+              </button>
+            </div>
+            <p
+              class="field__hint"
+            >
+              Ingresa 
+              8
+               dígitos.
+            </p>
+          </div>
+          <div
+            class="field "
+          >
+            <div
+              class="field__top"
+            >
+              <label
+                class="field__label"
+                for="customer-name"
+              >
+                Nombre o razón social
+                <span
+                  class="field__req"
+                >
+                   *
+                  <span
+                    class="vh"
+                  >
+                     (obligatorio)
+                  </span>
+                </span>
+              </label>
+            </div>
+            <input
+              class="input"
+              id="customer-name"
+              maxlength="100"
+              minlength="3"
+              required=""
+              value=""
+            />
+          </div>
+          <div
+            class="field "
+          >
+            <div
+              class="field__top"
+            >
+              <label
+                class="field__label"
+                for="customer-phone"
+              >
+                Teléfono móvil
+                <span
+                  class="field__req"
+                >
+                   *
+                  <span
+                    class="vh"
+                  >
+                     (obligatorio)
+                  </span>
+                </span>
+              </label>
+            </div>
+            <div
+              class="phone-row"
+            >
+              <select
+                aria-label="Código de país"
+                class="input"
+              >
+                <option
+                  value="+51"
+                >
+                  PE +51
+                </option>
+                <option
+                  value="+56"
+                >
+                  CL +56
+                </option>
+                <option
+                  value="+57"
+                >
+                  CO +57
+                </option>
+                <option
+                  value="+52"
+                >
+                  MX +52
+                </option>
+              </select>
+              <input
+                class="input"
+                data-phone-prefix="+51"
+                id="customer-phone"
+                inputmode="numeric"
+                maxlength="9"
+                placeholder="987654321"
+                required=""
+                type="tel"
+                value=""
+              />
+            </div>
+          </div>
+          <div
+            class="field "
+          >
+            <div
+              class="field__top"
+            >
+              <label
+                class="field__label"
+                for="customer-email"
+              >
+                Correo (opcional)
+              </label>
+            </div>
+            <input
+              class="input"
+              id="customer-email"
+              maxlength="50"
+              type="email"
+              value=""
+            />
+          </div>
+        </div>
+      </div>
+      <section
+        aria-label="Articulos de la cotizacion"
+        class="commerce-form__lines"
+      >
+        <div
+          class="commerce-card__head"
+        >
+          <h3
+            class="subtitle"
+          >
+            Articulos y conceptos
+          </h3>
+          <div
+            class="btn-row"
+          >
+            <button
+              class="btn btn--sm"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-plus"
+                fill="none"
+                height="14"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="14"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M5 12h14"
+                />
+                <path
+                  d="M12 5v14"
+                />
+              </svg>
+               Agregar repuesto
+            </button>
+            <button
+              class="btn btn--sm"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-plus"
+                fill="none"
+                height="14"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="14"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M5 12h14"
+                />
+                <path
+                  d="M12 5v14"
+                />
+              </svg>
+               Agregar concepto libre
+            </button>
+          </div>
+        </div>
+        <p
+          class="empty"
+        >
+          Agrega repuestos o conceptos libres para iniciar la cotizacion.
+        </p>
+      </section>
+      <div
+        class="field "
+      >
+        <div
+          class="field__top"
+        >
+          <label
+            class="field__label"
+            for="sale-expires"
+          >
+            Vencimiento de la oferta
+            <span
+              class="field__req"
+            >
+               *
+              <span
+                class="vh"
+              >
+                 (obligatorio)
+              </span>
+            </span>
+          </label>
+        </div>
+        <input
+          aria-invalid="false"
+          class="input"
+          id="sale-expires"
+          type="datetime-local"
+          value="2026-12-23T06:53"
+        />
+      </div>
+      <div
+        class="field "
+      >
+        <div
+          class="field__top"
+        >
+          <label
+            class="field__label"
+            for="sale-observations"
+          >
+            Observaciones
+          </label>
+        </div>
+        <textarea
+          aria-invalid="false"
+          class="input textarea"
+          id="sale-observations"
+          maxlength="2000"
+        />
+      </div>
+      <p
+        class="small muted"
+      >
+        El backend calcula el total y valida el stock al registrar el pago. La cotizacion no descuenta inventario por si sola.
+      </p>
+      <div
+        class="btn-row"
+      >
+        <button
+          class="btn btn--primary"
+          type="submit"
+        >
+          Crear cotizacion
+        </button>
+      </div>
+    </form>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/integration/admin-commerce.test.jsx:53:35
+     51|     const user = userEvent.setup();
+     52|     render(<SalesQuoteForm api={api} onCreated={onCreated} />);
+     53|     await user.click(await screen.findByRole("button", { name: "Buscar…
+       |                                   ^
+     54|     await user.click(await screen.findByRole("button", { name: /Ana To…
+     55|     await user.selectOptions(await screen.findByLabelText(/Repuesto 1/…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯

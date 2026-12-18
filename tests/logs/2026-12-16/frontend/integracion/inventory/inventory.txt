@@ -1,0 +1,488 @@
+Archivo de pruebas : tests/integration/inventory.test.jsx
+Tipo               : integracion
+Comando            : npx vitest run tests/integration/inventory.test.jsx --reporter=verbose
+Código de salida   : 1 (hay fallas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/integration/inventory.test.jsx > inventario en modo demostración > lista los repuestos y filtra por búsqueda 343ms
+ × tests/integration/inventory.test.jsx > inventario en modo demostración > crea un repuesto y aparece en el listado 350ms
+   → clear()` is only supported on editable elements.
+ × tests/integration/inventory.test.jsx > inventario en modo demostración > no guarda un repuesto inválido y muestra los errores 338ms
+   → Unable to find an element with the text: Este SKU ya existe en el inventario.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="app app--nav"
+    >
+      <header
+        class="strip"
+      >
+        <a
+          aria-label="TechFix.AI inicio"
+          class="logo"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            height="28"
+            viewBox="0 0 48 48"
+            width="28"
+          >
+            <path
+              d="M5 4h27l11 11v29H5zM14 11a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 22v6h9v11h7V28h9v-6z"
+              fill="currentColor"
+              fill-rule="evenodd"
+            />
+          </svg>
+          <span>
+            TechFix.AI
+          </span>
+        </a>
+        <nav
+          aria-label="Navegación del taller"
+          class="tabs"
+        >
+          <a
+            class="tabs__link"
+            href="/taller"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-wrench"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+              />
+            </svg>
+             Banco
+          </a>
+          <a
+            aria-current="page"
+            class="tabs__link is-active"
+            href="/taller/inventario"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-archive"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect
+                height="5"
+                rx="1"
+                width="20"
+                x="2"
+                y="3"
+              />
+              <path
+                d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"
+              />
+              <path
+                d="M10 12h4"
+              />
+            </svg>
+             Repuestos
+          </a>
+          <a
+            class="tabs__link tabs__link--cta"
+            href="/taller/tickets/nuevo"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-circle-plus"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="10"
+              />
+              <path
+                d="M8 12h8"
+              />
+              <path
+                d="M12 8v8"
+              />
+            </svg>
+             Nuevo Ticket
+          </a>
+        </nav>
+        <div
+          class="strip__actions"
+        >
+          <button
+            aria-label="Cambiar a tema oscuro"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-moon"
+              fill="none"
+              height="18"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="18"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"
+              />
+            </svg>
+          </button>
+          <div
+            class="user-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-label="Menú de usuario"
+              class="avatar"
+              type="button"
+            >
+              <svg
+                class="lucide lucide-user-round"
+                fill="none"
+                height="18"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="r...
+ ✓ tests/integration/inventory.test.jsx > inventario en modo demostración > ajusta el stock con conteo físico y el repuesto deja de estar en estado crítico 614ms
+ ✓ tests/integration/inventory.test.jsx > inventario en modo demostración > pide confirmación para eliminar: cancelar lo conserva y confirmar lo quita
+ ✓ tests/integration/inventory.test.jsx > inventario en modo demostración > elimina desde la pantalla de edición y vuelve al listado
+ ✓ tests/integration/inventory.test.jsx > inventario conectado a la API > carga la lista del backend y la muestra
+ ✓ tests/integration/inventory.test.jsx > inventario conectado a la API > si la carga falla ofrece reintentar
+ ✓ tests/integration/inventory.test.jsx > inventario conectado a la API > si el backend no permite eliminar, el repuesto se conserva y se explica por qué
+ ✓ tests/integration/inventory.test.jsx > inventario conectado a la API > actualiza el saldo solo con el resultado confirmado por el backend 733ms
+ ✓ tests/integration/inventory.test.jsx > inventario conectado a la API > conserva el saldo y reutiliza la clave al reintentar un ajuste fallido 763ms
+ ✓ tests/integration/inventory.test.jsx > inventario conectado a la API > exige motivo y comunica que un conteo igual no cambia el stock 610ms
+ ✓ tests/integration/inventory.test.jsx > inventario conectado a la API > no agrega historial de demostración en modo mock y lo identifica claramente
+ ✓ tests/integration/inventory.test.jsx > inventario conectado a la API > muestra las instantáneas, el responsable y la marca de historia anterior al corte
+ ✓ tests/integration/inventory.test.jsx > inventario conectado a la API > página el historial con el offset del backend
+ × tests/integration/inventory.test.jsx > inventario conectado a la API > filtra historial por tipo y rango de fechas y valida fechas invertidas 604ms
+   → expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  La fecha inicial no puede ser posterior a la fecha final.
+Received:
+  La fecha final no puede ser anterior a la inicial.
+ ✓ tests/integration/inventory.test.jsx > inventario conectado a la API > mantiene una referencia al historial tras retirar un artículo conectado
+ ✓ tests/integration/inventory.test.jsx > inventario API con categorías del catálogo > incluye categorías nuevas del backend en los filtros
+ ✓ tests/integration/inventory.test.jsx > inventario API con categorías del catálogo > no presenta datos demo si la primera carga API falla
+ ✓ tests/integration/inventory.test.jsx > inventario API con categorías del catálogo > usa las categorías de los repuestos si falla la consulta de categorías
+ × tests/integration/inventory.test.jsx > apertura inicial de inventario conectado > crea con saldo cero sin solicitar ni registrar un movimiento de apertura
+   → clear()` is only supported on editable elements.
+ × tests/integration/inventory.test.jsx > apertura inicial de inventario conectado > crea el artículo en cero y registra la apertura positiva; un reintento no repite el alta
+   → clear()` is only supported on editable elements.
+ × tests/integration/inventory.test.jsx > alta API con categoría de texto libre > permite guardar una categoría nueva y muestra solo el repuesto confirmado
+   → clear()` is only supported on editable elements.
+ ✓ tests/integration/inventory.test.jsx > eliminación API del inventario > retira el artículo de la vista solo después de recibir éxito
+ ✓ tests/integration/inventory.test.jsx > eliminación API del inventario > conserva el artículo y permite reintentar tras un 404
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 19 passed (25)
+   Start at  01:54:16
+   Duration  9.93s (transform 919ms, setup 310ms, collect 1.61s, tests 6.45s, environment 978ms, prepare 204ms)
+
+
+--- stderr ---
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/inventory.test.jsx > inventario en modo demostración > crea un repuesto y aparece en el listado
+Error: clear()` is only supported on editable elements.
+ ❯ Object.clear node_modules/@testing-library/user-event/dist/esm/utility/clear.js:17:15
+ ❯ node_modules/@testing-library/user-event/dist/esm/setup/setup.js:83:35
+ ❯ Object.asyncWrapper node_modules/@testing-library/react/dist/pure.js:88:28
+ ❯ wrapAsync node_modules/@testing-library/user-event/dist/esm/setup/wrapAsync.js:6:24
+ ❯ Object.method [as clear] node_modules/@testing-library/user-event/dist/esm/setup/setup.js:83:16
+ ❯ tests/integration/inventory.test.jsx:82:16
+     80|     await user.type(screen.getByLabelText(/Código SKU/), "cha-usbc-65w…
+     81|     const category = screen.getByLabelText(/Categoría de Componente/);
+     82|     await user.clear(category);
+       |                ^
+     83|     await user.type(category, "Cargadores");
+     84|     await user.type(screen.getByLabelText(/Nombre y Descripción/), "Ca…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/integration/inventory.test.jsx > inventario en modo demostración > no guarda un repuesto inválido y muestra los errores
+TestingLibraryElementError: Unable to find an element with the text: Este SKU ya existe en el inventario.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="app app--nav"
+    >
+      <header
+        class="strip"
+      >
+        <a
+          aria-label="TechFix.AI inicio"
+          class="logo"
+          href="/"
+        >
+          <svg
+            aria-hidden="true"
+            height="28"
+            viewBox="0 0 48 48"
+            width="28"
+          >
+            <path
+              d="M5 4h27l11 11v29H5zM14 11a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 22v6h9v11h7V28h9v-6z"
+              fill="currentColor"
+              fill-rule="evenodd"
+            />
+          </svg>
+          <span>
+            TechFix.AI
+          </span>
+        </a>
+        <nav
+          aria-label="Navegación del taller"
+          class="tabs"
+        >
+          <a
+            class="tabs__link"
+            href="/taller"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-wrench"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+              />
+            </svg>
+             Banco
+          </a>
+          <a
+            aria-current="page"
+            class="tabs__link is-active"
+            href="/taller/inventario"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-archive"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect
+                height="5"
+                rx="1"
+                width="20"
+                x="2"
+                y="3"
+              />
+              <path
+                d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"
+              />
+              <path
+                d="M10 12h4"
+              />
+            </svg>
+             Repuestos
+          </a>
+          <a
+            class="tabs__link tabs__link--cta"
+            href="/taller/tickets/nuevo"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-circle-plus"
+              fill="none"
+              height="17"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="17"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="10"
+              />
+              <path
+                d="M8 12h8"
+              />
+              <path
+                d="M12 8v8"
+              />
+            </svg>
+             Nuevo Ticket
+          </a>
+        </nav>
+        <div
+          class="strip__actions"
+        >
+          <button
+            aria-label="Cambiar a tema oscuro"
+            class="theme-toggle"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-moon"
+              fill="none"
+              height="18"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="18"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"
+              />
+            </svg>
+          </button>
+          <div
+            class="user-menu"
+          >
+            <button
+              aria-expanded="false"
+              aria-label="Menú de usuario"
+              class="avatar"
+              type="button"
+            >
+              <svg
+                class="lucide lucide-user-round"
+                fill="none"
+                height="18"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="r...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/integration/inventory.test.jsx:101:19
+     99|     await user.click(screen.getByRole("button", { name: /Guardar Repue…
+    100| 
+    101|     expect(screen.getByText("Este SKU ya existe en el inventario.")).t…
+       |                   ^
+    102|     expect(screen.getByText("Importe válido, ej. 114.75.")).toBeInTheD…
+    103|     expect(screen.getByRole("heading", { name: "Registrar Nuevo Repues…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/integration/inventory.test.jsx > inventario conectado a la API > filtra historial por tipo y rango de fechas y valida fechas invertidas
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  La fecha inicial no puede ser posterior a la fecha final.
+Received:
+  La fecha final no puede ser anterior a la inicial.
+ ❯ tests/integration/inventory.test.jsx:304:39
+    302|     await user.type(screen.getByLabelText("Hasta"), "2026-11-01");
+    303|     await user.click(screen.getByRole("button", { name: "Aplicar filtr…
+    304|     expect(screen.getByRole("alert")).toHaveTextContent("La fecha inic…
+       |                                       ^
+    305|     expect(api.listMovements).toHaveBeenCalledTimes(1);
+    306| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/integration/inventory.test.jsx > apertura inicial de inventario conectado > crea con saldo cero sin solicitar ni registrar un movimiento de apertura
+Error: clear()` is only supported on editable elements.
+ ❯ Object.clear node_modules/@testing-library/user-event/dist/esm/utility/clear.js:17:15
+ ❯ node_modules/@testing-library/user-event/dist/esm/setup/setup.js:83:35
+ ❯ Object.asyncWrapper node_modules/@testing-library/react/dist/pure.js:88:28
+ ❯ wrapAsync node_modules/@testing-library/user-event/dist/esm/setup/wrapAsync.js:6:24
+ ❯ Object.method [as clear] node_modules/@testing-library/user-event/dist/esm/setup/setup.js:83:16
+ ❯ tests/integration/inventory.test.jsx:385:16
+    383|     await user.type(await screen.findByLabelText(/Código SKU/), "RAM-N…
+    384|     const category = screen.getByLabelText(/Categoría de Componente/);
+    385|     await user.clear(category);
+       |                ^
+    386|     await user.type(category, "Memorias RAM");
+    387|     await user.type(screen.getByLabelText(/Nombre y Descripción/), "RA…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/integration/inventory.test.jsx > apertura inicial de inventario conectado > crea el artículo en cero y registra la apertura positiva; un reintento no repite el alta
+Error: clear()` is only supported on editable elements.
+ ❯ Object.clear node_modules/@testing-library/user-event/dist/esm/utility/clear.js:17:15
+ ❯ node_modules/@testing-library/user-event/dist/esm/setup/setup.js:83:35
+ ❯ Object.asyncWrapper node_modules/@testing-library/react/dist/pure.js:88:28
+ ❯ wrapAsync node_modules/@testing-library/user-event/dist/esm/setup/wrapAsync.js:6:24
+ ❯ Object.method [as clear] node_modules/@testing-library/user-event/dist/esm/setup/setup.js:83:16
+ ❯ tests/integration/inventory.test.jsx:414:16
+    412|     await user.type(await screen.findByLabelText(/Código SKU/), "SSD-N…
+    413|     const category = screen.getByLabelText(/Categoría de Componente/);
+    414|     await user.clear(category);
+       |                ^
+    415|     await user.type(category, "Almacenamiento SSD / HDD");
+    416|     await user.type(screen.getByLabelText(/Nombre y Descripción/), "SS…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/integration/inventory.test.jsx > alta API con categoría de texto libre > permite guardar una categoría nueva y muestra solo el repuesto confirmado
+Error: clear()` is only supported on editable elements.
+ ❯ Object.clear node_modules/@testing-library/user-event/dist/esm/utility/clear.js:17:15
+ ❯ node_modules/@testing-library/user-event/dist/esm/setup/setup.js:83:35
+ ❯ Object.asyncWrapper node_modules/@testing-library/react/dist/pure.js:88:28
+ ❯ wrapAsync node_modules/@testing-library/user-event/dist/esm/setup/wrapAsync.js:6:24
+ ❯ Object.method [as clear] node_modules/@testing-library/user-event/dist/esm/setup/setup.js:83:16
+ ❯ tests/integration/inventory.test.jsx:467:16
+    465|     await user.type(screen.getByLabelText(/Código SKU/), "gpu-rtx-4060…
+    466|     const category = screen.getByLabelText(/Categoría de Componente/);
+    467|     await user.clear(category);
+       |                ^
+    468|     await user.type(category, "Tarjetas de video");
+    469|     await user.type(screen.getByLabelText(/Nombre y Descripción/), "Ta…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯

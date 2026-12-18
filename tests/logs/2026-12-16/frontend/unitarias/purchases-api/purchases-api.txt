@@ -1,0 +1,21 @@
+Archivo de pruebas : tests/unit/purchases-api.test.js
+Tipo               : unitarias
+Comando            : npx vitest run tests/unit/purchases-api.test.js --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/unit/purchases-api.test.js > purchasesApi · proveedores > no llama al backend si no está configurado
+ ✓ tests/unit/purchases-api.test.js > purchasesApi · proveedores > envía la cookie de sesión y los filtros no vacíos
+ ✓ tests/unit/purchases-api.test.js > purchasesApi · proveedores > conserva el mensaje y el campo de un 422 del backend
+ ✓ tests/unit/purchases-api.test.js > purchasesApi · proveedores > distingue sesión vencida y conflicto
+ ✓ tests/unit/purchases-api.test.js > purchasesApi · proveedores > consulta un proveedor por id con una sola petición
+ ✓ tests/unit/purchases-api.test.js > purchasesApi · proveedores > informa 404 si el proveedor no existe
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  01:56:24
+   Duration  1.97s (transform 66ms, setup 298ms, collect 58ms, tests 9ms, environment 984ms, prepare 233ms)

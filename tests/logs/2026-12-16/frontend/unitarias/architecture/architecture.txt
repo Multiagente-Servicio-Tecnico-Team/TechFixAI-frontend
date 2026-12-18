@@ -1,0 +1,20 @@
+Archivo de pruebas : tests/unit/architecture.test.js
+Tipo               : unitarias
+Comando            : npx vitest run tests/unit/architecture.test.js --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/unit/architecture.test.js > arquitectura del frontend > domain solo depende de capas internas
+ ✓ tests/unit/architecture.test.js > arquitectura del frontend > shared solo depende de capas internas
+ ✓ tests/unit/architecture.test.js > arquitectura del frontend > state solo depende de capas internas
+ ✓ tests/unit/architecture.test.js > arquitectura del frontend > features solo depende de capas internas
+ ✓ tests/unit/architecture.test.js > arquitectura del frontend > el dominio no usa React ni el navegador
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  01:55:32
+   Duration  1.88s (transform 36ms, setup 286ms, collect 16ms, tests 36ms, environment 938ms, prepare 188ms)

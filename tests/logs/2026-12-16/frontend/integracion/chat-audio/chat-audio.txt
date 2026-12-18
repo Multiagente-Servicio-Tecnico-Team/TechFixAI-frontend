@@ -1,0 +1,18 @@
+Archivo de pruebas : tests/integration/chat-audio.test.jsx
+Tipo               : integracion
+Comando            : npx vitest run tests/integration/chat-audio.test.jsx --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/integration/chat-audio.test.jsx > live chat voice flow > sends one audio turn using the selected pattern and renders transcript with reply 670ms
+ ✓ tests/integration/chat-audio.test.jsx > live chat voice flow > retries the same audio with the same idempotency key and renders one transcript
+ ✓ tests/integration/chat-audio.test.jsx > live chat voice flow > blocks another audio or text submission while the request is pending
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  01:53:39
+   Duration  3.10s (transform 142ms, setup 284ms, collect 395ms, tests 1.10s, environment 855ms, prepare 127ms)

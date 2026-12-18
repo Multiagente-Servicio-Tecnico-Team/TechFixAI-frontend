@@ -1,0 +1,27 @@
+Archivo de pruebas : tests/unit/auth-api.test.js
+Tipo               : unitarias
+Comando            : npx vitest run tests/unit/auth-api.test.js --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/unit/auth-api.test.js > authentication client (API mode) > sends POST /auth/registro with the agreed contract and a normalized email
+ ✓ tests/unit/auth-api.test.js > authentication client (API mode) > sends POST /auth/login and returns the user without the password
+ ✓ tests/unit/auth-api.test.js > authentication client (API mode) > maps 409 on /registro to an email field error
+ ✓ tests/unit/auth-api.test.js > authentication client (API mode) > maps 401 on /login to wrong credentials without exposing details
+ ✓ tests/unit/auth-api.test.js > authentication client (API mode) > reports a network error when the server does not respond
+ ✓ tests/unit/auth-api.test.js > authentication client (API mode) > uses a generic message for 5xx errors
+ ✓ tests/unit/auth-api.test.js > authentication client (demo mode) > rejects an already registered email with 409
+ ✓ tests/unit/auth-api.test.js > authentication client (demo mode) > does not allow registering the same email twice
+ ✓ tests/unit/auth-api.test.js > backend integration > sends first and last name separately
+ ✓ tests/unit/auth-api.test.js > backend integration > logout calls POST /auth/logout and does not fail if the server does not respond
+ ✓ tests/unit/auth-api.test.js > backend integration > splits the full name and assigns the area by role
+ ✓ tests/unit/auth-api.test.js > toE164 > joins prefix and number removing spaces
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  01:55:36
+   Duration  2.06s (transform 62ms, setup 292ms, collect 50ms, tests 30ms, environment 1.10s, prepare 180ms)

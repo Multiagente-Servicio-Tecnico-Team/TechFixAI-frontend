@@ -1,0 +1,26 @@
+Archivo de pruebas : tests/unit/chat-api-audio.test.js
+Tipo               : unitarias
+Comando            : npx vitest run tests/unit/chat-api-audio.test.js --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/unit/chat-api-audio.test.js > audio chat API > maps an unresolved commercial customer profile to a safe recoverable message
+ ✓ tests/unit/chat-api-audio.test.js > audio chat API > sends multipart with cookie and never sets Content-Type manually
+ ✓ tests/unit/chat-api-audio.test.js > audio chat API > omits conversation_id for the first audio turn
+ ✓ tests/unit/chat-api-audio.test.js > audio chat API > maps audio HTTP 413 to a safe Spanish message
+ ✓ tests/unit/chat-api-audio.test.js > audio chat API > maps audio HTTP 415 to a safe Spanish message
+ ✓ tests/unit/chat-api-audio.test.js > audio chat API > maps audio HTTP 422 to a safe Spanish message
+ ✓ tests/unit/chat-api-audio.test.js > audio chat API > maps audio HTTP 429 to a safe Spanish message
+ ✓ tests/unit/chat-api-audio.test.js > audio chat API > maps audio HTTP 503 to a safe Spanish message
+ ✓ tests/unit/chat-api-audio.test.js > audio chat API > maps audio HTTP 504 to a safe Spanish message
+ ✓ tests/unit/chat-api-audio.test.js > audio chat API > maps a network failure without exposing the browser exception
+ ✓ tests/unit/chat-api-audio.test.js > audio chat API > maps a reused idempotency key to a recoverable audio error
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  01:55:40
+   Duration  1.91s (transform 64ms, setup 299ms, collect 59ms, tests 13ms, environment 929ms, prepare 192ms)

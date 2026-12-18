@@ -1,0 +1,25 @@
+Archivo de pruebas : tests/integration/admin-ticket-access.test.jsx
+Tipo               : integracion
+Comando            : npx vitest run tests/integration/admin-ticket-access.test.jsx --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/integration/admin-ticket-access.test.jsx > acceso a tickets administrativos > permite ADMIN cuando la API está configurada
+ ✓ tests/integration/admin-ticket-access.test.jsx > acceso a tickets administrativos > deniega TECHNICIAN con un mensaje estático
+ ✓ tests/integration/admin-ticket-access.test.jsx > acceso a tickets administrativos > oculta enlaces de tickets ADMIN a TECHNICIAN en modo API
+ ✓ tests/integration/admin-ticket-access.test.jsx > acceso a tickets administrativos > conserva acceso demo si no hay URL del servicio
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  01:53:08
+   Duration  2.34s (transform 138ms, setup 293ms, collect 283ms, tests 101ms, environment 1.05s, prepare 222ms)
+
+
+--- stderr ---
+stderr | tests/integration/admin-ticket-access.test.jsx > acceso a tickets administrativos > permite ADMIN cuando la API está configurada
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.

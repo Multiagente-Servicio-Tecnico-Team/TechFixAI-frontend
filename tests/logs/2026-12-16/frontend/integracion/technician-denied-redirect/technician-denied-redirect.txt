@@ -1,0 +1,17 @@
+Archivo de pruebas : tests/integration/technician-denied-redirect.test.jsx
+Tipo               : integracion
+Comando            : npx vitest run tests/integration/technician-denied-redirect.test.jsx --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/integration/technician-denied-redirect.test.jsx > técnico en una ruta solo para ADMIN > en /taller/contabilidad muestra un único aviso y no el de tickets
+ ✓ tests/integration/technician-denied-redirect.test.jsx > técnico en una ruta solo para ADMIN > en /taller/asistente muestra un único aviso y no el de tickets
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  01:55:02
+   Duration  3.34s (transform 911ms, setup 288ms, collect 1.51s, tests 204ms, environment 878ms, prepare 160ms)

@@ -1,0 +1,21 @@
+Archivo de pruebas : tests/integration/consultation.test.jsx
+Tipo               : integracion
+Comando            : npx vitest run tests/integration/consultation.test.jsx --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/integration/consultation.test.jsx > open session > sign-in redirects to the portal when a customer session exists
+ ✓ tests/integration/consultation.test.jsx > open session > sign-up redirects to the portal when a customer session exists
+ ✓ tests/integration/consultation.test.jsx > open session > the landing offers to go back to the portal instead of signing in
+ ✓ tests/integration/consultation.test.jsx > sign out > goes back to the landing and protected routes ask for access again
+ ✓ tests/integration/consultation.test.jsx > new request from the chat > asks for device and fault, creates the ticket and shows it in Mis Tickets 2326ms
+ ✓ tests/integration/consultation.test.jsx > new request from the chat > an existing ticket opens its conversation with a quote
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  01:53:58
+   Duration  6.30s (transform 938ms, setup 283ms, collect 1.66s, tests 2.92s, environment 882ms, prepare 228ms)

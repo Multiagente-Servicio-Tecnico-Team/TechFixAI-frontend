@@ -1,0 +1,26 @@
+Archivo de pruebas : tests/unit/admin-tickets-api.test.js
+Tipo               : unitarias
+Comando            : npx vitest run tests/unit/admin-tickets-api.test.js --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/unit/admin-tickets-api.test.js > cliente administrativo de tickets > envía filtros y pagina con credenciales de sesión
+ ✓ tests/unit/admin-tickets-api.test.js > cliente administrativo de tickets > envía alta manual con códigos canónicos y PATCH parcial
+ ✓ tests/unit/admin-tickets-api.test.js > cliente administrativo de tickets > mapea HTTP 401 a mensaje seguro
+ ✓ tests/unit/admin-tickets-api.test.js > cliente administrativo de tickets > mapea HTTP 403 a mensaje seguro
+ ✓ tests/unit/admin-tickets-api.test.js > cliente administrativo de tickets > mapea HTTP 404 a mensaje seguro
+ ✓ tests/unit/admin-tickets-api.test.js > cliente administrativo de tickets > mapea HTTP 409 a mensaje seguro
+ ✓ tests/unit/admin-tickets-api.test.js > cliente administrativo de tickets > mapea HTTP 503 a mensaje seguro
+ ✓ tests/unit/admin-tickets-api.test.js > cliente administrativo de tickets > mapea HTTP 422 a los errores de validación por campo
+ ✓ tests/unit/admin-tickets-api.test.js > cliente administrativo de tickets > usa el mensaje genérico si el 422 no trae detalle útil
+ ✓ tests/unit/admin-tickets-api.test.js > cliente administrativo de tickets > mapea error de red y base no configurada
+ ✓ tests/unit/admin-tickets-api.test.js > cliente administrativo de tickets > normaliza contacto online, tipos y los IDs de backend
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  01:55:24
+   Duration  1.99s (transform 69ms, setup 295ms, collect 66ms, tests 13ms, environment 949ms, prepare 207ms)

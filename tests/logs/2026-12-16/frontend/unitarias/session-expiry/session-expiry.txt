@@ -1,0 +1,17 @@
+Archivo de pruebas : tests/unit/session-expiry.test.js
+Tipo               : unitarias
+Comando            : npx vitest run tests/unit/session-expiry.test.js --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/unit/session-expiry.test.js > sessionAwareFetch > dispatches the shared expiry event when the API returns 401
+ ✓ tests/unit/session-expiry.test.js > sessionAwareFetch > does not dispatch the expiry event for a successful response
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  01:56:28
+   Duration  1.92s (transform 39ms, setup 293ms, collect 22ms, tests 5ms, environment 967ms, prepare 227ms)

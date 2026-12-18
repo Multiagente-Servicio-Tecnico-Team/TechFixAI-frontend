@@ -1,0 +1,23 @@
+Archivo de pruebas : tests/unit/domain.test.js
+Tipo               : unitarias
+Comando            : npx vitest run tests/unit/domain.test.js --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/unit/domain.test.js > dinero en céntimos > formatea soles sin errores de coma flotante
+ ✓ tests/unit/domain.test.js > dinero en céntimos > lee importes escritos y los devuelve como texto de formulario
+ ✓ tests/unit/domain.test.js > dinero en céntimos > acepta el límite NUMERIC(10,2) sin perder precisión
+ ✓ tests/unit/domain.test.js > validaciones > correo y móvil
+ ✓ tests/unit/domain.test.js > validaciones > la contraseña cumple las cuatro reglas del backend
+ ✓ tests/unit/domain.test.js > cuenta y tickets > normaliza correo y nombres
+ ✓ tests/unit/domain.test.js > cuenta y tickets > traduce los estados del esquema de base de datos
+ ✓ tests/unit/domain.test.js > cuenta y tickets > traduce todos los códigos canónicos de tickets
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  01:56:00
+   Duration  1.90s (transform 49ms, setup 290ms, collect 43ms, tests 23ms, environment 924ms, prepare 200ms)

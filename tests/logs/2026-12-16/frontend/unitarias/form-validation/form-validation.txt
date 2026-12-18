@@ -1,0 +1,20 @@
+Archivo de pruebas : tests/unit/form-validation.test.js
+Tipo               : unitarias
+Comando            : npx vitest run tests/unit/form-validation.test.js --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/unit/form-validation.test.js > validación compartida de campos > valida textos obligatorios y sus límites
+ ✓ tests/unit/form-validation.test.js > validación compartida de campos > restringe la escritura numérica a dígitos y un punto decimal
+ ✓ tests/unit/form-validation.test.js > validación compartida de campos > acepta importes decimales con hasta dos posiciones y rechaza formatos inválidos
+ ✓ tests/unit/form-validation.test.js > validación compartida de campos > acepta cantidades enteras dentro del rango y rechaza fracciones
+ ✓ tests/unit/form-validation.test.js > validación compartida de campos > valida que el RUC tenga exactamente once dígitos
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  01:56:08
+   Duration  1.83s (transform 46ms, setup 307ms, collect 26ms, tests 7ms, environment 922ms, prepare 188ms)

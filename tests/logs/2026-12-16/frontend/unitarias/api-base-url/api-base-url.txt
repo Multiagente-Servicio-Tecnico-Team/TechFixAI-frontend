@@ -1,0 +1,18 @@
+Archivo de pruebas : tests/unit/api-base-url.test.js
+Tipo               : unitarias
+Comando            : npx vitest run tests/unit/api-base-url.test.js --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/unit/api-base-url.test.js > URL base de cuentas y chat > usa el proxy del mismo origen si producción no define URL
+ ✓ tests/unit/api-base-url.test.js > URL base de cuentas y chat > evita enviar cookies de sesión a un origen externo en producción
+ ✓ tests/unit/api-base-url.test.js > URL base de cuentas y chat > conserva URLs de desarrollo y rutas relativas de producción
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  01:55:28
+   Duration  1.89s (transform 37ms, setup 290ms, collect 16ms, tests 3ms, environment 951ms, prepare 239ms)

@@ -1,0 +1,418 @@
+Archivo de pruebas : tests/integration/admin-ticket-detail.test.jsx
+Tipo               : integracion
+Comando            : npx vitest run tests/integration/admin-ticket-detail.test.jsx --reporter=verbose
+Código de salida   : 1 (hay fallas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ × tests/integration/admin-ticket-detail.test.jsx > detalle de ticket administrativo > consulta por ID numérico y separa cotización, adelanto y auditoría
+   → expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  Ticket creado
+Received:
+  TrazabilidadRegistro creadoPersonal del taller · 2/11/2026, 7:00:00 a. m.
+ ✓ tests/integration/admin-ticket-detail.test.jsx > detalle de ticket administrativo > envía PATCH parcial y refleja solo la respuesta confirmada
+ ✓ tests/integration/admin-ticket-detail.test.jsx > detalle de ticket administrativo > muestra ticket faltante y reintenta errores seguros
+ ✓ tests/integration/admin-ticket-detail.test.jsx > detalle de ticket administrativo > indica que no existe cotización sin ocultar el adelanto
+ × tests/integration/admin-ticket-detail.test.jsx > detalle de ticket administrativo > crea una cotización con ID numérico de inventario y conserva el historial 1303ms
+   → expected "spy" to be called with arguments: [ Array(2) ]
+
+Received: 
+
+
+
+Number of calls: 0
+
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <div
+        class="page"
+      >
+        <a
+          class="back-link"
+          href="/taller"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-arrow-left"
+            fill="none"
+            height="16"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="16"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="m12 19-7-7 7-7"
+            />
+            <path
+              d="M19 12H5"
+            />
+          </svg>
+           
+          Volver a Gestión de Tickets
+        </a>
+        <article
+          class="jobtag jobtag--lg"
+        >
+          <div
+            class="detail__top"
+          >
+            <div>
+              <h1
+                class="title"
+              >
+                Ticket 
+                TCK-76
+              </h1>
+              <p
+                class="detail__device"
+              >
+                Lenovo ThinkPad
+              </p>
+              <div
+                class="detail__meta"
+              >
+                <span
+                  class="stamp stamp--info"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-bot"
+                    fill="none"
+                    height="13"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="13"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 8V4H8"
+                    />
+                    <rect
+                      height="12"
+                      rx="2"
+                      width="16"
+                      x="4"
+                      y="8"
+                    />
+                    <path
+                      d="M2 14h2"
+                    />
+                    <path
+                      d="M20 14h2"
+                    />
+                    <path
+                      d="M15 13v2"
+                    />
+                    <path
+                      d="M9 13v2"
+                    />
+                  </svg>
+                  En línea
+                </span>
+                <span
+                  class="stamp"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-calendar-days"
+                    fill="none"
+                    height="13"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="13"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M8 2v4"
+                    />
+                    <path
+                      d="M16 2v4"
+                    />
+                    <rect
+                      height="18"
+                      rx="2"
+                      width="18"
+                      x="3"
+                      y="4"
+                    />
+                    <path
+                      d="M3 10h18"
+                    />
+                    <path
+                      d="M8 14h.01"
+                    />
+                    <path
+                      d="M12 14h.01"
+                    />
+                    <path
+                      d="M16 14h.01"
+                    />
+                    <path
+                      d="M8 18h.01"
+                    />
+                    <path
+                      d="M12 18h.01"
+                    />
+                    <path
+                      d="M16 18h.01"
+                    />
+                  </svg>
+                  2 nov. 2026
+                </span>
+                <span
+                  class="stamp"
+                >
+                  Reparación
+                </span>
+              </div>
+            </div>
+          </div>
+          <ol
+            aria-label="Avance del ticket"
+            class="rail"
+          >
+            <li
+              aria-current="step"
+              class="is-now"
+            >
+              Nuevo
+            </li>
+            <li
+              class=""
+            >
+              En diag...
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  01:53:20
+   Duration  3.92s (transform 160ms, setup 316ms, collect 451ms, tests 1.72s, environment 942ms, prepare 149ms)
+
+
+--- stderr ---
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/admin-ticket-detail.test.jsx > detalle de ticket administrativo > consulta por ID numérico y separa cotización, adelanto y auditoría
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  Ticket creado
+Received:
+  TrazabilidadRegistro creadoPersonal del taller · 2/11/2026, 7:00:00 a. m.
+ ❯ tests/integration/admin-ticket-detail.test.jsx:35:77
+     33|     expect(screen.getByText("Revisar placa")).toBeInTheDocument();
+     34|     expect(screen.getByText("Pendiente")).toBeInTheDocument();
+     35|     expect(screen.getByRole("region", { name: "Trazabilidad del ticket…
+       |                                                                             ^
+     36|     expect(screen.getByRole("button", { name: /añadir cotización de se…
+     37|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/integration/admin-ticket-detail.test.jsx > detalle de ticket administrativo > crea una cotización con ID numérico de inventario y conserva el historial
+AssertionError: expected "spy" to be called with arguments: [ Array(2) ]
+
+Received: 
+
+
+
+Number of calls: 0
+
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <div
+        class="page"
+      >
+        <a
+          class="back-link"
+          href="/taller"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-arrow-left"
+            fill="none"
+            height="16"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="16"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="m12 19-7-7 7-7"
+            />
+            <path
+              d="M19 12H5"
+            />
+          </svg>
+           
+          Volver a Gestión de Tickets
+        </a>
+        <article
+          class="jobtag jobtag--lg"
+        >
+          <div
+            class="detail__top"
+          >
+            <div>
+              <h1
+                class="title"
+              >
+                Ticket 
+                TCK-76
+              </h1>
+              <p
+                class="detail__device"
+              >
+                Lenovo ThinkPad
+              </p>
+              <div
+                class="detail__meta"
+              >
+                <span
+                  class="stamp stamp--info"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-bot"
+                    fill="none"
+                    height="13"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="13"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 8V4H8"
+                    />
+                    <rect
+                      height="12"
+                      rx="2"
+                      width="16"
+                      x="4"
+                      y="8"
+                    />
+                    <path
+                      d="M2 14h2"
+                    />
+                    <path
+                      d="M20 14h2"
+                    />
+                    <path
+                      d="M15 13v2"
+                    />
+                    <path
+                      d="M9 13v2"
+                    />
+                  </svg>
+                  En línea
+                </span>
+                <span
+                  class="stamp"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-calendar-days"
+                    fill="none"
+                    height="13"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="13"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M8 2v4"
+                    />
+                    <path
+                      d="M16 2v4"
+                    />
+                    <rect
+                      height="18"
+                      rx="2"
+                      width="18"
+                      x="3"
+                      y="4"
+                    />
+                    <path
+                      d="M3 10h18"
+                    />
+                    <path
+                      d="M8 14h.01"
+                    />
+                    <path
+                      d="M12 14h.01"
+                    />
+                    <path
+                      d="M16 14h.01"
+                    />
+                    <path
+                      d="M8 18h.01"
+                    />
+                    <path
+                      d="M12 18h.01"
+                    />
+                    <path
+                      d="M16 18h.01"
+                    />
+                  </svg>
+                  2 nov. 2026
+                </span>
+                <span
+                  class="stamp"
+                >
+                  Reparación
+                </span>
+              </div>
+            </div>
+          </div>
+          <ol
+            aria-label="Avance del ticket"
+            class="rail"
+          >
+            <li
+              aria-current="step"
+              class="is-now"
+            >
+              Nuevo
+            </li>
+            <li
+              class=""
+            >
+              En diag...
+ ❯ tests/integration/admin-ticket-detail.test.jsx:81:67
+
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯

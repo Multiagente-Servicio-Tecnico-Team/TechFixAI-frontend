@@ -1,0 +1,24 @@
+Archivo de pruebas : tests/integration/customer-quotes.test.jsx
+Tipo               : integracion
+Comando            : npx vitest run tests/integration/customer-quotes.test.jsx --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/integration/customer-quotes.test.jsx > customer quotes > keeps offer acceptance separate from payment and displays backend response
+ ✓ tests/integration/customer-quotes.test.jsx > customer quotes > keeps the same idempotency key when retrying an uncertain acceptance
+ ✓ tests/integration/customer-quotes.test.jsx > customer quotes > shows confirmed payment and sales to the customer without payment controls
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  01:54:11
+   Duration  2.50s (transform 132ms, setup 297ms, collect 372ms, tests 342ms, environment 937ms, prepare 185ms)
+
+
+--- stderr ---
+stderr | tests/integration/customer-quotes.test.jsx > customer quotes > keeps offer acceptance separate from payment and displays backend response
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.

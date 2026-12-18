@@ -1,0 +1,20 @@
+Archivo de pruebas : tests/unit/customer-commerce-domain.test.js
+Tipo               : unitarias
+Comando            : npx vitest run tests/unit/customer-commerce-domain.test.js --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/unit/customer-commerce-domain.test.js > customer commerce domain > normalizes a customer without treating it as an account
+ ✓ tests/unit/customer-commerce-domain.test.js > customer commerce domain > preserves canonical quote, payment and order statuses with Spanish labels
+ ✓ tests/unit/customer-commerce-domain.test.js > customer commerce domain > keeps all ticket quotes when the plural contract is present
+ ✓ tests/unit/customer-commerce-domain.test.js > customer commerce domain > uses the singular legacy quote only when quotes is absent
+ ✓ tests/unit/customer-commerce-domain.test.js > customer commerce domain > does not mutate canonical codes or turn acceptance into payment completion
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  01:55:52
+   Duration  2.05s (transform 44ms, setup 334ms, collect 28ms, tests 6ms, environment 1.01s, prepare 215ms)

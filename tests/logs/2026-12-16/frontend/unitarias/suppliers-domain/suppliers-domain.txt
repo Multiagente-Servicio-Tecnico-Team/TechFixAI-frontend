@@ -1,0 +1,25 @@
+Archivo de pruebas : tests/unit/suppliers-domain.test.js
+Tipo               : unitarias
+Comando            : npx vitest run tests/unit/suppliers-domain.test.js --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/unit/suppliers-domain.test.js > validateSupplier > exige la razón social
+ ✓ tests/unit/suppliers-domain.test.js > validateSupplier > envía campos vacíos como null y normaliza RUC, correo y espacios
+ ✓ tests/unit/suppliers-domain.test.js > validateSupplier > rechaza contact_email inválido (no-es-correo)
+ ✓ tests/unit/suppliers-domain.test.js > validateSupplier > rechaza phone inválido (llamar mañana)
+ ✓ tests/unit/suppliers-domain.test.js > validateSupplier > rechaza tax_id inválido (RUC 2060)
+ ✓ tests/unit/suppliers-domain.test.js > validateSupplier > rechaza delivery_lead_days inválido (-1)
+ ✓ tests/unit/suppliers-domain.test.js > validateSupplier > rechaza delivery_lead_days inválido (0)
+ ✓ tests/unit/suppliers-domain.test.js > validateSupplier > rechaza delivery_lead_days inválido (2.5)
+ ✓ tests/unit/suppliers-domain.test.js > validateSupplier > convierte un proveedor del backend en borrador editable
+ ✓ tests/unit/suppliers-domain.test.js > leadTimeLabel > describe el plazo en español
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  01:56:32
+   Duration  1.92s (transform 47ms, setup 289ms, collect 34ms, tests 7ms, environment 989ms, prepare 226ms)

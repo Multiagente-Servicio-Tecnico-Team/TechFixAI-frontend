@@ -1,0 +1,22 @@
+Archivo de pruebas : tests/integration/purchase-detail.test.jsx
+Tipo               : integracion
+Comando            : npx vitest run tests/integration/purchase-detail.test.jsx --reporter=verbose
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+
+ RUN  v2.1.9 <repo-frontend>
+
+ ✓ tests/integration/purchase-detail.test.jsx > detalle de compra > muestra el formulario de recepción de una compra pendiente y la confirma con clave de idempotencia
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  01:54:38
+   Duration  2.64s (transform 208ms, setup 300ms, collect 451ms, tests 292ms, environment 959ms, prepare 195ms)
+
+
+--- stderr ---
+stderr | tests/integration/purchase-detail.test.jsx > detalle de compra > muestra el formulario de recepción de una compra pendiente y la confirma con clave de idempotencia
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.

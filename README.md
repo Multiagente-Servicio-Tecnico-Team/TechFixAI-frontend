@@ -29,18 +29,23 @@ TechFixAI-frontend/
 │   ├── state/               # Estado de React (store.jsx), datos de demostración y sesión del navegador
 │   ├── features/            # Una carpeta por funcionalidad
 │   │   ├── auth/            # Acceso, registro, recuperar, restablecer, LoginForm, RequireRole, authApi.js
-│   │   ├── chat/            # Asistente (real y demostración), LiveChat, chatApi.js
+│   │   ├── chat/            # Asistente del cliente, asistente administrativo (texto, voz y PDF) y comparación de arquitecturas
 │   │   ├── tickets/         # Mis Tickets
-│   │   ├── workshop/        # Panel del taller: cola, detalle, ticket presencial, inventario
+│   │   ├── workshop/        # Panel del taller: Banco, detalle, ticket presencial, inventario y movimientos
+│   │   ├── accounting/      # Asientos, planes, cuentas, periodos, informes, perfil de empresa y PLE
+│   │   ├── purchases/       # Compras, órdenes de compra y proveedores
+│   │   ├── customers/       # Clientes comerciales (con consulta de DNI/RUC)
+│   │   ├── commerce/        # Cotizaciones y ventas (taller y portal)
 │   │   ├── landing/         # Landing, sus secciones (sections/) y landing.css
 │   │   └── help/            # Ayuda y página 404
 │   └── shared/              # Reutilizable y sin estado
 │       ├── ui/              # ui.jsx, FormAlert, RichText, Logo, Eyebrow
-│       ├── api/baseUrl.js   # URL de la API (mismo origen en producción)
-│       └── styles/          # index, tokens, base, components, shell, auth, portal y workshop
-├── tests/
+│       ├── api/             # baseUrl.js (mismo origen en producción), sessionExpiry.js, identityLookup.js
+│       └── styles/          # index, tokens, base, components, shell, auth, portal, workshop, customer-commerce y compare
+├── tests/                   # Guía de escenarios y resultados en tests/README.md
 │   ├── unit/                # Dominio, clientes de API y regla de dependencias entre capas
 │   └── integration/         # Pantallas con Testing Library
+├── vercel.json              # Proxy /backend/* hacia la API de Render y fallback de rutas
 └── vite.config.js           # Configuración de Vite y de Vitest
 ```
 
@@ -72,9 +77,20 @@ TechFixAI-frontend/
 | `/portal/recuperar` | Recuperar contraseña | Pide el correo; la respuesta no revela si existe |
 | `/portal/restablecer?token=…` | Restablecer contraseña | Nueva contraseña con la misma política; enlace inválido o vencido |
 | `/portal/tickets`, `/portal/asistente` | Portal del cliente | Tickets, aprobación de presupuestos y consulta nueva con el asistente |
-| `/taller/acceso`, `/taller/*` | Panel del taller | Cola de triage, detalle y ticket presencial |
-| `/taller/inventario` | Inventario de repuestos | Listar (búsqueda, categoría, stock crítico, orden), crear, editar y eliminar con confirmación |
+| `/portal/cotizaciones`, `/portal/compras` | Portal del cliente | Cotizaciones recibidas, compras confirmadas e historial de pagos |
+| `/taller/acceso`, `/taller` | Panel del taller | Banco de hoy (tickets por estado), detalle y ticket presencial (`/taller/tickets/...`) |
+| `/taller/inventario` | Inventario de repuestos | Listar (búsqueda, categoría, stock crítico, orden), crear, editar, ajustar stock y ver movimientos |
+| `/taller/asistente` | Asistente administrativo | Consultas y operaciones en lenguaje natural, por texto, voz o PDF adjunto; los cambios se confirman |
+| `/taller/asistente/comparar` | Comparar arquitecturas | Envía un mensaje a los tres patrones a la vez y muestra en vivo sus pasos, tiempos, tokens y la tabla resumen (solo ADMIN) |
+| `/taller/contabilidad/...` | Contabilidad | Asientos, planes, cuentas PCGE, periodos, libro diario, mayor, balance y exportación PLE |
+| `/taller/empresa` | Perfil de empresa | Razón social y RUC (los exige la exportación PLE) |
+| `/taller/compras/...` | Compras | Compras y su recepción, órdenes de compra y proveedores |
+| `/taller/clientes` | Clientes | Clientes comerciales, con consulta de DNI (RENIEC) y RUC (SUNAT) |
+| `/taller/ventas` | Ventas | Cotizaciones de venta, confirmación de pago y ventas |
 | `/ayuda` | Ayuda | Soporte, FAQ, estado del sistema y legales |
+
+El técnico (`TECHNICIAN`) solo ve Repuestos; las demás pantallas del taller son para `ADMIN` y, si un técnico
+escribe su dirección, vuelve a Repuestos con un aviso.
 
 Reglas de sesión: las rutas `/portal/*` y `/taller/*` exigen sesión del rol correspondiente; con sesión abierta,
 acceso y registro redirigen al área del usuario. La sesión del navegador guarda solo rol, nombre y correo
@@ -164,10 +180,10 @@ sesión ADMIN; el portal de clientes conserva su ruta `/api/customer/tickets`.
 npm test
 ```
 
-96 pruebas en 11 archivos: contrato de cuentas, chat e inventario, rutas de API same-origin en
-producción, errores HTTP/red, reglas del dominio y de capas, selector y
-bloqueo de patrón, propuestas y tickets, registro, acceso, recuperación,
-restablecimiento, roles, cierre de sesión, consulta nueva y CRUD del inventario.
+Escenarios, herramientas y resultados en [`tests/README.md`](tests/README.md). Última corrida local
+(2026-12-16): 313 pruebas en 49 archivos; las 160 unitarias pasan y de las 153 de integración fallan 40
+en 11 archivos, porque las pantallas cambiaron (etiquetas y botones nuevos) y esas pruebas todavía buscan
+los textos anteriores.
 
 ## Compilación y despliegue
 
@@ -175,21 +191,22 @@ restablecimiento, roles, cierre de sesión, consulta nueva y CRUD del inventario
 npm run build
 ```
 
-Genera `dist/` (HTML, CSS y JS estáticos). Para publicarlo:
+Genera `dist/` (HTML, CSS y JS estáticos). Se publica en **Vercel** (https://techfixai.vercel.app):
 
-1. Para Netlify, dejar `VITE_API_URL` vacía al compilar; todos los clientes usarán el proxy same-origin `/backend`. No configurar URLs absolutas del backend Render en el cliente.
-2. En Netlify, publicar `public/_redirects` junto con `dist/`; `/backend/*` debe proxyar al backend unificado,
-   conservando método, cuerpo y cabeceras `Set-Cookie`/`Cookie`.
-3. Configurar fallback de rutas SPA a `index.html`.
-4. El backend debe usar HTTPS y cookie `HttpOnly; Secure; SameSite=Lax; Path=/`. Con proxy same-origin no se
-   requiere CORS para login/chat. No depender de cookies cross-site ni de `SameSite=None`.
-5. Tras desplegar, cerrar sesión y volver a iniciar sesión para emitir una cookie por el nuevo origen.
+1. Proyecto Vite: instalación `npm install`, construcción `npm run build`, salida `dist`, Node 18 o superior.
+2. `VITE_API_URL` puede quedar vacía: en producción todos los clientes usan el proxy same-origin `/backend`
+   (una URL absoluta se ignora a propósito). No configurar la URL de Render en el cliente.
+3. [`vercel.json`](vercel.json) reenvía `/backend/:path*` a `https://techfixai-backend-5fb7.onrender.com/:path*`
+   y devuelve `index.html` para las demás rutas. Si cambia la URL del backend, se edita ese archivo con un PR.
+4. El backend debe usar HTTPS y cookie `HttpOnly; Secure; SameSite=Lax; Path=/`. Con el proxy same-origin no se
+   requiere CORS para login ni chat. No depender de cookies cross-site ni de `SameSite=None`.
+5. Publicar siempre después del backend, porque una versión nueva del frontend puede usar rutas nuevas de la API.
+6. Tras desplegar, cerrar sesión y volver a iniciar sesión para emitir una cookie por el nuevo origen.
 
 ## Limitaciones actuales
 
 - En modo demostración (sin `VITE_API_URL`) no se verifican contraseñas ni se persisten datos al recargar.
-- El proxy same-origin de producción está configurado para Netlify en `public/_redirects` y, en Vercel, en la configuración del proyecto; otros
-  hostings necesitan una regla equivalente para `/backend/*`.
+- El proxy same-origin de producción está en `vercel.json`; otros hostings necesitan una regla equivalente para `/backend/*`.
 - En desarrollo sin `VITE_API_URL`, tickets, inventario y asistente pueden usar datos de demostración en memoria; en producción todos usan `/backend`.
 - Sin `VITE_API_URL` el asistente responde con textos de demostración. Con `VITE_API_URL` usa el patrón
   LangGraph configurado (contrato en [`app/chat/README.md`](https://github.com/Multiagente-Servicio-Tecnico-Team/TechFixAI-backend/blob/develop/app/chat/README.md)); la conversación vive en la pestaña y recargar

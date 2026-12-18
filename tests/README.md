@@ -31,16 +31,21 @@ La cobertura de interacción está simulada dentro del DOM. No mide layout real 
 
 ## Salidas verificadas
 
-Última ejecución local: **2026-12-10**.
+Última ejecución local: **2026-12-16** (develop `a84f3b4`, con la pantalla de comparación de arquitecturas del PR #22).
 
 | Comando | Resultado |
 | --- | --- |
-| `npm test -- tests/unit` | 154 aprobadas en 20 archivos. |
-| `vitest run tests/integration` | 109 aprobadas y 41 fallidas (150 en total; 13 archivos con fallos). |
-| `npm test` (suite completa) | 258 aprobadas y 46 fallidas (304 en total; 13 archivos con fallos). |
-| `npm run build` | Compilación correcta; Vite avisa que un chunk supera 500 kB. |
+| `tests/unit` | 160 aprobadas en 21 archivos. |
+| `tests/integration` | 113 aprobadas y 40 fallidas (153 en total; 28 archivos, 11 con fallos). |
+| `npm test` (suite completa) | 273 aprobadas y 40 fallidas (313 en total; 49 archivos, 11 con fallos). |
+| `npm run build` | Compilación correcta; Vite avisa que un chunk supera 500 kB (corrida del 2026-12-10). |
 
-Los fallos de integración siguen pendientes y no se presentan como una suite verde. El reporte aislado (`.integration-results.json`, temporal y no versionado) muestra principalmente selectores/expectativas anteriores de formularios de acceso/registro, clientes DNI/RUC, tickets e inventario, proveedor, acceso a contabilidad y detalles de tickets; también hay tests de contabilidad con timeout/alertas ambiguas y tests admin de ventas montados sin router. La corrida completa tuvo además fallos intermitentes/timeout en chat. Actualizar cada prueba junto con su comportamiento esperado; no debilitar las aserciones para ocultar posibles regresiones.
+Los fallos de integración siguen pendientes y no se presentan como una suite verde. Las causas más repetidas
+en la corrida del 2026-12-16 son etiquetas y botones que cambiaron en las pantallas y que las pruebas siguen
+buscando: «Correo electrónico» (8 fallos), «Nueva Contraseña» (3), «Nombre y Apellido» (2), «Correo Electrónico
+Registrado» (2), el botón «Buscar» (3) y «Registrar cliente sin cuenta» (2). Además hay `clear()` sobre elementos
+no editables (4) y pruebas de ventas montadas sin router (`useContext` nulo, 2). Las pruebas nuevas de la
+comparación de arquitecturas (`tests/unit/comparison.test.js` y `tests/integration/compare-architectures.test.jsx`) pasan. Actualizar cada prueba junto con su comportamiento esperado; no debilitar las aserciones para ocultar posibles regresiones.
 
 ## Criterios para ampliar
 
